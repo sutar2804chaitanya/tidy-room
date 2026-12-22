@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using TidyRoom.Gameplay;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace TidyRoom.UI
 {
@@ -20,8 +20,8 @@ namespace TidyRoom.UI
     public class DecorShopUI : MonoBehaviour
     {
         [SerializeField] private List<DecorShopEntry> catalog = new List<DecorShopEntry>();
-        [SerializeField] private Text coinsText;
-        [SerializeField] private Text feedbackText;
+        [SerializeField] private TMP_Text coinsText;
+        [SerializeField] private TMP_Text feedbackText;
 
         private void OnEnable()
         {

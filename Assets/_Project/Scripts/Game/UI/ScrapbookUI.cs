@@ -1,7 +1,7 @@
 using System.Text;
+using TMPro;
 using TidyRoom.Gameplay;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace TidyRoom.UI
 {
@@ -10,7 +10,7 @@ namespace TidyRoom.UI
     /// </summary>
     public class ScrapbookUI : MonoBehaviour
     {
-        [SerializeField] private Text storiesListText;
+        [SerializeField] private TMP_Text storiesListText;
 
         private void OnEnable()
         {

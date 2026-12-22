@@ -13,9 +13,10 @@ namespace Core.CameraTools
     {
         public static bool IsDraggingItem { get; set; }
 
-        [Header("Zoom Settings")]
+        [Header("Zoom & Aspect Settings")]
         [SerializeField] private float minOrthoSize = 2.8f;
-        [SerializeField] private float maxOrthoSize = 5.5f;
+        [SerializeField] private float baseOrthoSize = 5.5f;
+        [SerializeField] private float targetPlayWidth = 6.2f;
         [SerializeField] private float zoomSpeedMouse = 1.5f;
         [SerializeField] private float zoomSpeedPinch = 0.01f;
 
@@ -23,21 +24,44 @@ namespace Core.CameraTools
         [SerializeField] private Vector2 panBounds = new Vector2(2.5f, 4.0f);
 
         private Camera cam;
+        private float maxOrthoSize = 5.5f;
         private Vector3 lastPanWorld;
         private bool isPanning;
+        private int lastScreenW;
+        private int lastScreenH;
 
         private void Awake()
         {
             cam = GetComponent<Camera>();
             cam.orthographic = true;
+            UpdateAspectFit();
             cam.orthographicSize = maxOrthoSize;
         }
 
         private void Update()
         {
+            if (Screen.width != lastScreenW || Screen.height != lastScreenH)
+            {
+                UpdateAspectFit();
+            }
             HandlePinchZoom();
             HandleMouseZoom();
             HandlePan();
+        }
+
+        private void UpdateAspectFit()
+        {
+            if (Screen.width <= 0 || Screen.height <= 0) return;
+            lastScreenW = Screen.width;
+            lastScreenH = Screen.height;
+            float aspect = (float)Screen.width / Screen.height;
+            float neededForWidth = (targetPlayWidth * 0.5f) / Mathf.Max(aspect, 0.35f);
+            float prevMax = maxOrthoSize;
+            maxOrthoSize = Mathf.Max(baseOrthoSize, neededForWidth);
+            if (Mathf.Approximately(cam.orthographicSize, prevMax) || cam.orthographicSize > maxOrthoSize)
+            {
+                cam.orthographicSize = maxOrthoSize;
+            }
         }
 
         public void ResetCamera()

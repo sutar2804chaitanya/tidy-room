@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Core.Audio;
 using Core.DragDrop;
 using Core.Services;
+using Core.VFX;
 using TidyRoom.Data;
 using UnityEngine;
 
@@ -24,11 +25,13 @@ namespace TidyRoom.Gameplay
         [SerializeField] private HintSystem hintSystem;
         [SerializeField] private GentlePetController petController;
         [SerializeField] private BeforeAfterController beforeAfterController;
+        [SerializeField] private Sprite dustbinSprite;
         [SerializeField] private AudioClip placeSfx;
         [SerializeField] private AudioClip rejectSfx;
         [SerializeField] private AudioClip winSfx;
 
         public event Action<int, int> OnProgressChanged;
+        public event Action<int, int, int, int, int> OnGoalsUpdated;
         public event Action<string> OnStatusMessage;
         public event Action<LevelScoreResult> OnLevelFinished;
         public event Action OnLevelFailed;
@@ -39,6 +42,7 @@ namespace TidyRoom.Gameplay
         private readonly List<StainCleaner> stains = new List<StainCleaner>();
         private readonly List<HiddenStoryItem> hiddenItems = new List<HiddenStoryItem>();
         private readonly List<DustbinController> dustbins = new List<DustbinController>();
+        private readonly Stack<DraggableItem2D> placementHistory = new Stack<DraggableItem2D>();
         private readonly ScoringSystem scoringSystem = new ScoringSystem();
 
         private IAdsService adsService;
@@ -50,6 +54,7 @@ namespace TidyRoom.Gameplay
         private int cleanedStainsCount;
         private bool hiddenStoryFound;
         private bool levelFinished;
+        private bool isPaused;
         private float remainingTime;
 
         private void Start()
@@ -139,7 +144,7 @@ namespace TidyRoom.Gameplay
 
         private void Update()
         {
-            if (!timedModeEnabled || levelFinished) return;
+            if (!timedModeEnabled || levelFinished || isPaused) return;
 
             remainingTime = Mathf.Max(0f, remainingTime - Time.deltaTime);
             OnTimerUpdated?.Invoke(remainingTime);
@@ -147,10 +152,43 @@ namespace TidyRoom.Gameplay
             if (remainingTime <= 0f)
             {
                 levelFinished = true;
+                DraggableItem2D.InputLocked = false;
                 AudioManager.Instance?.PlaySFX(rejectSfx);
                 OnStatusMessage?.Invoke("Time's up! Want to try again?");
                 OnLevelFailed?.Invoke();
             }
+        }
+
+        public void SetPaused(bool paused)
+        {
+            isPaused = paused;
+            DraggableItem2D.InputLocked = paused;
+        }
+
+        public void UndoLastPlacement()
+        {
+            if (levelFinished || isPaused || placementHistory.Count == 0)
+            {
+                OnStatusMessage?.Invoke("Nothing to undo.");
+                return;
+            }
+
+            DraggableItem2D last = placementHistory.Pop();
+            if (last == null || !last.IsPlaced) return;
+
+            DropZone2D prevZone = last.PlacedZone;
+            last.UndoPlacement();
+            placedItemsCount = Mathf.Max(0, placedItemsCount - 1);
+
+            if (prevZone != null)
+            {
+                DustbinController bin = prevZone.GetComponent<DustbinController>();
+                bin?.UnregisterTrashAdded();
+            }
+
+            AudioManager.Instance?.PlaySFX(rejectSfx);
+            OnStatusMessage?.Invoke($"Returned {last.displayName}.");
+            NotifyProgress();
         }
 
         public void RotateSelectedItem()
@@ -221,7 +259,10 @@ namespace TidyRoom.Gameplay
                 }
             }
 
-            SpriteRenderer messyRenderer = CreateBackgroundRenderer("RoomBackground_Messy", data.backgroundMessy, data.roomBackgroundColor, -20);
+            Color messyTint = data.backgroundMessy == data.backgroundClean && data.backgroundMessy != null
+                ? new Color(0.84f, 0.80f, 0.76f)
+                : data.roomBackgroundColor;
+            SpriteRenderer messyRenderer = CreateBackgroundRenderer("RoomBackground_Messy", data.backgroundMessy, messyTint, -20);
             Color cleanTint = data.backgroundClean != null
                 ? Color.white
                 : Color.Lerp(data.roomBackgroundColor, Color.white, 0.35f);
@@ -238,7 +279,7 @@ namespace TidyRoom.Gameplay
 
             SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = sprite != null ? sprite : PlaceholderSpriteFactory.GetSquareSprite();
-            sr.color = sprite != null ? Color.white : tint;
+            sr.color = tint;
             sr.sortingOrder = sortingOrder;
 
             if (sprite == null)
@@ -268,15 +309,19 @@ namespace TidyRoom.Gameplay
                 go.transform.position = new Vector3(zoneData.position.x, zoneData.position.y, 1f);
 
                 SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = PlaceholderSpriteFactory.GetSquareSprite();
-                sr.sortingOrder = 0;
+                sr.sprite = zoneData.isDustbin && dustbinSprite != null
+                    ? dustbinSprite
+                    : PlaceholderSpriteFactory.GetSquareSprite();
+                sr.sortingOrder = zoneData.isDustbin ? 2 : 0;
 
                 BoxCollider2D col = go.AddComponent<BoxCollider2D>();
                 col.isTrigger = true;
 
                 DropZone2D zone = go.AddComponent<DropZone2D>();
                 zone.snapRadius = zoneData.snapRadius;
-                zone.Configure(zoneData.zoneId, zoneData.label, zoneData.size, zoneData.placeholderColor, sr);
+                float idleAlpha = zoneData.isDustbin && dustbinSprite != null ? 0.95f : 0.02f;
+                Color zoneColor = zoneData.isDustbin && dustbinSprite != null ? Color.white : zoneData.placeholderColor;
+                zone.Configure(zoneData.zoneId, zoneData.label, zoneData.size, zoneColor, sr, idleAlpha);
 
                 if (zoneData.isDustbin)
                 {
@@ -294,7 +339,7 @@ namespace TidyRoom.Gameplay
                 go.transform.localScale = new Vector3(stainData.size.x, stainData.size.y, 1f);
 
                 SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = stainData.sprite != null ? stainData.sprite : PlaceholderSpriteFactory.GetSquareSprite();
+                sr.sprite = stainData.sprite != null ? stainData.sprite : PlaceholderSpriteFactory.GetStainSprite();
                 sr.color = stainData.sprite != null ? Color.white : stainData.placeholderColor;
                 sr.sortingOrder = 5;
 
@@ -373,7 +418,9 @@ namespace TidyRoom.Gameplay
         private void HandleItemPlaced(DraggableItem2D item, DropZone2D zone)
         {
             placedItemsCount++;
+            placementHistory.Push(item);
             AudioManager.Instance?.PlaySFX(placeSfx);
+            JuiceEffects.SpawnSparkles(item.transform.position, PlaceholderSpriteFactory.GetSparkleSprite(), new Color(1f, 0.90f, 0.42f));
 
             DustbinController bin = zone.GetComponent<DustbinController>();
             if (bin != null)
@@ -400,6 +447,7 @@ namespace TidyRoom.Gameplay
         {
             cleanedStainsCount++;
             AudioManager.Instance?.PlaySFX(placeSfx);
+            JuiceEffects.SpawnSparkles(stain.transform.position, PlaceholderSpriteFactory.GetSparkleSprite(), new Color(0.55f, 0.92f, 1f));
             OnStatusMessage?.Invoke("Sparkling clean!");
             NotifyProgress();
             CheckCompletion();
@@ -424,6 +472,7 @@ namespace TidyRoom.Gameplay
             int done = placedItemsCount + cleanedStainsCount;
             int total = items.Count + stains.Count + pendingBins;
             OnProgressChanged?.Invoke(done, total);
+            OnGoalsUpdated?.Invoke(placedItemsCount, items.Count, cleanedStainsCount, stains.Count, pendingBins);
         }
 
         private void CheckCompletion()
@@ -436,7 +485,9 @@ namespace TidyRoom.Gameplay
             if (total == 0 || done < total || pendingBins > 0) return;
 
             levelFinished = true;
+            DraggableItem2D.InputLocked = false;
             AudioManager.Instance?.PlaySFX(winSfx);
+            JuiceEffects.SpawnConfetti(new Vector3(0f, 1.5f, 0f), PlaceholderSpriteFactory.GetSparkleSprite());
 
             List<ClueEntry> clues = currentLevel != null ? currentLevel.clues : new List<ClueEntry>();
             LevelScoreResult result = scoringSystem.Evaluate(items, clues, hiddenStoryFound);

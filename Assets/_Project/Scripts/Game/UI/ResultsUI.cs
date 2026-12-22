@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using Core.VFX;
+using TMPro;
 using TidyRoom.Data;
 using TidyRoom.Gameplay;
 using UnityEngine;
@@ -15,9 +17,9 @@ namespace TidyRoom.UI
         [SerializeField] private LevelManager levelManager;
         [SerializeField] private BeforeAfterController beforeAfterController;
         [SerializeField] private GameObject panelRoot;
-        [SerializeField] private Text titleText;
-        [SerializeField] private Text starsText;
-        [SerializeField] private Text scoreBreakdownText;
+        [SerializeField] private TMP_Text titleText;
+        [SerializeField] private TMP_Text starsText;
+        [SerializeField] private TMP_Text scoreBreakdownText;
         [SerializeField] private Slider beforeAfterSlider;
         [SerializeField] private Button nextLevelButton;
         [SerializeField] private List<LevelData> orderedLevels = new List<LevelData>();
@@ -53,7 +55,12 @@ namespace TidyRoom.UI
 
         private void ShowResults(LevelScoreResult result)
         {
-            if (panelRoot != null) panelRoot.SetActive(true);
+            if (panelRoot != null)
+            {
+                panelRoot.SetActive(true);
+                CanvasGroup cg = panelRoot.GetComponent<CanvasGroup>();
+                if (cg != null) StartCoroutine(JuiceEffects.FadeCanvasGroup(cg, 0f, 1f, 0.25f));
+            }
 
             if (titleText != null)
             {

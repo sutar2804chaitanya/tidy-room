@@ -1,20 +1,49 @@
 using System.Collections.Generic;
+using TMPro;
 using TidyRoom.Data;
 using TidyRoom.Gameplay;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace TidyRoom.UI
 {
     /// <summary>
-    /// Lets the player pick from Levels 1-6 (and optional Timed Mode)
-    /// and passes the chosen LevelData into LevelSessionContext.
+    /// Lets the player pick from Levels 1-24 (with lock states & star counts)
+    /// and optional Timed Mode, passing the chosen LevelData into LevelSessionContext.
     /// </summary>
     public class LevelSelectUI : MonoBehaviour
     {
         [SerializeField] private List<LevelData> levels = new List<LevelData>();
+        [SerializeField] private List<Button> levelButtons = new List<Button>();
         [SerializeField] private string gameplaySceneName = "01_Gameplay";
         [SerializeField] private bool timedMode;
+
+        private void OnEnable()
+        {
+            RefreshLevelMap();
+        }
+
+        public void RefreshLevelMap()
+        {
+            for (int i = 0; i < levelButtons.Count && i < levels.Count; i++)
+            {
+                Button btn = levelButtons[i];
+                if (btn == null) continue;
+
+                bool unlocked = IsLevelUnlocked(i);
+                int stars = GetBestStarsForLevel(i);
+                btn.interactable = unlocked;
+
+                TMP_Text label = btn.GetComponentInChildren<TMP_Text>();
+                if (label != null)
+                {
+                    string starStr = stars > 0 ? $" [{stars}/3]" : "";
+                    string lockStr = unlocked ? "" : " (Locked)";
+                    label.text = $"{i + 1}. {levels[i].levelTitle}{starStr}{lockStr}";
+                }
+            }
+        }
 
         public void SetTimedMode(bool enabled)
         {

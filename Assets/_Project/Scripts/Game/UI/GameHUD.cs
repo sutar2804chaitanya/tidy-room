@@ -1,4 +1,5 @@
 using System.Text;
+using TMPro;
 using TidyRoom.Data;
 using TidyRoom.Gameplay;
 using UnityEngine;
@@ -8,18 +9,22 @@ using UnityEngine.UI;
 namespace TidyRoom.UI
 {
     /// <summary>
-    /// Connects gameplay HUD elements (progress, timer, clues, hint, rotate, pause/home).
+    /// Connects gameplay HUD elements (goal cards, progress bar, timer, clues, hint, undo, rotate, pause).
     /// </summary>
     public class GameHUD : MonoBehaviour
     {
         [SerializeField] private LevelManager levelManager;
-        [SerializeField] private Text titleText;
-        [SerializeField] private Text progressText;
-        [SerializeField] private Text statusText;
-        [SerializeField] private Text timerText;
-        [SerializeField] private Text clueText;
+        [SerializeField] private TMP_Text titleText;
+        [SerializeField] private TMP_Text progressText;
+        [SerializeField] private TMP_Text itemsGoalText;
+        [SerializeField] private TMP_Text stainsGoalText;
+        [SerializeField] private TMP_Text dustbinGoalText;
+        [SerializeField] private TMP_Text statusText;
+        [SerializeField] private TMP_Text timerText;
+        [SerializeField] private TMP_Text clueText;
         [SerializeField] private Slider progressBar;
         [SerializeField] private GameObject cluePanel;
+        [SerializeField] private GameObject pausePanel;
         [SerializeField] private string mainMenuSceneName = "00_MainMenu";
 
         private void Start()
@@ -55,7 +60,7 @@ namespace TidyRoom.UI
                 }
                 else
                 {
-                    sb.AppendLine("No special clues for this room.");
+                    sb.AppendLine("Place every item in its matching furniture spot!");
                 }
                 clueText.text = sb.ToString();
             }
@@ -65,6 +70,7 @@ namespace TidyRoom.UI
         {
             if (levelManager == null) return;
             levelManager.OnProgressChanged += UpdateProgress;
+            levelManager.OnGoalsUpdated += UpdateGoalCards;
             levelManager.OnStatusMessage += UpdateStatus;
             levelManager.OnTimerUpdated += UpdateTimer;
         }
@@ -73,12 +79,27 @@ namespace TidyRoom.UI
         {
             if (levelManager == null) return;
             levelManager.OnProgressChanged -= UpdateProgress;
+            levelManager.OnGoalsUpdated -= UpdateGoalCards;
             levelManager.OnStatusMessage -= UpdateStatus;
             levelManager.OnTimerUpdated -= UpdateTimer;
         }
 
         public void OnHintClicked() => levelManager?.RequestHint();
         public void OnRotateClicked() => levelManager?.RotateSelectedItem();
+        public void OnUndoClicked() => levelManager?.UndoLastPlacement();
+
+        public void OnPauseClicked()
+        {
+            if (pausePanel != null) pausePanel.SetActive(true);
+            levelManager?.SetPaused(true);
+        }
+
+        public void OnResumeClicked()
+        {
+            if (pausePanel != null) pausePanel.SetActive(false);
+            levelManager?.SetPaused(false);
+        }
+
         public void OnToggleCluePanel()
         {
             if (cluePanel != null) cluePanel.SetActive(!cluePanel.activeSelf);
@@ -86,11 +107,13 @@ namespace TidyRoom.UI
 
         public void OnRestartClicked()
         {
+            levelManager?.SetPaused(false);
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
         public void OnHomeClicked()
         {
+            levelManager?.SetPaused(false);
             SceneManager.LoadScene(mainMenuSceneName);
         }
 
@@ -101,6 +124,13 @@ namespace TidyRoom.UI
             {
                 progressBar.value = done / (float)total;
             }
+        }
+
+        private void UpdateGoalCards(int itemsDone, int itemsTotal, int stainsDone, int stainsTotal, int binsPending)
+        {
+            if (itemsGoalText != null) itemsGoalText.text = $"Items\n{itemsDone}/{itemsTotal}";
+            if (stainsGoalText != null) stainsGoalText.text = $"Stains\n{stainsDone}/{stainsTotal}";
+            if (dustbinGoalText != null) dustbinGoalText.text = binsPending > 0 ? $"Dustbin\nTap ({binsPending})" : "Dustbin\nReady";
         }
 
         private void UpdateStatus(string msg)

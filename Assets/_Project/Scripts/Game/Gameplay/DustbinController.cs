@@ -37,6 +37,15 @@ namespace TidyRoom.Gameplay
             }
         }
 
+        public void UnregisterTrashAdded()
+        {
+            trashInsideCount = Mathf.Max(0, trashInsideCount - 1);
+            if (trashInsideCount == 0 && dustbinZone != null)
+            {
+                dustbinZone.SetHighlight(false);
+            }
+        }
+
         private void OnMouseDown()
         {
             if (!NeedsEmptying) return;

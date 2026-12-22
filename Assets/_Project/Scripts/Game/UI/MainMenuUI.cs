@@ -1,3 +1,4 @@
+using TMPro;
 using TidyRoom.Data;
 using TidyRoom.Gameplay;
 using UnityEngine;
@@ -7,7 +8,7 @@ using UnityEngine.UI;
 namespace TidyRoom.UI
 {
     /// <summary>
-    /// Connects the Main Menu buttons (Play, Daily Challenge, Pet/Audio Toggles, Coins).
+    /// Connects the Main Menu buttons (Play, Daily Challenge, Pet/Audio/Haptic Toggles, Coins & Stars).
     /// </summary>
     public class MainMenuUI : MonoBehaviour
     {
@@ -16,9 +17,10 @@ namespace TidyRoom.UI
 
         [Header("Optional References")]
         [SerializeField] private DailyChallengeManager dailyChallengeManager;
-        [SerializeField] private Text coinsText;
-        [SerializeField] private Text livesText;
-        [SerializeField] private Text dailyStatusText;
+        [SerializeField] private TMP_Text coinsText;
+        [SerializeField] private TMP_Text starsText;
+        [SerializeField] private TMP_Text livesText;
+        [SerializeField] private TMP_Text dailyStatusText;
         [SerializeField] private Toggle petToggle;
         [SerializeField] private Toggle soundToggle;
         [SerializeField] private Toggle musicToggle;
@@ -77,6 +79,16 @@ namespace TidyRoom.UI
             if (coinsText != null)
             {
                 coinsText.text = $"{ProgressionManager.Instance.Data.coins}";
+            }
+
+            if (starsText != null)
+            {
+                int totalStars = 0;
+                foreach (var entry in ProgressionManager.Instance.Data.levelProgress)
+                {
+                    totalStars += entry.bestStars;
+                }
+                starsText.text = $"{totalStars} Stars";
             }
 
             if (livesText != null)

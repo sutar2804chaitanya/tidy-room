@@ -21,6 +21,9 @@ namespace Core.DragDrop
 
         public bool IsPlaced { get; private set; }
         public string PlacedZoneId { get; private set; }
+        public DropZone2D PlacedZone { get; private set; }
+        public Vector3 PlacedPosition { get; private set; }
+        public static bool InputLocked { get; set; }
 
         public event Action<DraggableItem2D> OnSelected;
         public event Action<DraggableItem2D, DropZone2D> OnPlaced;
@@ -65,7 +68,7 @@ namespace Core.DragDrop
 
         private void OnMouseDown()
         {
-            if (IsPlaced) return;
+            if (IsPlaced || InputLocked) return;
             if (mainCamera == null) mainCamera = Camera.main;
 
             isDragging = true;
@@ -113,9 +116,11 @@ namespace Core.DragDrop
             if (matchedZone != null)
             {
                 IsPlaced = true;
+                PlacedZone = matchedZone;
                 PlacedZoneId = matchedZone.zoneId;
+                PlacedPosition = matchedZone.GetSnapPosition(transform.position.z);
                 HapticManager.LightImpact();
-                StartCoroutine(AnimateSnap(matchedZone.GetSnapPosition(transform.position.z)));
+                StartCoroutine(AnimateSnap(PlacedPosition));
                 OnPlaced?.Invoke(this, matchedZone);
             }
             else
@@ -123,6 +128,20 @@ namespace Core.DragDrop
                 StartCoroutine(AnimateReject());
                 OnRejected?.Invoke(this);
             }
+        }
+
+        public void UndoPlacement()
+        {
+            if (!IsPlaced) return;
+            if (PlacedZone != null)
+            {
+                PlacedZone.ReleaseSlot(PlacedPosition);
+            }
+            IsPlaced = false;
+            PlacedZone = null;
+            PlacedZoneId = null;
+            StopAllCoroutines();
+            StartCoroutine(AnimateReject());
         }
 
         private IEnumerator AnimateSnap(Vector3 targetPos)

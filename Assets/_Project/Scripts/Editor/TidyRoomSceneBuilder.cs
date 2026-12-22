@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Core.Audio;
 using Core.CameraTools;
 using Core.UI;
+using TMPro;
 using TidyRoom.Data;
 using TidyRoom.Gameplay;
 using TidyRoom.UI;
@@ -9,7 +10,6 @@ using UnityEditor;
 using UnityEditor.Events;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -17,8 +17,12 @@ using UnityEngine.UI;
 namespace TidyRoom.Editor
 {
     /// <summary>
-    /// One-click Unity Editor builder that generates Levels 1-6, builds both
-    /// 00_MainMenu and 01_Gameplay scenes with wired UI, and registers them in Build Settings.
+    /// One-click Unity Editor builder that:
+    /// - Generates procedural WAV SFX & music
+    /// - Generates all 24 progressive LevelData assets
+    /// - Builds 00_MainMenu and 01_Gameplay with TextMeshPro UI, Goal Cards, Undo, Pause, and 24-level map
+    /// - Configures Android PlayerSettings (API 24+, IL2CPP, ARM64, Portrait, AAB)
+    /// - Validates all 24 levels for reachability & completeness
     /// </summary>
     public static class TidyRoomSceneBuilder
     {
@@ -30,6 +34,7 @@ namespace TidyRoom.Editor
         [MenuItem("Tidy Room/Setup Complete Project (Levels + Scenes)")]
         public static void SetupCompleteProject()
         {
+            ProceduralAudioGenerator.GenerateAllAudio();
             TidyRoomLevelGenerator.GenerateAllLevels();
             EnsureFolder(ScenesFolder);
 
@@ -43,29 +48,37 @@ namespace TidyRoom.Editor
                 new EditorBuildSettingsScene(GameplayPath, true)
             };
 
+            ConfigureAndroidBuildSettings();
+            TidyRoomLevelValidator.ValidateAllLevels();
+
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("[TidyRoom] Complete! Open 00_MainMenu and press Play to test.");
+            Debug.Log("[TidyRoom] Setup Complete! 24 levels, 2 scenes, audio, and Android settings configured.");
+        }
+
+        private static void ConfigureAndroidBuildSettings()
+        {
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
+            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel24;
+            PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
+            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+            EditorUserBuildSettings.buildAppBundle = true;
         }
 
         private static List<LevelData> LoadAllLevels()
         {
-            string[] names =
+            string[] guids = AssetDatabase.FindAssets("t:LevelData", new[] { LevelsFolder });
+            List<string> paths = new List<string>();
+            foreach (string guid in guids)
             {
-                "Level_01_Bedroom.asset",
-                "Level_02_Kitchen.asset",
-                "Level_03_Bathroom.asset",
-                "Level_04_LivingRoom.asset",
-                "Level_05_Office.asset",
-                "Level_06_KidsRoom.asset",
-                "Level_07_ArtStudio.asset",
-                "Level_08_Greenhouse.asset"
-            };
+                paths.Add(AssetDatabase.GUIDToAssetPath(guid));
+            }
+            paths.Sort();
 
             List<LevelData> list = new List<LevelData>();
-            foreach (string file in names)
+            foreach (string p in paths)
             {
-                LevelData lvl = AssetDatabase.LoadAssetAtPath<LevelData>($"{LevelsFolder}/{file}");
+                LevelData lvl = AssetDatabase.LoadAssetAtPath<LevelData>(p);
                 if (lvl != null) list.Add(lvl);
             }
             return list;
@@ -78,7 +91,6 @@ namespace TidyRoom.Editor
             CreateCamera(new Color(0.98f, 0.95f, 0.90f));
             CreateEventSystem();
 
-            // Persistent Managers
             new GameObject("ProgressionManager").AddComponent<ProgressionManager>();
 
             GameObject audioGo = new GameObject("AudioManager");
@@ -92,10 +104,9 @@ namespace TidyRoom.Editor
             DailyChallengeManager dailyMgr = dailyGo.AddComponent<DailyChallengeManager>();
             SetObjectList(dailyMgr, "challengePool", levels);
 
-            // Canvas + SafeArea
             RectTransform safeArea = CreateCanvasWithSafeArea("MainMenuCanvas");
 
-            // Main Menu Panel with Illustrated Cartoon Room Background
+            // Main Menu Panel
             GameObject mainPanel = CreatePanel("MainMenuPanel", safeArea, new Color(0.99f, 0.97f, 0.93f, 1f));
             Sprite splashSprite = TidyRoomLevelGenerator.LoadSpriteAt("Assets/_Project/Art/UI/splash_bg.jpg");
             if (splashSprite != null)
@@ -107,30 +118,31 @@ namespace TidyRoom.Editor
             }
             MainMenuUI mainMenuUI = mainPanel.AddComponent<MainMenuUI>();
 
-            // Top Resource Bar (Lives + Coins)
-            GameObject topBar = CreateBox("TopBar", mainPanel.transform, new Vector2(0, 820), new Vector2(980, 110), new Color(0.15f, 0.20f, 0.35f, 0.78f));
-            Text livesTxt = CreateLabel("LivesText", topBar.transform, "5 Full", 32, new Vector2(-230, 0), new Vector2(280, 70), Color.white);
-            Text coinsTxt = CreateLabel("CoinsText", topBar.transform, "100", 34, new Vector2(230, 0), new Vector2(280, 70), new Color(1f, 0.88f, 0.35f));
+            // Top Bar (Lives, Stars, Coins)
+            GameObject topBar = CreateBox("TopBar", mainPanel.transform, new Vector2(0, 820), new Vector2(1000, 110), new Color(0.14f, 0.22f, 0.42f, 0.85f));
+            TMP_Text livesTxt = CreateLabel("LivesText", topBar.transform, "5 Full", 28, new Vector2(-320, 0), new Vector2(240, 70), Color.white);
+            TMP_Text starsTxt = CreateLabel("StarsText", topBar.transform, "0 Stars", 28, new Vector2(0, 0), new Vector2(260, 70), new Color(1f, 0.92f, 0.45f));
+            TMP_Text coinsTxt = CreateLabel("CoinsText", topBar.transform, "100", 30, new Vector2(320, 0), new Vector2(240, 70), new Color(1f, 0.86f, 0.30f));
 
-            // Title Banner
-            GameObject titleCard = CreateBox("TitleCard", mainPanel.transform, new Vector2(0, 560), new Vector2(820, 210), new Color(0.92f, 0.24f, 0.22f, 0.94f));
-            CreateLabel("Title", titleCard.transform, "TIDY ROOM\nEvery Mess Has a Story", 46, Vector2.zero, new Vector2(780, 180), Color.white);
+            // Title Card
+            GameObject titleCard = CreateBox("TitleCard", mainPanel.transform, new Vector2(0, 560), new Vector2(840, 210), new Color(0.92f, 0.24f, 0.22f, 0.94f));
+            CreateLabel("Title", titleCard.transform, "TIDY ROOM\nEvery Mess Has a Story", 44, Vector2.zero, new Vector2(800, 180), Color.white);
 
-            // Primary Action Buttons
-            Button playBtn = CreateButton("PlayButton", mainPanel.transform, "Play Rooms (1-8)", new Vector2(0, -340), new Vector2(580, 125), new Color(0.24f, 0.76f, 0.34f));
-            Button dailyBtn = CreateButton("DailyButton", mainPanel.transform, "Daily Challenge", new Vector2(0, -490), new Vector2(520, 95), new Color(0.95f, 0.62f, 0.18f));
-            Text dailyTxt = CreateLabel("DailyStatusText", mainPanel.transform, "Daily: +75 Coins", 26, new Vector2(0, -575), new Vector2(500, 45), Color.white);
+            // Play & Daily
+            Button playBtn = CreateButton("PlayButton", mainPanel.transform, "Play Rooms (1-24)", new Vector2(0, -340), new Vector2(600, 125), new Color(0.24f, 0.76f, 0.34f));
+            Button dailyBtn = CreateButton("DailyButton", mainPanel.transform, "Daily Challenge", new Vector2(0, -490), new Vector2(540, 95), new Color(0.95f, 0.62f, 0.18f));
+            TMP_Text dailyTxt = CreateLabel("DailyStatusText", mainPanel.transform, "Daily: +75 Coins", 26, new Vector2(0, -575), new Vector2(500, 45), Color.white);
 
-            // Bottom Navigation Bar (Shop | Home | Scrapbook | Settings)
+            // Bottom Nav Bar
             GameObject navBar = CreateBox("BottomNavBar", mainPanel.transform, new Vector2(0, -790), new Vector2(1040, 140), new Color(0.16f, 0.45f, 0.88f, 0.96f));
             Button shopBtn = CreateButton("NavShopBtn", navBar.transform, "Shop", new Vector2(-360, 0), new Vector2(210, 95), new Color(0.95f, 0.68f, 0.22f));
             CreateButton("NavHomeBtn", navBar.transform, "Home", new Vector2(-120, 0), new Vector2(210, 95), new Color(0.24f, 0.76f, 0.34f));
             Button scrapBtn = CreateButton("NavScrapbookBtn", navBar.transform, "Stories", new Vector2(120, 0), new Vector2(210, 95), new Color(0.75f, 0.48f, 0.88f));
             Button settingsBtn = CreateButton("NavSettingsBtn", navBar.transform, "Settings", new Vector2(360, 0), new Vector2(210, 95), new Color(0.32f, 0.60f, 0.95f));
 
-            // Settings Panel (Music, Sound, Haptic, Hints, Gentle Pet, Notifications)
+            // Settings Panel
             GameObject settingsPanel = CreatePanel("SettingsPanel", safeArea, new Color(0.10f, 0.24f, 0.62f, 0.98f));
-            CreateLabel("SettingsTitle", settingsPanel.transform, "Settings", 52, new Vector2(0, 740), new Vector2(700, 100), new Color(1f, 0.85f, 0.28f));
+            CreateLabel("SettingsTitle", settingsPanel.transform, "Settings", 50, new Vector2(0, 740), new Vector2(700, 100), new Color(1f, 0.85f, 0.28f));
             Toggle musicToggle = CreateToggle("MusicToggle", settingsPanel.transform, "Music", new Vector2(0, 500), Color.white);
             Toggle soundToggle = CreateToggle("SoundToggle", settingsPanel.transform, "Sound", new Vector2(0, 390), Color.white);
             Toggle hapticToggle = CreateToggle("HapticToggle", settingsPanel.transform, "Haptic Vibration", new Vector2(0, 280), Color.white);
@@ -142,6 +154,7 @@ namespace TidyRoom.Editor
 
             SetField(mainMenuUI, "dailyChallengeManager", dailyMgr);
             SetField(mainMenuUI, "coinsText", coinsTxt);
+            SetField(mainMenuUI, "starsText", starsTxt);
             SetField(mainMenuUI, "livesText", livesTxt);
             SetField(mainMenuUI, "dailyStatusText", dailyTxt);
             SetField(mainMenuUI, "petToggle", petToggle);
@@ -151,33 +164,33 @@ namespace TidyRoom.Editor
             SetField(mainMenuUI, "hintsToggle", hintsToggle);
             SetField(mainMenuUI, "notificationsToggle", notifToggle);
 
-            // Level Select Panel (2-Column Grid for 8 Rooms)
+            // Level Select Panel (Scrollable 24-Level Map)
             GameObject levelPanel = CreatePanel("LevelSelectPanel", safeArea, new Color(0.96f, 0.95f, 0.98f, 1f));
             LevelSelectUI levelSelectUI = levelPanel.AddComponent<LevelSelectUI>();
             SetObjectList(levelSelectUI, "levels", levels);
 
-            CreateLabel("LevelSelectTitle", levelPanel.transform, "Choose a Room (1-8)", 46, new Vector2(0, 740), new Vector2(850, 100));
-            Toggle timedToggle = CreateToggle("TimedModeToggle", levelPanel.transform, "Timed Mode", new Vector2(0, 610));
+            CreateLabel("LevelSelectTitle", levelPanel.transform, "Choose a Room (1-24)", 44, new Vector2(0, 780), new Vector2(850, 90));
+            Toggle timedToggle = CreateToggle("TimedModeToggle", levelPanel.transform, "Timed Mode", new Vector2(0, 670));
             UnityEventTools.AddPersistentListener(timedToggle.onValueChanged, levelSelectUI.SetTimedMode);
 
+            RectTransform contentRoot = CreateScrollGrid("LevelScroll", levelPanel.transform, new Vector2(0, -20), new Vector2(960, 1200));
+            List<Button> levelButtons = new List<Button>();
             for (int i = 0; i < levels.Count; i++)
             {
-                int col = i % 2;
-                int row = i / 2;
-                float x = col == 0 ? -245f : 245f;
-                float y = 420f - row * 190f;
-                Button lvlBtn = CreateButton($"LevelBtn_{i + 1}", levelPanel.transform, $"{i + 1}. {levels[i].levelTitle}", new Vector2(x, y), new Vector2(450, 145), new Color(0.28f, 0.62f, 0.88f));
+                Button lvlBtn = CreateButton($"LevelBtn_{i + 1}", contentRoot, $"{i + 1}. {levels[i].levelTitle}", Vector2.zero, new Vector2(440, 130), new Color(0.28f, 0.62f, 0.88f));
                 UnityEventTools.AddIntPersistentListener(lvlBtn.onClick, levelSelectUI.SelectLevelByIndex, i);
+                levelButtons.Add(lvlBtn);
             }
-            Button levelBackBtn = CreateButton("LevelBackBtn", levelPanel.transform, "Back", new Vector2(0, -640), new Vector2(360, 95), new Color(0.75f, 0.75f, 0.78f));
+            SetObjectList(levelSelectUI, "levelButtons", levelButtons);
+            Button levelBackBtn = CreateButton("LevelBackBtn", levelPanel.transform, "Back", new Vector2(0, -760), new Vector2(360, 95), new Color(0.75f, 0.75f, 0.78f));
             levelPanel.SetActive(false);
 
             // Decor Shop Panel
             GameObject shopPanel = CreatePanel("DecorShopPanel", safeArea, new Color(0.98f, 0.95f, 0.92f, 1f));
             DecorShopUI shopUI = shopPanel.AddComponent<DecorShopUI>();
             CreateLabel("ShopTitle", shopPanel.transform, "Decoration Shop", 46, new Vector2(0, 700), new Vector2(800, 100));
-            Text shopCoins = CreateLabel("ShopCoins", shopPanel.transform, "0", 34, new Vector2(0, 580), new Vector2(400, 60));
-            Text shopFeedback = CreateLabel("ShopFeedback", shopPanel.transform, "Unlock cozy items for your rooms!", 28, new Vector2(0, -280), new Vector2(800, 80));
+            TMP_Text shopCoins = CreateLabel("ShopCoins", shopPanel.transform, "0", 34, new Vector2(0, 580), new Vector2(400, 60));
+            TMP_Text shopFeedback = CreateLabel("ShopFeedback", shopPanel.transform, "Unlock cozy items for your rooms!", 28, new Vector2(0, -280), new Vector2(800, 80));
             SetField(shopUI, "coinsText", shopCoins);
             SetField(shopUI, "feedbackText", shopFeedback);
 
@@ -195,12 +208,11 @@ namespace TidyRoom.Editor
             GameObject scrapPanel = CreatePanel("ScrapbookPanel", safeArea, new Color(0.97f, 0.94f, 0.98f, 1f));
             ScrapbookUI scrapUI = scrapPanel.AddComponent<ScrapbookUI>();
             CreateLabel("ScrapTitle", scrapPanel.transform, "Story Scrapbook", 46, new Vector2(0, 700), new Vector2(800, 100));
-            Text storiesTxt = CreateLabel("StoriesList", scrapPanel.transform, "No memories yet.", 28, new Vector2(0, 100), new Vector2(860, 900));
+            TMP_Text storiesTxt = CreateLabel("StoriesList", scrapPanel.transform, "No memories yet.", 28, new Vector2(0, 100), new Vector2(860, 900));
             SetField(scrapUI, "storiesListText", storiesTxt);
             Button scrapBackBtn = CreateButton("ScrapBackBtn", scrapPanel.transform, "Back", new Vector2(0, -520), new Vector2(360, 90), new Color(0.75f, 0.75f, 0.78f));
             scrapPanel.SetActive(false);
 
-            // Wire panel switching buttons
             UnityEventTools.AddPersistentListener(dailyBtn.onClick, mainMenuUI.OnDailyChallengePressed);
             UnityEventTools.AddBoolPersistentListener(playBtn.onClick, levelPanel.SetActive, true);
             UnityEventTools.AddBoolPersistentListener(levelBackBtn.onClick, levelPanel.SetActive, false);
@@ -234,6 +246,10 @@ namespace TidyRoom.Editor
             SetField(levelManager, "hintSystem", hintSystem);
             SetField(levelManager, "petController", petController);
             SetField(levelManager, "beforeAfterController", beforeAfter);
+            SetField(levelManager, "dustbinSprite", TidyRoomLevelGenerator.LoadSpriteAt("Assets/_Project/Art/Items/ui_dustbin.png"));
+            SetField(levelManager, "placeSfx", AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/sfx_place.wav"));
+            SetField(levelManager, "rejectSfx", AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/sfx_reject.wav"));
+            SetField(levelManager, "winSfx", AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/sfx_win.wav"));
 
             RectTransform safeArea = CreateCanvasWithSafeArea("GameplayCanvas");
 
@@ -243,45 +259,73 @@ namespace TidyRoom.Editor
             StretchFull(hudGo.GetComponent<RectTransform>());
             GameHUD hud = hudGo.AddComponent<GameHUD>();
 
-            GameObject topHud = CreateBox("TopHudBar", hudGo.transform, new Vector2(0, 810), new Vector2(1020, 170), new Color(0.16f, 0.34f, 0.68f, 0.92f));
-            Text titleTxt = CreateLabel("TitleText", topHud.transform, "Maya's Cozy Bedroom", 32, new Vector2(0, 48), new Vector2(560, 50), Color.white);
-            Slider progBar = CreateSlider("ProgressBar", topHud.transform, new Vector2(-40, -10), new Vector2(560, 34));
-            Text progressTxt = CreateLabel("ProgressText", topHud.transform, "0 / 9", 28, new Vector2(310, -10), new Vector2(140, 45), new Color(1f, 0.88f, 0.35f));
-            Text timerTxt = CreateLabel("TimerText", topHud.transform, "02:00", 28, new Vector2(390, 48), new Vector2(170, 45), Color.white);
-            Text statusTxt = CreateLabel("StatusText", hudGo.transform, "Drag items to their spots • Scrub stains • Empty dustbin", 26, new Vector2(0, 680), new Vector2(960, 65), new Color(0.18f, 0.16f, 0.14f));
+            GameObject topHud = CreateBox("TopHudBar", hudGo.transform, new Vector2(0, 790), new Vector2(1020, 220), new Color(0.16f, 0.34f, 0.68f, 0.93f));
+            TMP_Text titleTxt = CreateLabel("TitleText", topHud.transform, "Maya's Morning Bedroom", 30, new Vector2(0, 75), new Vector2(580, 48), Color.white);
+            Slider progBar = CreateSlider("ProgressBar", topHud.transform, new Vector2(-50, 25), new Vector2(520, 28));
+            TMP_Text progressTxt = CreateLabel("ProgressText", topHud.transform, "0 / 9", 26, new Vector2(290, 25), new Vector2(130, 42), new Color(1f, 0.88f, 0.35f));
+            TMP_Text timerTxt = CreateLabel("TimerText", topHud.transform, "02:00", 26, new Vector2(400, 75), new Vector2(160, 42), Color.white);
 
-            Button homeBtn = CreateButton("HomeBtn", topHud.transform, "Home", new Vector2(-395, 25), new Vector2(160, 75), new Color(0.92f, 0.45f, 0.32f));
-            Button rotateBtn = CreateButton("RotateBtn", hudGo.transform, "Rotate 90°", new Vector2(-310, -800), new Vector2(270, 100), new Color(0.28f, 0.62f, 0.92f));
-            Button hintBtn = CreateButton("HintBtn", hudGo.transform, "Hint", new Vector2(0, -800), new Vector2(250, 100), new Color(0.95f, 0.68f, 0.22f));
-            Button clueBtn = CreateButton("ClueBtn", hudGo.transform, "Clues", new Vector2(310, -800), new Vector2(250, 100), new Color(0.28f, 0.74f, 0.46f));
+            // Goal Cards inside TopHudBar
+            GameObject g1 = CreateBox("GoalItems", topHud.transform, new Vector2(-280, -48), new Vector2(240, 82), new Color(0.24f, 0.48f, 0.86f, 1f));
+            TMP_Text itemsGoalTxt = CreateLabel("ItemsGoalText", g1.transform, "Items\n0/8", 22, Vector2.zero, new Vector2(220, 74), Color.white);
+            GameObject g2 = CreateBox("GoalStains", topHud.transform, new Vector2(0, -48), new Vector2(240, 82), new Color(0.24f, 0.48f, 0.86f, 1f));
+            TMP_Text stainsGoalTxt = CreateLabel("StainsGoalText", g2.transform, "Stains\n0/1", 22, Vector2.zero, new Vector2(220, 74), Color.white);
+            GameObject g3 = CreateBox("GoalDustbin", topHud.transform, new Vector2(280, -48), new Vector2(240, 82), new Color(0.24f, 0.48f, 0.86f, 1f));
+            TMP_Text dustbinGoalTxt = CreateLabel("DustbinGoalText", g3.transform, "Dustbin\nReady", 22, Vector2.zero, new Vector2(220, 74), Color.white);
 
+            TMP_Text statusTxt = CreateLabel("StatusText", hudGo.transform, "Drag items to their spots • Scrub stains • Empty dustbin", 24, new Vector2(0, 640), new Vector2(960, 55), new Color(0.18f, 0.16f, 0.14f));
+
+            Button pauseBtn = CreateButton("PauseBtn", topHud.transform, "II", new Vector2(-415, 55), new Vector2(105, 72), new Color(0.92f, 0.45f, 0.32f));
+            Button undoBtn = CreateButton("UndoBtn", hudGo.transform, "Undo", new Vector2(-360, -800), new Vector2(205, 95), new Color(0.68f, 0.52f, 0.88f));
+            Button rotateBtn = CreateButton("RotateBtn", hudGo.transform, "Rotate", new Vector2(-120, -800), new Vector2(220, 95), new Color(0.28f, 0.62f, 0.92f));
+            Button hintBtn = CreateButton("HintBtn", hudGo.transform, "Hint", new Vector2(125, -800), new Vector2(210, 95), new Color(0.95f, 0.68f, 0.22f));
+            Button clueBtn = CreateButton("ClueBtn", hudGo.transform, "Clues", new Vector2(360, -800), new Vector2(205, 95), new Color(0.28f, 0.74f, 0.46f));
+
+            // Clue Panel
             GameObject cluePanel = CreatePanel("CluePanel", safeArea, new Color(1f, 0.98f, 0.92f, 0.97f));
-            Text clueTxt = CreateLabel("ClueText", cluePanel.transform, "Clues...", 32, new Vector2(0, 80), new Vector2(840, 600));
+            TMP_Text clueTxt = CreateLabel("ClueText", cluePanel.transform, "Clues...", 32, new Vector2(0, 80), new Vector2(840, 600));
             Button closeClueBtn = CreateButton("CloseClueBtn", cluePanel.transform, "Got It!", new Vector2(0, -340), new Vector2(340, 95), new Color(0.24f, 0.76f, 0.34f));
             UnityEventTools.AddPersistentListener(closeClueBtn.onClick, hud.OnToggleCluePanel);
             cluePanel.SetActive(false);
+
+            // Pause Panel
+            GameObject pausePanel = CreatePanel("PausePanel", safeArea, new Color(0.10f, 0.20f, 0.48f, 0.95f));
+            CreateLabel("PauseTitle", pausePanel.transform, "Game Paused", 52, new Vector2(0, 360), new Vector2(700, 100), Color.white);
+            Button resumeBtn = CreateButton("ResumeBtn", pausePanel.transform, "Resume", new Vector2(0, 140), new Vector2(460, 110), new Color(0.24f, 0.76f, 0.34f));
+            Button pauseRestartBtn = CreateButton("PauseRestartBtn", pausePanel.transform, "Restart Room", new Vector2(0, -10), new Vector2(460, 100), new Color(0.32f, 0.65f, 0.92f));
+            Button pauseHomeBtn = CreateButton("PauseHomeBtn", pausePanel.transform, "Main Menu", new Vector2(0, -160), new Vector2(460, 100), new Color(0.85f, 0.42f, 0.35f));
+            UnityEventTools.AddPersistentListener(resumeBtn.onClick, hud.OnResumeClicked);
+            UnityEventTools.AddPersistentListener(pauseRestartBtn.onClick, hud.OnRestartClicked);
+            UnityEventTools.AddPersistentListener(pauseHomeBtn.onClick, hud.OnHomeClicked);
+            pausePanel.SetActive(false);
 
             SetField(hud, "levelManager", levelManager);
             SetField(hud, "titleText", titleTxt);
             SetField(hud, "progressBar", progBar);
             SetField(hud, "progressText", progressTxt);
+            SetField(hud, "itemsGoalText", itemsGoalTxt);
+            SetField(hud, "stainsGoalText", stainsGoalTxt);
+            SetField(hud, "dustbinGoalText", dustbinGoalTxt);
             SetField(hud, "statusText", statusTxt);
             SetField(hud, "timerText", timerTxt);
             SetField(hud, "clueText", clueTxt);
             SetField(hud, "cluePanel", cluePanel);
+            SetField(hud, "pausePanel", pausePanel);
 
-            UnityEventTools.AddPersistentListener(homeBtn.onClick, hud.OnHomeClicked);
+            UnityEventTools.AddPersistentListener(pauseBtn.onClick, hud.OnPauseClicked);
+            UnityEventTools.AddPersistentListener(undoBtn.onClick, hud.OnUndoClicked);
             UnityEventTools.AddPersistentListener(rotateBtn.onClick, hud.OnRotateClicked);
             UnityEventTools.AddPersistentListener(hintBtn.onClick, hud.OnHintClicked);
             UnityEventTools.AddPersistentListener(clueBtn.onClick, hud.OnToggleCluePanel);
 
             // Results Panel
             GameObject resultsPanel = CreatePanel("ResultsPanel", safeArea, new Color(0.99f, 0.97f, 0.94f, 0.97f));
+            resultsPanel.AddComponent<CanvasGroup>();
             ResultsUI resultsUI = resultsPanel.AddComponent<ResultsUI>();
 
-            Text resTitleTxt = CreateLabel("ResultsTitleText", resultsPanel.transform, "Room Tidy!", 54, new Vector2(0, 560), new Vector2(760, 110), new Color(0.20f, 0.68f, 0.34f));
-            Text starsTxt = CreateLabel("StarsText", resultsPanel.transform, "3 / 3 Stars", 46, new Vector2(0, 420), new Vector2(700, 90));
-            Text breakdownTxt = CreateLabel("ScoreBreakdownText", resultsPanel.transform, "Total: 100%", 32, new Vector2(0, 210), new Vector2(780, 270));
+            TMP_Text resTitleTxt = CreateLabel("ResultsTitleText", resultsPanel.transform, "Room Tidy!", 54, new Vector2(0, 560), new Vector2(760, 110), new Color(0.20f, 0.68f, 0.34f));
+            TMP_Text starsTxt = CreateLabel("StarsText", resultsPanel.transform, "3 / 3 Stars", 46, new Vector2(0, 420), new Vector2(700, 90));
+            TMP_Text breakdownTxt = CreateLabel("ScoreBreakdownText", resultsPanel.transform, "Total: 100%", 32, new Vector2(0, 210), new Vector2(780, 270));
             CreateLabel("BeforeAfterLabel", resultsPanel.transform, "Slide Before / After", 26, new Vector2(0, 5), new Vector2(500, 45));
             Slider baSlider = CreateSlider("BeforeAfterSlider", resultsPanel.transform, new Vector2(0, -60), new Vector2(680, 50));
             Button nextBtn = CreateButton("NextLevelBtn", resultsPanel.transform, "Next Level", new Vector2(0, -210), new Vector2(520, 110), new Color(0.24f, 0.76f, 0.34f));
@@ -304,6 +348,41 @@ namespace TidyRoom.Editor
             resultsPanel.SetActive(false);
 
             EditorSceneManager.SaveScene(scene, GameplayPath);
+        }
+
+        private static RectTransform CreateScrollGrid(string name, Transform parent, Vector2 pos, Vector2 size)
+        {
+            GameObject scrollGo = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Mask), typeof(ScrollRect));
+            scrollGo.transform.SetParent(parent, false);
+            RectTransform rt = scrollGo.GetComponent<RectTransform>();
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = size;
+            scrollGo.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.01f);
+            scrollGo.GetComponent<Mask>().showMaskGraphic = false;
+
+            GameObject content = new GameObject("Content", typeof(RectTransform), typeof(GridLayoutGroup), typeof(ContentSizeFitter));
+            content.transform.SetParent(scrollGo.transform, false);
+            RectTransform crt = content.GetComponent<RectTransform>();
+            crt.anchorMin = new Vector2(0.5f, 1f);
+            crt.anchorMax = new Vector2(0.5f, 1f);
+            crt.pivot = new Vector2(0.5f, 1f);
+            crt.sizeDelta = new Vector2(size.x, 0f);
+
+            GridLayoutGroup grid = content.GetComponent<GridLayoutGroup>();
+            grid.cellSize = new Vector2(440, 130);
+            grid.spacing = new Vector2(24, 24);
+            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            grid.constraintCount = 2;
+            grid.childAlignment = TextAnchor.UpperCenter;
+
+            ContentSizeFitter fitter = content.GetComponent<ContentSizeFitter>();
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            ScrollRect sr = scrollGo.GetComponent<ScrollRect>();
+            sr.content = crt;
+            sr.horizontal = false;
+            sr.vertical = true;
+            return crt;
         }
 
         private static void PopulateDecorCatalog(DecorShopUI shopUI)
@@ -350,17 +429,6 @@ namespace TidyRoom.Editor
             return cam;
         }
 
-        private static GameObject CreateBox(string name, Transform parent, Vector2 pos, Vector2 size, Color color)
-        {
-            GameObject go = new GameObject(name, typeof(RectTransform));
-            go.transform.SetParent(parent, false);
-            RectTransform rt = go.GetComponent<RectTransform>();
-            rt.anchoredPosition = pos;
-            rt.sizeDelta = size;
-            go.AddComponent<Image>().color = color;
-            return go;
-        }
-
         private static void CreateEventSystem()
         {
             GameObject es = new GameObject("EventSystem");
@@ -392,23 +460,32 @@ namespace TidyRoom.Editor
             GameObject go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
             StretchFull(go.GetComponent<RectTransform>());
-            Image img = go.AddComponent<Image>();
-            img.color = color;
+            go.AddComponent<Image>().color = color;
             return go;
         }
 
-        private static Text CreateLabel(string name, Transform parent, string text, int fontSize, Vector2 pos, Vector2 size, Color? textColor = null)
+        private static GameObject CreateBox(string name, Transform parent, Vector2 pos, Vector2 size, Color color)
         {
             GameObject go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
             RectTransform rt = go.GetComponent<RectTransform>();
             rt.anchoredPosition = pos;
             rt.sizeDelta = size;
-            Text t = go.AddComponent<Text>();
+            go.AddComponent<Image>().color = color;
+            return go;
+        }
+
+        private static TMP_Text CreateLabel(string name, Transform parent, string text, int fontSize, Vector2 pos, Vector2 size, Color? textColor = null)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = size;
+            TextMeshProUGUI t = go.AddComponent<TextMeshProUGUI>();
             t.text = text;
-            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             t.fontSize = fontSize;
-            t.alignment = TextAnchor.MiddleCenter;
+            t.alignment = TextAlignmentOptions.Center;
             t.color = textColor ?? new Color(0.20f, 0.18f, 0.16f);
             return t;
         }
@@ -420,11 +497,12 @@ namespace TidyRoom.Editor
             RectTransform rt = go.GetComponent<RectTransform>();
             rt.anchoredPosition = pos;
             rt.sizeDelta = size;
-            Image img = go.AddComponent<Image>();
-            img.color = bgColor;
+            go.AddComponent<Image>().color = bgColor;
             Button btn = go.AddComponent<Button>();
-            Text t = CreateLabel("Label", go.transform, label, 30, Vector2.zero, size);
-            t.color = Color.white;
+            TMP_Text t = CreateLabel("Label", go.transform, label, 28, Vector2.zero, size - new Vector2(16, 12), Color.white);
+            t.enableAutoSizing = true;
+            t.fontSizeMin = 18;
+            t.fontSizeMax = 30;
             return btn;
         }
 
@@ -453,8 +531,8 @@ namespace TidyRoom.Editor
             toggle.targetGraphic = bgImg;
             toggle.graphic = checkImg;
 
-            Text t = CreateLabel("Label", go.transform, label, 28, new Vector2(40, 0), new Vector2(360, 60), labelColor);
-            t.alignment = TextAnchor.MiddleLeft;
+            TMP_Text t = CreateLabel("Label", go.transform, label, 28, new Vector2(40, 0), new Vector2(360, 60), labelColor);
+            t.alignment = TextAlignmentOptions.MidlineLeft;
             return toggle;
         }
 
