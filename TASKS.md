@@ -17,4 +17,6 @@
 - [x] Upgrade UI to **TextMeshPro** with glossy rounded casual style, Goal Cards at top, Coin & Star bar, 24-Level Map with locks
 - [x] Add Editor level validator (`TidyRoomLevelValidator`) and non-destructive setup menu
 - [x] Document optional extra art in `ART_NEEDED.md`
-- [ ] Verify in Unity 6.7 (`6000.7.1f1`) batch mode: 0 compile errors, generate 24 levels + scenes, run validator
+- [x] Verify in Unity 6.7 (`6000.7.1f1`) batch mode: 0 compile errors, generate 24 levels + scenes, run validator (`[Validator] SUCCESS: All 24 levels and both scenes are valid and completable!`)
+- [x] Confirm saved scenes (`00_MainMenu.unity`, `01_Gameplay.unity`) have valid GUIDs (no `{fileID: 0}`) in `levels`, `challengePool`, `currentLevel`, and `orderedLevels`
+- [ ] Manual Play Mode walkthrough + device screenshot check on Android (16:9, 19.5:9, 20:9)

@@ -4,6 +4,13 @@ using UnityEngine;
 
 namespace TidyRoom.Data
 {
+    public enum ZoneBehavior
+    {
+        Surface,    // Bed, desk, table, sofa — items stay visible on top
+        Shelf,      // Bookshelf, rack, shelf — items snap upright into exact slots
+        Container   // Wardrobe, fridge, toy box, dustbin, cabinet — item shrinks inside & disappears
+    }
+
     [Serializable]
     public class DropZoneData
     {
@@ -14,6 +21,7 @@ namespace TidyRoom.Data
         public Color placeholderColor = new Color(0.8f, 0.85f, 0.9f, 0.45f);
         public float snapRadius = 1.6f;
         public bool isDustbin;
+        public ZoneBehavior behavior = ZoneBehavior.Surface;
     }
 
     [Serializable]

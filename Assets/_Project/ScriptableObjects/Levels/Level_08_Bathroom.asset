@@ -1,0 +1,247 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951904de5747c6b4daf6ab287002c0ac, type: 3}
+  m_Name: Level_08_Bathroom
+  m_EditorClassIdentifier: Assembly-CSharp::TidyRoom.Data.LevelData
+  levelId: level_08_bathroom
+  levelTitle: Busy Bathroom
+  characterName: Nora
+  roomType: 2
+  timedModeSeconds: 127
+  coinReward: 85
+  backgroundMessy: {fileID: 21300000, guid: cb99e4c18cbb6cc47b0594204cda3e3a, type: 3}
+  backgroundClean: {fileID: 21300000, guid: cb99e4c18cbb6cc47b0594204cda3e3a, type: 3}
+  roomBackgroundColor: {r: 0.9, g: 0.96, b: 0.98, a: 1}
+  clues:
+  - clueId: nora_towel
+    description: Nora hangs her bath towel on the heated rack.
+    targetItemId: bath_towel
+    preferredZoneId: towel_rack
+  zones:
+  - zoneId: towel_rack
+    label: Towel Rack
+    position: {x: 1.6, y: 1.2}
+    size: {x: 1.6, y: 1.5}
+    placeholderColor: {r: 0, g: 1, b: 1, a: 1}
+    snapRadius: 1.6
+    isDustbin: 0
+    behavior: 1
+  - zoneId: vanity_shelf
+    label: Shelf
+    position: {x: -1.6, y: 1.2}
+    size: {x: 1.8, y: 1.4}
+    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
+    snapRadius: 1.6
+    isDustbin: 0
+    behavior: 1
+  - zoneId: sink_counter
+    label: Sink
+    position: {x: -0.3, y: 0.1}
+    size: {x: 2, y: 1.3}
+    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+    snapRadius: 1.6
+    isDustbin: 0
+    behavior: 0
+  - zoneId: dustbin
+    label: Bin
+    position: {x: 1.9, y: -1.8}
+    size: {x: 1.1, y: 1.1}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    snapRadius: 1.6
+    isDustbin: 1
+    behavior: 2
+  stains:
+  - stainId: stain_8_0
+    position: {x: -1.2, y: -1.05}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  - stainId: stain_8_1
+    position: {x: 0, y: -1.5}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  items:
+  - itemId: bath_towel
+    displayName: Bath Towel
+    category: 9
+    sprite: {fileID: 21300000, guid: fc88a33d1f49c8b4fae523eb49576792, type: 3}
+    placeholderColor: {r: 0, g: 1, b: 1, a: 1}
+    startPosition: {x: -1.96, y: -1.85}
+    itemSize: {x: 0.95, y: 0.95}
+    startRotationZ: -22
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - towel_rack
+    - vanity_shelf
+  - itemId: toothbrush
+    displayName: Toothbrush
+    category: 9
+    sprite: {fileID: 21300000, guid: e8c03f44c0e0fbc468ee3dd6b7c098f4, type: 3}
+    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
+    startPosition: {x: -0.98, y: -1.85}
+    itemSize: {x: 0.75, y: 0.9}
+    startRotationZ: -3
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - sink_counter
+  - itemId: lotion
+    displayName: Lotion
+    category: 9
+    sprite: {fileID: 21300000, guid: 9efbd257120a35c4f91653315efabccb, type: 3}
+    placeholderColor: {r: 1, g: 0, b: 1, a: 1}
+    startPosition: {x: 0, y: -1.85}
+    itemSize: {x: 0.75, y: 0.9}
+    startRotationZ: 16
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - vanity_shelf
+    - sink_counter
+  - itemId: shampoo
+    displayName: Shampoo
+    category: 9
+    sprite: {fileID: 21300000, guid: bbe7e1d144c8cc7449351dfadbb03940, type: 3}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: 0.98, y: -1.85}
+    itemSize: {x: 0.75, y: 0.95}
+    startRotationZ: -9
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - vanity_shelf
+  - itemId: rubber_duck
+    displayName: Rubber Duck
+    category: 2
+    sprite: {fileID: 21300000, guid: 5876176b9962446409a5c89f0c691bd7, type: 3}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: 1.96, y: -1.85}
+    itemSize: {x: 0.75, y: 0.75}
+    startRotationZ: 10
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - sink_counter
+    - vanity_shelf
+  - itemId: tissue_trash
+    displayName: Used Tissues
+    category: 6
+    sprite: {fileID: 21300000, guid: 108eb9ca34d06094980f70ed6bba1a62, type: 3}
+    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+    startPosition: {x: -1.96, y: -2.47}
+    itemSize: {x: 0.7, y: 0.7}
+    startRotationZ: -15
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - dustbin
+  - itemId: bath_towel_v1
+    displayName: Spare Bath Towel
+    category: 9
+    sprite: {fileID: 21300000, guid: fc88a33d1f49c8b4fae523eb49576792, type: 3}
+    placeholderColor: {r: 0, g: 1, b: 1, a: 1}
+    startPosition: {x: -0.98, y: -2.47}
+    itemSize: {x: 0.874, y: 0.874}
+    startRotationZ: 4
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - towel_rack
+    - vanity_shelf
+  - itemId: toothbrush_v1
+    displayName: Spare Toothbrush
+    category: 9
+    sprite: {fileID: 21300000, guid: e8c03f44c0e0fbc468ee3dd6b7c098f4, type: 3}
+    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
+    startPosition: {x: 0, y: -2.47}
+    itemSize: {x: 0.69, y: 0.828}
+    startRotationZ: -21
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - sink_counter
+  - itemId: lotion_v1
+    displayName: Spare Lotion
+    category: 9
+    sprite: {fileID: 21300000, guid: 9efbd257120a35c4f91653315efabccb, type: 3}
+    placeholderColor: {r: 1, g: 0, b: 1, a: 1}
+    startPosition: {x: 0.98, y: -2.47}
+    itemSize: {x: 0.69, y: 0.828}
+    startRotationZ: -2
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - vanity_shelf
+    - sink_counter
+  - itemId: shampoo_v1
+    displayName: Spare Shampoo
+    category: 9
+    sprite: {fileID: 21300000, guid: bbe7e1d144c8cc7449351dfadbb03940, type: 3}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: 1.96, y: -2.47}
+    itemSize: {x: 0.69, y: 0.874}
+    startRotationZ: 17
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - vanity_shelf
+  - itemId: rubber_duck_v1
+    displayName: Spare Rubber Duck
+    category: 2
+    sprite: {fileID: 21300000, guid: 5876176b9962446409a5c89f0c691bd7, type: 3}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: -1.96, y: -3.0900002}
+    itemSize: {x: 0.69, y: 0.69}
+    startRotationZ: -8
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - sink_counter
+    - vanity_shelf
+  - itemId: tissue_trash_v1
+    displayName: Spare Used Tissues
+    category: 6
+    sprite: {fileID: 21300000, guid: 108eb9ca34d06094980f70ed6bba1a62, type: 3}
+    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+    startPosition: {x: -0.98, y: -3.0900002}
+    itemSize: {x: 0.644, y: 0.644}
+    startRotationZ: 11
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - dustbin
+  - itemId: nora_postcard_8
+    displayName: Seaside Postcard
+    category: 5
+    sprite: {fileID: 21300000, guid: eac9fdbea538e934abb2638886dc44b1, type: 3}
+    placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
+    startPosition: {x: 0, y: -1.25}
+    itemSize: {x: 0.75, y: 0.75}
+    startRotationZ: 8
+    allowRotation: 0
+    isHiddenStoryItem: 1
+    storySnippet: Nora dreams of opening a seaside wellness retreat.
+    validZoneIds: []

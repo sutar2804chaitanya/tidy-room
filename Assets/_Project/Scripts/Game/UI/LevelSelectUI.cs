@@ -42,6 +42,17 @@ namespace TidyRoom.UI
                     string lockStr = unlocked ? "" : " (Locked)";
                     label.text = $"{i + 1}. {levels[i].levelTitle}{starStr}{lockStr}";
                 }
+
+                Transform thumbT = btn.transform.Find("RoomThumb");
+                if (thumbT != null)
+                {
+                    Image thumb = thumbT.GetComponent<Image>();
+                    if (thumb != null && levels[i].backgroundClean != null)
+                    {
+                        thumb.sprite = levels[i].backgroundClean;
+                        thumb.color = unlocked ? Color.white : new Color(0.55f, 0.55f, 0.55f, 0.8f);
+                    }
+                }
             }
         }
 

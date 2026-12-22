@@ -1,0 +1,306 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951904de5747c6b4daf6ab287002c0ac, type: 3}
+  m_Name: Level_18_KidsRoom
+  m_EditorClassIdentifier: Assembly-CSharp::TidyRoom.Data.LevelData
+  levelId: level_18_kidsroom
+  levelTitle: Grand Kids' Room
+  characterName: Timmy
+  roomType: 5
+  timedModeSeconds: 109
+  coinReward: 135
+  backgroundMessy: {fileID: 21300000, guid: 4a26552ca08cfcf4a8e25be49ea654a5, type: 3}
+  backgroundClean: {fileID: 21300000, guid: 4a26552ca08cfcf4a8e25be49ea654a5, type: 3}
+  roomBackgroundColor: {r: 0.99, g: 0.95, b: 0.92, a: 1}
+  clues:
+  - clueId: timmy_blocks
+    description: Timmy puts wooden blocks in the Blue Bin.
+    targetItemId: blocks
+    preferredZoneId: blue_bin
+  zones:
+  - zoneId: blue_bin
+    label: Blue Bin
+    position: {x: -1.5, y: 0.6}
+    size: {x: 1.7, y: 1.4}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 2
+  - zoneId: yellow_bin
+    label: Yellow Bin
+    position: {x: 1.5, y: 0.6}
+    size: {x: 1.7, y: 1.4}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 2
+  - zoneId: story_shelf
+    label: Story Shelf
+    position: {x: -1.5, y: 2}
+    size: {x: 1.8, y: 1.3}
+    placeholderColor: {r: 1, g: 0, b: 1, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 1
+  - zoneId: clothes_basket
+    label: Clothes Basket
+    position: {x: 1.5, y: 2}
+    size: {x: 1.7, y: 1.3}
+    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 2
+  - zoneId: dustbin
+    label: Trash Bin
+    position: {x: 1.9, y: -1.8}
+    size: {x: 1.1, y: 1.1}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    snapRadius: 1.408
+    isDustbin: 1
+    behavior: 2
+  stains:
+  - stainId: stain_18_0
+    position: {x: -1.2, y: -1.05}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  - stainId: stain_18_1
+    position: {x: 0, y: -1.5}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  - stainId: stain_18_2
+    position: {x: 1.2, y: -1.05}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  items:
+  - itemId: blocks
+    displayName: Blocks
+    category: 2
+    sprite: {fileID: 21300000, guid: bbcd7135c9c1a1b4e8aea73b96771ae7, type: 3}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: -1.96, y: -1.85}
+    itemSize: {x: 0.9, y: 0.9}
+    startRotationZ: -22
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - blue_bin
+  - itemId: dino_plush
+    displayName: Dino Plush
+    category: 2
+    sprite: {fileID: 21300000, guid: b08821ed2f0335244910e71eaac806eb, type: 3}
+    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
+    startPosition: {x: -0.98, y: -1.85}
+    itemSize: {x: 0.95, y: 0.95}
+    startRotationZ: -3
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - yellow_bin
+  - itemId: novel
+    displayName: Picture Book
+    category: 1
+    sprite: {fileID: 21300000, guid: d3c42cc8c1f672047a33cca43f2e9f33, type: 3}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    startPosition: {x: 0, y: -1.85}
+    itemSize: {x: 0.85, y: 0.95}
+    startRotationZ: 16
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - story_shelf
+  - itemId: hoodie
+    displayName: Hoodie
+    category: 0
+    sprite: {fileID: 21300000, guid: 29151743344856c48a3b81bd1776c5d3, type: 3}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: 0.98, y: -1.85}
+    itemSize: {x: 0.95, y: 0.9}
+    startRotationZ: -9
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - clothes_basket
+  - itemId: paper_ball
+    displayName: Paper Trash
+    category: 6
+    sprite: {fileID: 21300000, guid: dece3b023144d5341872593e209f491e, type: 3}
+    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+    startPosition: {x: 1.96, y: -1.85}
+    itemSize: {x: 0.7, y: 0.7}
+    startRotationZ: 10
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - dustbin
+  - itemId: blocks_v1
+    displayName: Spare Blocks
+    category: 2
+    sprite: {fileID: 21300000, guid: bbcd7135c9c1a1b4e8aea73b96771ae7, type: 3}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: -1.96, y: -2.47}
+    itemSize: {x: 0.828, y: 0.828}
+    startRotationZ: -15
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - blue_bin
+  - itemId: dino_plush_v1
+    displayName: Spare Dino Plush
+    category: 2
+    sprite: {fileID: 21300000, guid: b08821ed2f0335244910e71eaac806eb, type: 3}
+    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
+    startPosition: {x: -0.98, y: -2.47}
+    itemSize: {x: 0.874, y: 0.874}
+    startRotationZ: 4
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - yellow_bin
+  - itemId: novel_v1
+    displayName: Spare Picture Book
+    category: 1
+    sprite: {fileID: 21300000, guid: d3c42cc8c1f672047a33cca43f2e9f33, type: 3}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    startPosition: {x: 0, y: -2.47}
+    itemSize: {x: 0.78200006, y: 0.874}
+    startRotationZ: -21
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - story_shelf
+  - itemId: hoodie_v1
+    displayName: Spare Hoodie
+    category: 0
+    sprite: {fileID: 21300000, guid: 29151743344856c48a3b81bd1776c5d3, type: 3}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: 0.98, y: -2.47}
+    itemSize: {x: 0.874, y: 0.828}
+    startRotationZ: -2
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - clothes_basket
+  - itemId: paper_ball_v1
+    displayName: Spare Paper Trash
+    category: 6
+    sprite: {fileID: 21300000, guid: dece3b023144d5341872593e209f491e, type: 3}
+    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+    startPosition: {x: 1.96, y: -2.47}
+    itemSize: {x: 0.644, y: 0.644}
+    startRotationZ: 17
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - dustbin
+  - itemId: blocks_v2
+    displayName: Extra Blocks
+    category: 2
+    sprite: {fileID: 21300000, guid: bbcd7135c9c1a1b4e8aea73b96771ae7, type: 3}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: -1.96, y: -3.0900002}
+    itemSize: {x: 0.828, y: 0.828}
+    startRotationZ: -8
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - blue_bin
+  - itemId: dino_plush_v2
+    displayName: Extra Dino Plush
+    category: 2
+    sprite: {fileID: 21300000, guid: b08821ed2f0335244910e71eaac806eb, type: 3}
+    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
+    startPosition: {x: -0.98, y: -3.0900002}
+    itemSize: {x: 0.874, y: 0.874}
+    startRotationZ: 11
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - yellow_bin
+  - itemId: novel_v2
+    displayName: Extra Picture Book
+    category: 1
+    sprite: {fileID: 21300000, guid: d3c42cc8c1f672047a33cca43f2e9f33, type: 3}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    startPosition: {x: 0, y: -3.0900002}
+    itemSize: {x: 0.78200006, y: 0.874}
+    startRotationZ: -14
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - story_shelf
+  - itemId: hoodie_v2
+    displayName: Extra Hoodie
+    category: 0
+    sprite: {fileID: 21300000, guid: 29151743344856c48a3b81bd1776c5d3, type: 3}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: 0.98, y: -3.0900002}
+    itemSize: {x: 0.874, y: 0.828}
+    startRotationZ: 5
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - clothes_basket
+  - itemId: paper_ball_v2
+    displayName: Extra Paper Trash
+    category: 6
+    sprite: {fileID: 21300000, guid: dece3b023144d5341872593e209f491e, type: 3}
+    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+    startPosition: {x: 1.96, y: -3.0900002}
+    itemSize: {x: 0.644, y: 0.644}
+    startRotationZ: -20
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - dustbin
+  - itemId: blocks_v3
+    displayName: Blocks
+    category: 2
+    sprite: {fileID: 21300000, guid: bbcd7135c9c1a1b4e8aea73b96771ae7, type: 3}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: -1.96, y: -3.71}
+    itemSize: {x: 0.828, y: 0.828}
+    startRotationZ: -1
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - blue_bin
+  - itemId: timmy_drawing_18
+    displayName: Crayon Rocket
+    category: 5
+    sprite: {fileID: 21300000, guid: eac9fdbea538e934abb2638886dc44b1, type: 3}
+    placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
+    startPosition: {x: 0.9, y: -1.25}
+    itemSize: {x: 0.75, y: 0.75}
+    startRotationZ: 8
+    allowRotation: 0
+    isHiddenStoryItem: 1
+    storySnippet: Timmy drew a rocket ship for his whole family!
+    validZoneIds: []

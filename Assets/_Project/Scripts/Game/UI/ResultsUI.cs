@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using Core.VFX;
 using TMPro;
@@ -10,7 +11,8 @@ using UnityEngine.UI;
 namespace TidyRoom.UI
 {
     /// <summary>
-    /// Displays the end-of-level score breakdown, stars, Before/After slider, and Next Level button.
+    /// Lives on an ALWAYS-ACTIVE GameObject (ResultsController) so it always receives
+    /// OnLevelFinished and OnLevelFailed, while hiding/showing only child panelRoot.
     /// </summary>
     public class ResultsUI : MonoBehaviour
     {
@@ -19,9 +21,11 @@ namespace TidyRoom.UI
         [SerializeField] private GameObject panelRoot;
         [SerializeField] private TMP_Text titleText;
         [SerializeField] private TMP_Text starsText;
+        [SerializeField] private TMP_Text coinsEarnedText;
         [SerializeField] private TMP_Text scoreBreakdownText;
         [SerializeField] private Slider beforeAfterSlider;
         [SerializeField] private Button nextLevelButton;
+        [SerializeField] private Button replayButton;
         [SerializeField] private List<LevelData> orderedLevels = new List<LevelData>();
         [SerializeField] private string mainMenuSceneName = "00_MainMenu";
 
@@ -62,10 +66,7 @@ namespace TidyRoom.UI
                 if (cg != null) StartCoroutine(JuiceEffects.FadeCanvasGroup(cg, 0f, 1f, 0.25f));
             }
 
-            if (titleText != null)
-            {
-                titleText.text = "Room Tidy!";
-            }
+            if (titleText != null) titleText.text = "Congratulations!";
 
             if (beforeAfterSlider != null)
             {
@@ -78,49 +79,84 @@ namespace TidyRoom.UI
                 nextLevelButton.gameObject.SetActive(GetNextLevel() != null);
             }
 
-            if (starsText != null)
+            if (replayButton != null)
             {
-                starsText.text = $"{result.stars} / 3 Stars";
+                TMP_Text lbl = replayButton.GetComponentInChildren<TMP_Text>();
+                if (lbl != null) lbl.text = "Replay";
             }
 
+            int coins = levelManager != null && levelManager.currentLevel != null ? levelManager.currentLevel.coinReward : 50;
             if (scoreBreakdownText != null)
             {
-                int coins = levelManager != null && levelManager.currentLevel != null ? levelManager.currentLevel.coinReward : 50;
                 scoreBreakdownText.text =
-                    $"Total: {result.totalScore}%  |  +{coins} Coins\n" +
+                    $"Total: {result.totalScore}%\n" +
                     $"Accuracy: {result.accuracyScore}/50\n" +
                     $"Clue Match: {result.clueMatchScore}/30\n" +
                     $"Style: {result.styleScore}/20";
+            }
+
+            StartCoroutine(AnimateStarsAndCoins(result.stars, coins));
+        }
+
+        private IEnumerator AnimateStarsAndCoins(int targetStars, int targetCoins)
+        {
+            if (starsText != null)
+            {
+                starsText.text = "0 / 3 Stars";
+                for (int s = 1; s <= targetStars; s++)
+                {
+                    yield return new WaitForSecondsRealtime(0.28f);
+                    starsText.text = $"{s} / 3 Stars";
+                    starsText.transform.localScale = Vector3.one * 1.28f;
+                    float t = 0f;
+                    while (t < 1f)
+                    {
+                        t += Time.unscaledDeltaTime * 5f;
+                        starsText.transform.localScale = Vector3.Lerp(Vector3.one * 1.28f, Vector3.one, t);
+                        yield return null;
+                    }
+                }
+            }
+
+            if (coinsEarnedText != null)
+            {
+                float elapsed = 0f;
+                float dur = 0.65f;
+                while (elapsed < dur)
+                {
+                    elapsed += Time.unscaledDeltaTime;
+                    int shown = Mathf.RoundToInt(Mathf.Lerp(0f, targetCoins, Mathf.Clamp01(elapsed / dur)));
+                    coinsEarnedText.text = $"+{shown} Coins";
+                    yield return null;
+                }
+                coinsEarnedText.text = $"+{targetCoins} Coins";
             }
         }
 
         private void ShowTimeUp()
         {
-            if (panelRoot != null) panelRoot.SetActive(true);
-
-            if (titleText != null)
+            if (panelRoot != null)
             {
-                titleText.text = "Time's Up!";
+                panelRoot.SetActive(true);
+                CanvasGroup cg = panelRoot.GetComponent<CanvasGroup>();
+                if (cg != null) StartCoroutine(JuiceEffects.FadeCanvasGroup(cg, 0f, 1f, 0.25f));
             }
 
-            if (nextLevelButton != null)
-            {
-                nextLevelButton.gameObject.SetActive(false);
-            }
+            if (titleText != null) titleText.text = "Time's Up!";
+            if (starsText != null) starsText.text = "Try Again";
+            if (coinsEarnedText != null) coinsEarnedText.text = "";
+            if (nextLevelButton != null) nextLevelButton.gameObject.SetActive(false);
+            if (beforeAfterSlider != null) beforeAfterSlider.gameObject.SetActive(false);
 
-            if (beforeAfterSlider != null)
+            if (replayButton != null)
             {
-                beforeAfterSlider.gameObject.SetActive(false);
-            }
-
-            if (starsText != null)
-            {
-                starsText.text = "Try Again!";
+                TMP_Text lbl = replayButton.GetComponentInChildren<TMP_Text>();
+                if (lbl != null) lbl.text = "Try Again";
             }
 
             if (scoreBreakdownText != null)
             {
-                scoreBreakdownText.text = "Almost there! Tap Replay to try again or switch to Relaxed Mode.";
+                scoreBreakdownText.text = "Almost there! Tap Try Again or switch to Relaxed Mode.";
             }
         }
 

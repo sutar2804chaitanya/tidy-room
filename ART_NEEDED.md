@@ -20,3 +20,4 @@ If you want even richer variety beyond the included art, here are the recommende
 | `Assets/_Project/Art/UI/icon_star_gold.png` | `256x256` | Glossy 2D cartoon golden 5-point star with thick brown outline and sparkle highlight, transparent background. |
 | `Assets/_Project/Art/UI/icon_coin_gold.png` | `256x256` | Glossy 2D cartoon gold coin with embossed star, thick outline, transparent background. |
 | `Assets/_Project/Art/Items/stain_coffee.png` | `256x256` | 2D cartoon brown coffee spill puddle with thick outline and glossy shine, transparent background. |
+| `Assets/_Project/Art/UI/cat_mascot.png` | `512x512` | Cute 2D cartoon calico cat mascot head icon, thick warm-brown outline, big sparkling eyes, happy smile, pastel cozy style, transparent background. *(Note: image generation quota was temporarily exhausted HTTP 429; currently using `plushie.png` as mascot icon.)* |

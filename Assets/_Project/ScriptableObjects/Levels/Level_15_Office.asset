@@ -1,0 +1,304 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951904de5747c6b4daf6ab287002c0ac, type: 3}
+  m_Name: Level_15_Office
+  m_EditorClassIdentifier: Assembly-CSharp::TidyRoom.Data.LevelData
+  levelId: level_15_office
+  levelTitle: Grand Home Office
+  characterName: Alex
+  roomType: 4
+  timedModeSeconds: 109
+  coinReward: 120
+  backgroundMessy: {fileID: 21300000, guid: d6769b500acf72e47a8f531f7a0003c7, type: 3}
+  backgroundClean: {fileID: 21300000, guid: d6769b500acf72e47a8f531f7a0003c7, type: 3}
+  roomBackgroundColor: {r: 0.93, g: 0.94, b: 0.96, a: 1}
+  clues:
+  - clueId: alex_files
+    description: Alex archives client folders in the filing cabinet.
+    targetItemId: client_folder
+    preferredZoneId: file_cabinet
+  zones:
+  - zoneId: desk_center
+    label: Main Desk
+    position: {x: -0.4, y: 0.2}
+    size: {x: 2.2, y: 1.5}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 0
+  - zoneId: file_cabinet
+    label: Cabinet
+    position: {x: 1.8, y: 0.2}
+    size: {x: 1.5, y: 1.6}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 2
+  - zoneId: book_rack
+    label: Shelf
+    position: {x: -1.8, y: 1.3}
+    size: {x: 1.7, y: 1.4}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 1
+  - zoneId: dustbin
+    label: Paper Bin
+    position: {x: 1.9, y: -1.8}
+    size: {x: 1.1, y: 1.1}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    snapRadius: 1.408
+    isDustbin: 1
+    behavior: 2
+  stains:
+  - stainId: stain_15_0
+    position: {x: -1.2, y: -1.05}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  - stainId: stain_15_1
+    position: {x: 0, y: -1.5}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  - stainId: stain_15_2
+    position: {x: 1.2, y: -1.05}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  items:
+  - itemId: laptop
+    displayName: Laptop
+    category: 4
+    sprite: {fileID: 21300000, guid: 67833adf6292684469bc3f205c800fd7, type: 3}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    startPosition: {x: -1.96, y: -1.85}
+    itemSize: {x: 1.05, y: 0.9}
+    startRotationZ: -22
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - desk_center
+  - itemId: client_folder
+    displayName: Client Folder
+    category: 4
+    sprite: {fileID: 21300000, guid: 4250068b3e6e8b8469089c4ed9fef3c1, type: 3}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: -0.98, y: -1.85}
+    itemSize: {x: 0.85, y: 0.95}
+    startRotationZ: -3
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - file_cabinet
+    - desk_center
+  - itemId: notebook
+    displayName: Notebook
+    category: 1
+    sprite: {fileID: 21300000, guid: 2ef38fbcec3d36344a34a22f2ffc1d0f, type: 3}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: 0, y: -1.85}
+    itemSize: {x: 0.85, y: 0.95}
+    startRotationZ: 16
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - book_rack
+    - desk_center
+  - itemId: stapler
+    displayName: Stapler
+    category: 4
+    sprite: {fileID: 21300000, guid: 8f8030cad30facb49a7ee9e44814546e, type: 3}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    startPosition: {x: 0.98, y: -1.85}
+    itemSize: {x: 0.8, y: 0.65}
+    startRotationZ: -9
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - desk_center
+  - itemId: sticky_trash
+    displayName: Crumpled Notes
+    category: 6
+    sprite: {fileID: 21300000, guid: b9824c888376a4945aadeea03d59f3f1, type: 3}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: 1.96, y: -1.85}
+    itemSize: {x: 0.75, y: 0.75}
+    startRotationZ: 10
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - dustbin
+  - itemId: laptop_v1
+    displayName: Spare Laptop
+    category: 4
+    sprite: {fileID: 21300000, guid: 67833adf6292684469bc3f205c800fd7, type: 3}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    startPosition: {x: -1.96, y: -2.47}
+    itemSize: {x: 0.96599996, y: 0.828}
+    startRotationZ: -15
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - desk_center
+  - itemId: client_folder_v1
+    displayName: Spare Client Folder
+    category: 4
+    sprite: {fileID: 21300000, guid: 4250068b3e6e8b8469089c4ed9fef3c1, type: 3}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: -0.98, y: -2.47}
+    itemSize: {x: 0.78200006, y: 0.874}
+    startRotationZ: 4
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - file_cabinet
+    - desk_center
+  - itemId: notebook_v1
+    displayName: Spare Notebook
+    category: 1
+    sprite: {fileID: 21300000, guid: 2ef38fbcec3d36344a34a22f2ffc1d0f, type: 3}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: 0, y: -2.47}
+    itemSize: {x: 0.78200006, y: 0.874}
+    startRotationZ: -21
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - book_rack
+    - desk_center
+  - itemId: stapler_v1
+    displayName: Spare Stapler
+    category: 4
+    sprite: {fileID: 21300000, guid: 8f8030cad30facb49a7ee9e44814546e, type: 3}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    startPosition: {x: 0.98, y: -2.47}
+    itemSize: {x: 0.736, y: 0.598}
+    startRotationZ: -2
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - desk_center
+  - itemId: sticky_trash_v1
+    displayName: Spare Crumpled Notes
+    category: 6
+    sprite: {fileID: 21300000, guid: b9824c888376a4945aadeea03d59f3f1, type: 3}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: 1.96, y: -2.47}
+    itemSize: {x: 0.69, y: 0.69}
+    startRotationZ: 17
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - dustbin
+  - itemId: laptop_v2
+    displayName: Extra Laptop
+    category: 4
+    sprite: {fileID: 21300000, guid: 67833adf6292684469bc3f205c800fd7, type: 3}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    startPosition: {x: -1.96, y: -3.0900002}
+    itemSize: {x: 0.96599996, y: 0.828}
+    startRotationZ: -8
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - desk_center
+  - itemId: client_folder_v2
+    displayName: Extra Client Folder
+    category: 4
+    sprite: {fileID: 21300000, guid: 4250068b3e6e8b8469089c4ed9fef3c1, type: 3}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: -0.98, y: -3.0900002}
+    itemSize: {x: 0.78200006, y: 0.874}
+    startRotationZ: 11
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - file_cabinet
+    - desk_center
+  - itemId: notebook_v2
+    displayName: Extra Notebook
+    category: 1
+    sprite: {fileID: 21300000, guid: 2ef38fbcec3d36344a34a22f2ffc1d0f, type: 3}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: 0, y: -3.0900002}
+    itemSize: {x: 0.78200006, y: 0.874}
+    startRotationZ: -14
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - book_rack
+    - desk_center
+  - itemId: stapler_v2
+    displayName: Extra Stapler
+    category: 4
+    sprite: {fileID: 21300000, guid: 8f8030cad30facb49a7ee9e44814546e, type: 3}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    startPosition: {x: 0.98, y: -3.0900002}
+    itemSize: {x: 0.736, y: 0.598}
+    startRotationZ: 5
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - desk_center
+  - itemId: sticky_trash_v2
+    displayName: Extra Crumpled Notes
+    category: 6
+    sprite: {fileID: 21300000, guid: b9824c888376a4945aadeea03d59f3f1, type: 3}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: 1.96, y: -3.0900002}
+    itemSize: {x: 0.69, y: 0.69}
+    startRotationZ: -20
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - dustbin
+  - itemId: laptop_v3
+    displayName: Laptop
+    category: 4
+    sprite: {fileID: 21300000, guid: 67833adf6292684469bc3f205c800fd7, type: 3}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    startPosition: {x: -1.96, y: -3.71}
+    itemSize: {x: 0.96599996, y: 0.828}
+    startRotationZ: -1
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - desk_center
+  - itemId: alex_letter_15
+    displayName: Acceptance Letter
+    category: 5
+    sprite: {fileID: 21300000, guid: eac9fdbea538e934abb2638886dc44b1, type: 3}
+    placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
+    startPosition: {x: 0.9, y: -1.25}
+    itemSize: {x: 0.75, y: 0.75}
+    startRotationZ: 8
+    allowRotation: 0
+    isHiddenStoryItem: 1
+    storySnippet: Alex finally got approved for the design fellowship!
+    validZoneIds: []

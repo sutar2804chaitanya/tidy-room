@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Core.CameraTools;
 using Core.Services;
+using TidyRoom.Data;
 using UnityEngine;
 
 namespace Core.DragDrop
@@ -120,7 +121,21 @@ namespace Core.DragDrop
                 PlacedZoneId = matchedZone.zoneId;
                 PlacedPosition = matchedZone.GetSnapPosition(transform.position.z);
                 HapticManager.LightImpact();
-                StartCoroutine(AnimateSnap(PlacedPosition));
+
+                if (matchedZone.behavior == ZoneBehavior.Container)
+                {
+                    StartCoroutine(AnimateShrinkIntoContainer(PlacedPosition));
+                }
+                else if (matchedZone.behavior == ZoneBehavior.Shelf)
+                {
+                    transform.rotation = Quaternion.identity; // Snap upright into shelf
+                    StartCoroutine(AnimateSnap(PlacedPosition, 0.78f));
+                }
+                else
+                {
+                    StartCoroutine(AnimateSnap(PlacedPosition, 0.94f));
+                }
+
                 OnPlaced?.Invoke(this, matchedZone);
             }
             else
@@ -140,11 +155,31 @@ namespace Core.DragDrop
             IsPlaced = false;
             PlacedZone = null;
             PlacedZoneId = null;
+            gameObject.SetActive(true); // Bring back hidden container items!
+            transform.localScale = baseScale;
             StopAllCoroutines();
             StartCoroutine(AnimateReject());
         }
 
-        private IEnumerator AnimateSnap(Vector3 targetPos)
+        private IEnumerator AnimateShrinkIntoContainer(Vector3 targetPos)
+        {
+            Vector3 startPos = transform.position;
+            Vector3 startScale = transform.localScale;
+            float t = 0f;
+            while (t < 1f)
+            {
+                t += Time.deltaTime * 6.5f;
+                float s = Mathf.SmoothStep(0f, 1f, t);
+                transform.position = Vector3.Lerp(startPos, targetPos, s);
+                transform.localScale = Vector3.Lerp(startScale, Vector3.zero, s);
+                yield return null;
+            }
+            transform.position = targetPos;
+            transform.localScale = Vector3.zero;
+            gameObject.SetActive(false);
+        }
+
+        private IEnumerator AnimateSnap(Vector3 targetPos, float targetScaleFactor = 0.96f)
         {
             Vector3 startPos = transform.position;
             float t = 0f;
@@ -153,12 +188,12 @@ namespace Core.DragDrop
                 t += Time.deltaTime * 8f;
                 float s = Mathf.SmoothStep(0f, 1f, t);
                 transform.position = Vector3.Lerp(startPos, targetPos, s);
-                float bounce = 1f + Mathf.Sin(s * Mathf.PI) * 0.12f;
-                transform.localScale = baseScale * (0.96f * bounce);
+                float bounce = 1f + Mathf.Sin(s * Mathf.PI) * 0.14f;
+                transform.localScale = baseScale * (targetScaleFactor * bounce);
                 yield return null;
             }
             transform.position = targetPos;
-            transform.localScale = baseScale * 0.96f;
+            transform.localScale = baseScale * targetScaleFactor;
         }
 
         private IEnumerator AnimateReject()

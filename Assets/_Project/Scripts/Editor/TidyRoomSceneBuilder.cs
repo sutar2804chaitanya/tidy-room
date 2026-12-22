@@ -34,13 +34,13 @@ namespace TidyRoom.Editor
         [MenuItem("Tidy Room/Setup Complete Project (Levels + Scenes)")]
         public static void SetupCompleteProject()
         {
+            GlossyUIArtGenerator.GenerateAllUISprites();
             ProceduralAudioGenerator.GenerateAllAudio();
             TidyRoomLevelGenerator.GenerateAllLevels();
             EnsureFolder(ScenesFolder);
 
-            List<LevelData> levels = LoadAllLevels();
-            BuildMainMenuScene(levels);
-            BuildGameplayScene(levels);
+            BuildMainMenuScene();
+            BuildGameplayScene();
 
             EditorBuildSettings.scenes = new[]
             {
@@ -49,11 +49,11 @@ namespace TidyRoom.Editor
             };
 
             ConfigureAndroidBuildSettings();
-            TidyRoomLevelValidator.ValidateAllLevels();
+            bool valid = TidyRoomLevelValidator.ValidateAllLevels();
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("[TidyRoom] Setup Complete! 24 levels, 2 scenes, audio, and Android settings configured.");
+            Debug.Log($"[TidyRoom] Setup Complete! Validated: {valid}");
         }
 
         private static void ConfigureAndroidBuildSettings()
@@ -84,9 +84,10 @@ namespace TidyRoom.Editor
             return list;
         }
 
-        private static void BuildMainMenuScene(List<LevelData> levels)
+        private static void BuildMainMenuScene()
         {
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            List<LevelData> levels = LoadAllLevels();
 
             CreateCamera(new Color(0.98f, 0.95f, 0.90f));
             CreateEventSystem();
@@ -99,6 +100,7 @@ namespace TidyRoom.Editor
             AudioManager audioMgr = audioGo.AddComponent<AudioManager>();
             SetField(audioMgr, "musicSource", musicSrc);
             SetField(audioMgr, "sfxSource", sfxSrc);
+            SetField(audioMgr, "defaultMusicClip", AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/bgm_cozy.wav"));
 
             GameObject dailyGo = new GameObject("DailyChallengeManager");
             DailyChallengeManager dailyMgr = dailyGo.AddComponent<DailyChallengeManager>();
@@ -177,7 +179,26 @@ namespace TidyRoom.Editor
             List<Button> levelButtons = new List<Button>();
             for (int i = 0; i < levels.Count; i++)
             {
-                Button lvlBtn = CreateButton($"LevelBtn_{i + 1}", contentRoot, $"{i + 1}. {levels[i].levelTitle}", Vector2.zero, new Vector2(440, 130), new Color(0.28f, 0.62f, 0.88f));
+                Button lvlBtn = CreateButton($"LevelBtn_{i + 1}", contentRoot, $"{i + 1}. {levels[i].levelTitle}", Vector2.zero, new Vector2(440, 150), new Color(0.28f, 0.62f, 0.88f));
+                GameObject thumbGo = new GameObject("RoomThumb", typeof(RectTransform), typeof(Image));
+                thumbGo.transform.SetParent(lvlBtn.transform, false);
+                thumbGo.transform.SetAsFirstSibling();
+                RectTransform trt = thumbGo.GetComponent<RectTransform>();
+                trt.anchorMin = new Vector2(0f, 0.5f);
+                trt.anchorMax = new Vector2(0f, 0.5f);
+                trt.anchoredPosition = new Vector2(58, 0);
+                trt.sizeDelta = new Vector2(86, 114);
+                Image thumbImg = thumbGo.GetComponent<Image>();
+                thumbImg.sprite = levels[i].backgroundClean;
+                thumbImg.preserveAspect = true;
+
+                TMP_Text btnLbl = lvlBtn.GetComponentInChildren<TMP_Text>();
+                if (btnLbl != null)
+                {
+                    btnLbl.GetComponent<RectTransform>().anchoredPosition = new Vector2(45, 0);
+                    btnLbl.GetComponent<RectTransform>().sizeDelta = new Vector2(310, 120);
+                }
+
                 UnityEventTools.AddIntPersistentListener(lvlBtn.onClick, levelSelectUI.SelectLevelByIndex, i);
                 levelButtons.Add(lvlBtn);
             }
@@ -226,10 +247,11 @@ namespace TidyRoom.Editor
             EditorSceneManager.SaveScene(scene, MainMenuPath);
         }
 
-        private static void BuildGameplayScene(List<LevelData> levels)
+        private static void BuildGameplayScene()
         {
-            LevelData fallbackLevel = levels != null && levels.Count > 0 ? levels[0] : null;
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            List<LevelData> levels = LoadAllLevels();
+            LevelData fallbackLevel = levels != null && levels.Count > 0 ? levels[0] : null;
 
             Camera cam = CreateCamera(new Color(0.97f, 0.94f, 0.89f));
             cam.gameObject.AddComponent<CameraController2D>();
@@ -318,28 +340,50 @@ namespace TidyRoom.Editor
             UnityEventTools.AddPersistentListener(hintBtn.onClick, hud.OnHintClicked);
             UnityEventTools.AddPersistentListener(clueBtn.onClick, hud.OnToggleCluePanel);
 
-            // Results Panel
-            GameObject resultsPanel = CreatePanel("ResultsPanel", safeArea, new Color(0.99f, 0.97f, 0.94f, 0.97f));
-            resultsPanel.AddComponent<CanvasGroup>();
-            ResultsUI resultsUI = resultsPanel.AddComponent<ResultsUI>();
+            // Cat Mascot reaction badge (top-right under HUD bar)
+            GameObject mascotGo = CreateBox("CatMascotBadge", hudGo.transform, new Vector2(360, 610), new Vector2(280, 96), new Color(1f, 0.96f, 0.90f, 0.95f));
+            CatMascotController mascot = mascotGo.AddComponent<CatMascotController>();
+            TMP_Text mascotTxt = CreateLabel("MascotSpeech", mascotGo.transform, "Let's tidy!", 22, new Vector2(26, 0), new Vector2(180, 74), new Color(0.28f, 0.20f, 0.16f));
+            GameObject mascotIcon = new GameObject("MascotIcon", typeof(RectTransform), typeof(Image));
+            mascotIcon.transform.SetParent(mascotGo.transform, false);
+            RectTransform mrt = mascotIcon.GetComponent<RectTransform>();
+            mrt.anchoredPosition = new Vector2(-95, 0);
+            mrt.sizeDelta = new Vector2(68, 68);
+            Image mImg = mascotIcon.GetComponent<Image>();
+            mImg.sprite = TidyRoomLevelGenerator.LoadSpriteAt("Assets/_Project/Art/Items/plushie.png");
+            mImg.preserveAspect = true;
+            SetField(mascot, "mascotRoot", mascotGo.GetComponent<RectTransform>());
+            SetField(mascot, "speechText", mascotTxt);
 
-            TMP_Text resTitleTxt = CreateLabel("ResultsTitleText", resultsPanel.transform, "Room Tidy!", 54, new Vector2(0, 560), new Vector2(760, 110), new Color(0.20f, 0.68f, 0.34f));
-            TMP_Text starsTxt = CreateLabel("StarsText", resultsPanel.transform, "3 / 3 Stars", 46, new Vector2(0, 420), new Vector2(700, 90));
-            TMP_Text breakdownTxt = CreateLabel("ScoreBreakdownText", resultsPanel.transform, "Total: 100%", 32, new Vector2(0, 210), new Vector2(780, 270));
+            // ResultsController MUST stay always-active so ResultsUI always receives OnLevelFinished / OnLevelFailed!
+            GameObject resultsController = new GameObject("ResultsController", typeof(RectTransform));
+            resultsController.transform.SetParent(safeArea, false);
+            StretchFull(resultsController.GetComponent<RectTransform>());
+            ResultsUI resultsUI = resultsController.AddComponent<ResultsUI>();
+
+            GameObject resultsPanel = CreatePanel("ResultsPanel", resultsController.transform, new Color(0.99f, 0.97f, 0.94f, 0.97f));
+            resultsPanel.AddComponent<CanvasGroup>();
+
+            TMP_Text resTitleTxt = CreateLabel("ResultsTitleText", resultsPanel.transform, "Congratulations!", 54, new Vector2(0, 600), new Vector2(780, 110), new Color(0.20f, 0.68f, 0.34f));
+            TMP_Text starsTxt = CreateLabel("StarsText", resultsPanel.transform, "3 / 3 Stars", 48, new Vector2(0, 460), new Vector2(700, 90), new Color(0.95f, 0.68f, 0.12f));
+            TMP_Text coinsEarnedTxt = CreateLabel("CoinsEarnedText", resultsPanel.transform, "+50 Coins", 38, new Vector2(0, 365), new Vector2(600, 70), new Color(0.88f, 0.56f, 0.10f));
+            TMP_Text breakdownTxt = CreateLabel("ScoreBreakdownText", resultsPanel.transform, "Total: 100%", 30, new Vector2(0, 195), new Vector2(780, 230));
             CreateLabel("BeforeAfterLabel", resultsPanel.transform, "Slide Before / After", 26, new Vector2(0, 5), new Vector2(500, 45));
             Slider baSlider = CreateSlider("BeforeAfterSlider", resultsPanel.transform, new Vector2(0, -60), new Vector2(680, 50));
-            Button nextBtn = CreateButton("NextLevelBtn", resultsPanel.transform, "Next Level", new Vector2(0, -210), new Vector2(520, 110), new Color(0.24f, 0.76f, 0.34f));
-            Button replayBtn = CreateButton("ReplayBtn", resultsPanel.transform, "Replay", new Vector2(-190, -350), new Vector2(300, 95), new Color(0.32f, 0.65f, 0.92f));
-            Button menuBtn = CreateButton("MainMenuBtn", resultsPanel.transform, "Main Menu", new Vector2(190, -350), new Vector2(300, 95), new Color(0.75f, 0.75f, 0.78f));
+            Button nextBtn = CreateButton("NextLevelBtn", resultsPanel.transform, "Next Level", new Vector2(0, -210), new Vector2(540, 115), new Color(0.24f, 0.76f, 0.34f));
+            Button replayBtn = CreateButton("ReplayBtn", resultsPanel.transform, "Replay", new Vector2(-190, -355), new Vector2(300, 100), new Color(0.32f, 0.65f, 0.92f));
+            Button menuBtn = CreateButton("MainMenuBtn", resultsPanel.transform, "Home", new Vector2(190, -355), new Vector2(300, 100), new Color(0.92f, 0.45f, 0.32f));
 
             SetField(resultsUI, "levelManager", levelManager);
             SetField(resultsUI, "beforeAfterController", beforeAfter);
             SetField(resultsUI, "panelRoot", resultsPanel);
             SetField(resultsUI, "titleText", resTitleTxt);
             SetField(resultsUI, "starsText", starsTxt);
+            SetField(resultsUI, "coinsEarnedText", coinsEarnedTxt);
             SetField(resultsUI, "scoreBreakdownText", breakdownTxt);
             SetField(resultsUI, "beforeAfterSlider", baSlider);
             SetField(resultsUI, "nextLevelButton", nextBtn);
+            SetField(resultsUI, "replayButton", replayBtn);
             SetObjectList(resultsUI, "orderedLevels", levels);
 
             UnityEventTools.AddPersistentListener(nextBtn.onClick, resultsUI.OnNextLevelClicked);
@@ -471,7 +515,14 @@ namespace TidyRoom.Editor
             RectTransform rt = go.GetComponent<RectTransform>();
             rt.anchoredPosition = pos;
             rt.sizeDelta = size;
-            go.AddComponent<Image>().color = color;
+            Image img = go.AddComponent<Image>();
+            Sprite card = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/UI/panel_blue.png");
+            if (card != null)
+            {
+                img.sprite = card;
+                img.type = Image.Type.Sliced;
+            }
+            img.color = color;
             return go;
         }
 
@@ -497,13 +548,36 @@ namespace TidyRoom.Editor
             RectTransform rt = go.GetComponent<RectTransform>();
             rt.anchoredPosition = pos;
             rt.sizeDelta = size;
-            go.AddComponent<Image>().color = bgColor;
+            Image img = go.AddComponent<Image>();
+            Sprite btnSprite = PickGlossyButtonSprite(bgColor);
+            if (btnSprite != null)
+            {
+                img.sprite = btnSprite;
+                img.type = Image.Type.Sliced;
+                img.color = Color.white;
+            }
+            else
+            {
+                img.color = bgColor;
+            }
             Button btn = go.AddComponent<Button>();
+            go.AddComponent<UIButtonBounce>();
             TMP_Text t = CreateLabel("Label", go.transform, label, 28, Vector2.zero, size - new Vector2(16, 12), Color.white);
             t.enableAutoSizing = true;
             t.fontSizeMin = 18;
             t.fontSizeMax = 30;
             return btn;
+        }
+
+        private static Sprite PickGlossyButtonSprite(Color c)
+        {
+            string file = "btn_blue.png";
+            if (c.g > c.r && c.g > c.b) file = "btn_green.png";
+            else if (c.r > 0.8f && c.g > 0.5f && c.b < 0.4f) file = "btn_orange.png";
+            else if (c.r > 0.8f && c.g < 0.5f && c.b < 0.5f) file = "btn_red.png";
+            else if (c.b > 0.7f && c.r > 0.6f) file = "btn_purple.png";
+            else if (Mathf.Abs(c.r - c.g) < 0.08f && Mathf.Abs(c.g - c.b) < 0.08f) file = "btn_grey.png";
+            return AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/_Project/Art/UI/{file}");
         }
 
         private static Toggle CreateToggle(string name, Transform parent, string label, Vector2 pos, Color? labelColor = null)

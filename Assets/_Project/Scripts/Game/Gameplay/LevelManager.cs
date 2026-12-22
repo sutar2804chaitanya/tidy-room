@@ -321,7 +321,7 @@ namespace TidyRoom.Gameplay
                 zone.snapRadius = zoneData.snapRadius;
                 float idleAlpha = zoneData.isDustbin && dustbinSprite != null ? 0.95f : 0.02f;
                 Color zoneColor = zoneData.isDustbin && dustbinSprite != null ? Color.white : zoneData.placeholderColor;
-                zone.Configure(zoneData.zoneId, zoneData.label, zoneData.size, zoneColor, sr, idleAlpha);
+                zone.Configure(zoneData.zoneId, zoneData.label, zoneData.size, zoneColor, sr, idleAlpha, zoneData.behavior);
 
                 if (zoneData.isDustbin)
                 {
@@ -426,13 +426,18 @@ namespace TidyRoom.Gameplay
             if (bin != null)
             {
                 bin.RegisterTrashAdded();
-                OnStatusMessage?.Invoke($"Tossed {item.displayName}! Tap dustbin to empty it when ready.");
+                OnStatusMessage?.Invoke($"Tossed {item.displayName}! Tap the bin to empty it when ready.");
+            }
+            else if (zone.behavior == ZoneBehavior.Container)
+            {
+                OnStatusMessage?.Invoke($"Tucked {item.displayName} into {zone.label}!");
             }
             else
             {
                 OnStatusMessage?.Invoke($"Placed {item.displayName}!");
             }
 
+            TidyRoom.UI.CatMascotController.Instance?.React("Purrfect!");
             NotifyProgress();
             CheckCompletion();
         }
@@ -441,6 +446,7 @@ namespace TidyRoom.Gameplay
         {
             AudioManager.Instance?.PlaySFX(rejectSfx);
             OnStatusMessage?.Invoke($"Try another spot for {item.displayName}.");
+            TidyRoom.UI.CatMascotController.Instance?.React("Try again!");
         }
 
         private void HandleStainCleaned(StainCleaner stain)
@@ -449,6 +455,7 @@ namespace TidyRoom.Gameplay
             AudioManager.Instance?.PlaySFX(placeSfx);
             JuiceEffects.SpawnSparkles(stain.transform.position, PlaceholderSpriteFactory.GetSparkleSprite(), new Color(0.55f, 0.92f, 1f));
             OnStatusMessage?.Invoke("Sparkling clean!");
+            TidyRoom.UI.CatMascotController.Instance?.React("So shiny!");
             NotifyProgress();
             CheckCompletion();
         }
@@ -475,6 +482,25 @@ namespace TidyRoom.Gameplay
             OnGoalsUpdated?.Invoke(placedItemsCount, items.Count, cleanedStainsCount, stains.Count, pendingBins);
         }
 
+        private void ShowDustbinEmptyPrompt()
+        {
+            OnStatusMessage?.Invoke("Tap the bin to empty it!");
+            TidyRoom.UI.CatMascotController.Instance?.React("Empty the bin!");
+            if (handPointer == null)
+            {
+                handPointer = new GameObject("TutorialHandPointer").AddComponent<TutorialHandPointer>();
+            }
+            foreach (DustbinController bin in dustbins)
+            {
+                if (bin != null && bin.NeedsEmptying)
+                {
+                    Vector3 p = bin.transform.position;
+                    handPointer.ShowGlide(p + new Vector3(0f, 0.9f, 0f), p, 4);
+                    return;
+                }
+            }
+        }
+
         private void CheckCompletion()
         {
             if (levelFinished) return;
@@ -482,12 +508,19 @@ namespace TidyRoom.Gameplay
             int pendingBins = CountPendingDustbins();
             int done = placedItemsCount + cleanedStainsCount;
             int total = items.Count + stains.Count;
-            if (total == 0 || done < total || pendingBins > 0) return;
+            if (total == 0 || done < total) return;
+
+            if (pendingBins > 0)
+            {
+                ShowDustbinEmptyPrompt();
+                return;
+            }
 
             levelFinished = true;
             DraggableItem2D.InputLocked = false;
             AudioManager.Instance?.PlaySFX(winSfx);
             JuiceEffects.SpawnConfetti(new Vector3(0f, 1.5f, 0f), PlaceholderSpriteFactory.GetSparkleSprite());
+            TidyRoom.UI.CatMascotController.Instance?.React("Meow-velous!");
 
             List<ClueEntry> clues = currentLevel != null ? currentLevel.clues : new List<ClueEntry>();
             LevelScoreResult result = scoringSystem.Evaluate(items, clues, hiddenStoryFound);

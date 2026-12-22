@@ -12,6 +12,7 @@ namespace Core.Audio
 
         [SerializeField] private AudioSource musicSource;
         [SerializeField] private AudioSource sfxSource;
+        [SerializeField] private AudioClip defaultMusicClip;
 
         private bool musicEnabled = true;
         private bool soundEnabled = true;
@@ -26,6 +27,14 @@ namespace Core.Audio
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
+        }
+
+        private void Start()
+        {
+            if (defaultMusicClip != null && musicSource != null && !musicSource.isPlaying)
+            {
+                PlayMusic(defaultMusicClip, 0.35f);
+            }
         }
 
         public void SetMusicEnabled(bool enabled)

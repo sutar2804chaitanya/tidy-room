@@ -63,9 +63,10 @@ namespace TidyRoom.Editor
             List<DropZoneData> zones, List<RoomItemData> basePool, List<ClueEntry> clues,
             string hiddenId, string hiddenName, string hiddenSnippet)
         {
-            int[] itemCounts = { 8, 13, 18 };
+            int[] itemCounts = { 8, 12, 16 };
             int[] stainCounts = { 1, 2, 3 };
             string[] tierNames = { "Morning", "Busy", "Grand" };
+            string[] tierPrefixes = { "", "Spare ", "Extra " };
 
             for (int t = 0; t < 3; t++)
             {
@@ -77,7 +78,7 @@ namespace TidyRoom.Editor
                 level.levelTitle = $"{tierNames[t]} {roomTitle}";
                 level.characterName = owner;
                 level.roomType = roomType;
-                level.timedModeSeconds = Mathf.Max(95f, 145f - t * 15f);
+                level.timedModeSeconds = Mathf.Max(90f, 145f - t * 18f);
                 level.coinReward = 45 + num * 5;
                 level.roomBackgroundColor = bgColor;
 
@@ -92,51 +93,52 @@ namespace TidyRoom.Editor
                 }
 
                 level.clues = new List<ClueEntry>(clues);
-                level.zones = CloneZones(zones);
+                level.zones = CloneZones(zones, snapScale: t == 2 ? 0.88f : 1.0f);
 
                 level.stains = new List<StainData>();
                 for (int s = 0; s < stainCounts[t]; s++)
                 {
-                    float sx = -1.1f + s * 1.1f;
-                    float sy = -1.2f - (s % 2) * 0.8f;
-                    level.stains.Add(Stain($"stain_{num}_{s}", sx, sy, 1.0f, 0.8f, new Color(0.45f, 0.32f, 0.22f, 0.80f)));
+                    float sx = -1.2f + s * 1.2f;
+                    float sy = -1.05f - (s % 2) * 0.45f;
+                    level.stains.Add(Stain($"stain_{num}_{s}", sx, sy, 0.95f, 0.78f, new Color(0.45f, 0.32f, 0.22f, 0.80f)));
                 }
 
                 level.items = new List<RoomItemData>();
-                int targetItems = itemCounts[t] + (t == 2 && num >= 22 ? 2 : 0); // Levels 22-24 reach 20 items
+                int targetItems = itemCounts[t] + (t == 2 && num >= 22 ? 4 : 0); // Levels 22-24 reach 20 items
+                int cols = 5;
                 for (int i = 0; i < targetItems; i++)
                 {
                     RoomItemData template = basePool[i % basePool.Count];
-                    int col = i % 5;
-                    int row = i / 5;
-                    float px = -2.0f + col * 1.0f + ((row % 2 == 0) ? 0f : 0.2f);
-                    float py = -2.6f - row * 0.68f;
-                    px = Mathf.Clamp(px, -2.3f, 2.3f);
-                    py = Mathf.Clamp(py, -4.6f, -2.2f);
+                    int repeatCycle = i / basePool.Count;
+                    int col = i % cols;
+                    int row = i / cols;
+                    float px = -1.96f + col * 0.98f;
+                    float py = -1.85f - row * 0.62f;
 
-                    string suffix = i >= basePool.Count ? $"_{i}" : "";
+                    string suffix = repeatCycle > 0 ? $"_v{repeatCycle}" : "";
+                    string prefix = repeatCycle > 0 && repeatCycle < tierPrefixes.Length ? tierPrefixes[repeatCycle] : "";
                     level.items.Add(new RoomItemData
                     {
                         itemId = template.itemId + suffix,
-                        displayName = template.displayName,
+                        displayName = prefix + template.displayName,
                         category = template.category,
                         sprite = template.sprite,
                         placeholderColor = template.placeholderColor,
                         startPosition = new Vector2(px, py),
-                        itemSize = template.itemSize,
-                        startRotationZ = ((i * 17) % 50) - 25f,
+                        itemSize = template.itemSize * (repeatCycle > 0 ? 0.92f : 1f),
+                        startRotationZ = ((i * 19) % 44) - 22f,
                         allowRotation = template.allowRotation,
                         isHiddenStoryItem = false,
                         validZoneIds = new List<string>(template.validZoneIds)
                     });
                 }
 
-                level.items.Add(HiddenItem($"{hiddenId}_{num}", hiddenName, -1.2f + (t * 0.9f), -1.8f, new Color(0.98f, 0.86f, 0.35f), hiddenSnippet));
+                level.items.Add(HiddenItem($"{hiddenId}_{num}", hiddenName, 0.0f + (t - 1) * 0.9f, -1.25f, new Color(0.98f, 0.86f, 0.35f), hiddenSnippet));
                 EditorUtility.SetDirty(level);
             }
         }
 
-        private static List<DropZoneData> CloneZones(List<DropZoneData> src)
+        private static List<DropZoneData> CloneZones(List<DropZoneData> src, float snapScale = 1f)
         {
             var list = new List<DropZoneData>();
             foreach (var z in src)
@@ -148,8 +150,9 @@ namespace TidyRoom.Editor
                     position = z.position,
                     size = z.size,
                     placeholderColor = z.placeholderColor,
-                    snapRadius = z.snapRadius,
-                    isDustbin = z.isDustbin
+                    snapRadius = z.snapRadius * snapScale,
+                    isDustbin = z.isDustbin,
+                    behavior = z.behavior
                 });
             }
             return list;
@@ -191,15 +194,15 @@ namespace TidyRoom.Editor
             AssetDatabase.Refresh();
         }
 
-        // --- ROOM DEFINITIONS (Zones, Item Pools, Clues) ---
+        // --- ROOM DEFINITIONS (Zones with realistic Container/Shelf/Surface behaviors) ---
         private static List<DropZoneData> BedroomZones() => new List<DropZoneData>
         {
-            Zone("wardrobe", "Wardrobe", -1.9f, 0.2f, 1.5f, 2.5f, new Color(0.65f, 0.78f, 0.95f, 0.1f)),
-            Zone("bookshelf", "Bookshelf", 2.0f, 0.4f, 1.4f, 2.4f, new Color(0.92f, 0.80f, 0.60f, 0.1f)),
-            Zone("desk_left", "Desk Left", -0.8f, 0.3f, 1.4f, 1.2f, new Color(0.75f, 0.90f, 0.75f, 0.1f)),
-            Zone("toy_box", "Toy Box", 1.4f, -1.3f, 1.6f, 1.2f, new Color(0.98f, 0.82f, 0.65f, 0.1f)),
-            Zone("bed", "Bed", 0.5f, 0.4f, 2.0f, 1.5f, new Color(0.88f, 0.78f, 0.95f, 0.1f)),
-            Zone("dustbin", "Dustbin", -2.0f, -2.0f, 1.1f, 1.1f, new Color(0.75f, 0.75f, 0.78f, 0.2f), isDustbin: true)
+            Zone("wardrobe", "Wardrobe", -1.9f, 0.2f, 1.5f, 2.5f, new Color(0.65f, 0.78f, 0.95f, 0.1f), false, ZoneBehavior.Container),
+            Zone("bookshelf", "Bookshelf", 2.0f, 0.4f, 1.4f, 2.4f, new Color(0.92f, 0.80f, 0.60f, 0.1f), false, ZoneBehavior.Shelf),
+            Zone("desk_left", "Desk Left", -0.8f, 0.3f, 1.4f, 1.2f, new Color(0.75f, 0.90f, 0.75f, 0.1f), false, ZoneBehavior.Surface),
+            Zone("toy_box", "Toy Box", 1.4f, -1.3f, 1.6f, 1.2f, new Color(0.98f, 0.82f, 0.65f, 0.1f), false, ZoneBehavior.Container),
+            Zone("bed", "Bed", 0.5f, 0.4f, 2.0f, 1.5f, new Color(0.88f, 0.78f, 0.95f, 0.1f), false, ZoneBehavior.Surface),
+            Zone("dustbin", "Dustbin", -2.0f, -2.0f, 1.1f, 1.1f, new Color(0.75f, 0.75f, 0.78f, 0.2f), true, ZoneBehavior.Container)
         };
         private static List<ClueEntry> BedroomClues() => new List<ClueEntry>
         {
@@ -220,11 +223,11 @@ namespace TidyRoom.Editor
 
         private static List<DropZoneData> KitchenZones() => new List<DropZoneData>
         {
-            Zone("dish_rack", "Dish Rack", -1.6f, 1.2f, 1.8f, 1.4f, Color.cyan),
-            Zone("pantry", "Pantry", 1.7f, 1.2f, 1.8f, 1.5f, Color.yellow),
-            Zone("stove_counter", "Stove", -0.6f, 0.2f, 1.8f, 1.3f, Color.red),
-            Zone("fridge", "Fridge", 1.7f, -0.5f, 1.6f, 1.8f, Color.cyan),
-            Zone("dustbin", "Compost", -2.0f, -1.9f, 1.1f, 1.1f, Color.green, isDustbin: true)
+            Zone("dish_rack", "Dish Rack", -1.6f, 1.2f, 1.8f, 1.4f, Color.cyan, false, ZoneBehavior.Shelf),
+            Zone("pantry", "Pantry", 1.7f, 1.2f, 1.8f, 1.5f, Color.yellow, false, ZoneBehavior.Shelf),
+            Zone("stove_counter", "Stove", -0.6f, 0.2f, 1.8f, 1.3f, Color.red, false, ZoneBehavior.Surface),
+            Zone("fridge", "Fridge", 1.7f, -0.5f, 1.6f, 1.8f, Color.cyan, false, ZoneBehavior.Container),
+            Zone("dustbin", "Compost", -2.0f, -1.9f, 1.1f, 1.1f, Color.green, true, ZoneBehavior.Container)
         };
         private static List<ClueEntry> KitchenClues() => new List<ClueEntry>
         {
@@ -242,10 +245,10 @@ namespace TidyRoom.Editor
 
         private static List<DropZoneData> BathroomZones() => new List<DropZoneData>
         {
-            Zone("towel_rack", "Towel Rack", 1.6f, 1.2f, 1.6f, 1.5f, Color.cyan),
-            Zone("vanity_shelf", "Shelf", -1.6f, 1.2f, 1.8f, 1.4f, Color.green),
-            Zone("sink_counter", "Sink", -0.3f, 0.1f, 2.0f, 1.3f, Color.white),
-            Zone("dustbin", "Bin", 1.9f, -1.8f, 1.1f, 1.1f, Color.gray, isDustbin: true)
+            Zone("towel_rack", "Towel Rack", 1.6f, 1.2f, 1.6f, 1.5f, Color.cyan, false, ZoneBehavior.Shelf),
+            Zone("vanity_shelf", "Shelf", -1.6f, 1.2f, 1.8f, 1.4f, Color.green, false, ZoneBehavior.Shelf),
+            Zone("sink_counter", "Sink", -0.3f, 0.1f, 2.0f, 1.3f, Color.white, false, ZoneBehavior.Surface),
+            Zone("dustbin", "Bin", 1.9f, -1.8f, 1.1f, 1.1f, Color.gray, true, ZoneBehavior.Container)
         };
         private static List<ClueEntry> BathroomClues() => new List<ClueEntry>
         {
@@ -263,11 +266,11 @@ namespace TidyRoom.Editor
 
         private static List<DropZoneData> LivingZones() => new List<DropZoneData>
         {
-            Zone("sofa", "Sofa", 1.0f, 0.6f, 2.2f, 1.6f, Color.green),
-            Zone("tv_stand", "TV Stand", -1.6f, 0.8f, 1.7f, 1.4f, Color.gray),
-            Zone("coffee_table", "Coffee Table", -0.2f, -0.6f, 2.0f, 1.3f, Color.yellow),
-            Zone("decor_shelf", "Decor Shelf", 1.5f, 2.0f, 1.8f, 1.2f, Color.cyan),
-            Zone("dustbin", "Waste Bin", -2.0f, -1.9f, 1.1f, 1.1f, Color.gray, isDustbin: true)
+            Zone("sofa", "Sofa", 1.0f, 0.6f, 2.2f, 1.6f, Color.green, false, ZoneBehavior.Surface),
+            Zone("tv_stand", "TV Stand", -1.6f, 0.8f, 1.7f, 1.4f, Color.gray, false, ZoneBehavior.Surface),
+            Zone("coffee_table", "Coffee Table", -0.2f, -0.6f, 2.0f, 1.3f, Color.yellow, false, ZoneBehavior.Surface),
+            Zone("decor_shelf", "Decor Shelf", 1.5f, 2.0f, 1.8f, 1.2f, Color.cyan, false, ZoneBehavior.Shelf),
+            Zone("dustbin", "Waste Bin", -2.0f, -1.9f, 1.1f, 1.1f, Color.gray, true, ZoneBehavior.Container)
         };
         private static List<ClueEntry> LivingClues() => new List<ClueEntry>
         {
@@ -284,10 +287,10 @@ namespace TidyRoom.Editor
 
         private static List<DropZoneData> OfficeZones() => new List<DropZoneData>
         {
-            Zone("desk_center", "Main Desk", -0.4f, 0.2f, 2.2f, 1.5f, Color.blue),
-            Zone("file_cabinet", "Cabinet", 1.8f, 0.2f, 1.5f, 1.6f, Color.gray),
-            Zone("book_rack", "Shelf", -1.8f, 1.3f, 1.7f, 1.4f, Color.yellow),
-            Zone("dustbin", "Paper Bin", 1.9f, -1.8f, 1.1f, 1.1f, Color.gray, isDustbin: true)
+            Zone("desk_center", "Main Desk", -0.4f, 0.2f, 2.2f, 1.5f, Color.blue, false, ZoneBehavior.Surface),
+            Zone("file_cabinet", "Cabinet", 1.8f, 0.2f, 1.5f, 1.6f, Color.gray, false, ZoneBehavior.Container),
+            Zone("book_rack", "Shelf", -1.8f, 1.3f, 1.7f, 1.4f, Color.yellow, false, ZoneBehavior.Shelf),
+            Zone("dustbin", "Paper Bin", 1.9f, -1.8f, 1.1f, 1.1f, Color.gray, true, ZoneBehavior.Container)
         };
         private static List<ClueEntry> OfficeClues() => new List<ClueEntry>
         {
@@ -304,11 +307,11 @@ namespace TidyRoom.Editor
 
         private static List<DropZoneData> KidsZones() => new List<DropZoneData>
         {
-            Zone("blue_bin", "Blue Bin", -1.5f, 0.6f, 1.7f, 1.4f, Color.blue),
-            Zone("yellow_bin", "Yellow Bin", 1.5f, 0.6f, 1.7f, 1.4f, Color.yellow),
-            Zone("story_shelf", "Story Shelf", -1.5f, 2.0f, 1.8f, 1.3f, Color.magenta),
-            Zone("clothes_basket", "Clothes Basket", 1.5f, 2.0f, 1.7f, 1.3f, Color.green),
-            Zone("dustbin", "Trash Bin", 1.9f, -1.8f, 1.1f, 1.1f, Color.gray, isDustbin: true)
+            Zone("blue_bin", "Blue Bin", -1.5f, 0.6f, 1.7f, 1.4f, Color.blue, false, ZoneBehavior.Container),
+            Zone("yellow_bin", "Yellow Bin", 1.5f, 0.6f, 1.7f, 1.4f, Color.yellow, false, ZoneBehavior.Container),
+            Zone("story_shelf", "Story Shelf", -1.5f, 2.0f, 1.8f, 1.3f, Color.magenta, false, ZoneBehavior.Shelf),
+            Zone("clothes_basket", "Clothes Basket", 1.5f, 2.0f, 1.7f, 1.3f, Color.green, false, ZoneBehavior.Container),
+            Zone("dustbin", "Trash Bin", 1.9f, -1.8f, 1.1f, 1.1f, Color.gray, true, ZoneBehavior.Container)
         };
         private static List<ClueEntry> KidsClues() => new List<ClueEntry>
         {
@@ -325,10 +328,10 @@ namespace TidyRoom.Editor
 
         private static List<DropZoneData> StudioZones() => new List<DropZoneData>
         {
-            Zone("easel", "Easel", -1.3f, 0.6f, 1.8f, 1.8f, Color.yellow),
-            Zone("pegboard", "Pegboard", 1.1f, 1.4f, 1.9f, 1.4f, Color.green),
-            Zone("studio_shelf", "Supply Shelf", 1.6f, -0.3f, 1.7f, 1.4f, Color.cyan),
-            Zone("dustbin", "Studio Bin", -2.0f, -1.8f, 1.1f, 1.1f, Color.gray, isDustbin: true)
+            Zone("easel", "Easel", -1.3f, 0.6f, 1.8f, 1.8f, Color.yellow, false, ZoneBehavior.Surface),
+            Zone("pegboard", "Pegboard", 1.1f, 1.4f, 1.9f, 1.4f, Color.green, false, ZoneBehavior.Shelf),
+            Zone("studio_shelf", "Supply Shelf", 1.6f, -0.3f, 1.7f, 1.4f, Color.cyan, false, ZoneBehavior.Shelf),
+            Zone("dustbin", "Studio Bin", -2.0f, -1.8f, 1.1f, 1.1f, Color.gray, true, ZoneBehavior.Container)
         };
         private static List<ClueEntry> StudioClues() => new List<ClueEntry>
         {
@@ -345,10 +348,10 @@ namespace TidyRoom.Editor
 
         private static List<DropZoneData> GreenhouseZones() => new List<DropZoneData>
         {
-            Zone("plant_shelf", "Plant Shelf", -1.5f, 1.0f, 1.9f, 1.5f, Color.green),
-            Zone("potting_bench", "Potting Bench", 1.4f, 0.6f, 2.0f, 1.5f, Color.yellow),
-            Zone("wicker_chair", "Wicker Chair", -1.3f, -0.7f, 1.8f, 1.4f, Color.white),
-            Zone("dustbin", "Compost Bin", 1.9f, -1.8f, 1.1f, 1.1f, Color.green, isDustbin: true)
+            Zone("plant_shelf", "Plant Shelf", -1.5f, 1.0f, 1.9f, 1.5f, Color.green, false, ZoneBehavior.Shelf),
+            Zone("potting_bench", "Potting Bench", 1.4f, 0.6f, 2.0f, 1.5f, Color.yellow, false, ZoneBehavior.Surface),
+            Zone("wicker_chair", "Wicker Chair", -1.3f, -0.7f, 1.8f, 1.4f, Color.white, false, ZoneBehavior.Surface),
+            Zone("dustbin", "Compost Bin", 1.9f, -1.8f, 1.1f, 1.1f, Color.green, true, ZoneBehavior.Container)
         };
         private static List<ClueEntry> GreenhouseClues() => new List<ClueEntry>
         {
@@ -400,7 +403,7 @@ namespace TidyRoom.Editor
             return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
         }
 
-        private static DropZoneData Zone(string id, string label, float x, float y, float w, float h, Color color, bool isDustbin = false)
+        private static DropZoneData Zone(string id, string label, float x, float y, float w, float h, Color color, bool isDustbin = false, ZoneBehavior behavior = ZoneBehavior.Surface)
         {
             return new DropZoneData
             {
@@ -410,7 +413,8 @@ namespace TidyRoom.Editor
                 size = new Vector2(w, h),
                 placeholderColor = color,
                 snapRadius = 1.6f,
-                isDustbin = isDustbin
+                isDustbin = isDustbin,
+                behavior = isDustbin ? ZoneBehavior.Container : behavior
             };
         }
 
