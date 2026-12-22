@@ -27,7 +27,9 @@ namespace TidyRoom.Gameplay
         public LevelScoreResult Evaluate(
             List<DraggableItem2D> items,
             List<ClueEntry> clues,
-            bool hiddenItemFound)
+            bool hiddenItemFound,
+            int mistakes = 0,
+            int hintsUsed = 0)
         {
             LevelScoreResult result = new LevelScoreResult();
             int totalItems = items != null ? items.Count : 0;
@@ -87,12 +89,13 @@ namespace TidyRoom.Gameplay
             result.totalClues = totalClues;
             result.totalScore = Mathf.Clamp(result.accuracyScore + result.clueMatchScore + result.styleScore, 0, 100);
 
-            // Star thresholds
-            if (result.totalScore >= 90 || (result.totalScore >= 80 && hiddenItemFound))
+            // Star thresholds per GAME_SPEC.md:
+            // 3 = at most 1 mistake and no hint; 2 = at most 4 mistakes; otherwise 1.
+            if (mistakes <= 1 && hintsUsed == 0)
             {
                 result.stars = 3;
             }
-            else if (result.totalScore >= 70)
+            else if (mistakes <= 4)
             {
                 result.stars = 2;
             }

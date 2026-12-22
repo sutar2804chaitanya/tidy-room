@@ -66,7 +66,8 @@ namespace TidyRoom.UI
                 if (cg != null) StartCoroutine(JuiceEffects.FadeCanvasGroup(cg, 0f, 1f, 0.25f));
             }
 
-            if (titleText != null) titleText.text = "Congratulations!";
+            bool hasNext = GetNextLevel() != null;
+            if (titleText != null) titleText.text = hasNext ? "Congratulations!" : "All rooms tidy!";
 
             if (beforeAfterSlider != null)
             {
@@ -76,7 +77,7 @@ namespace TidyRoom.UI
 
             if (nextLevelButton != null)
             {
-                nextLevelButton.gameObject.SetActive(GetNextLevel() != null);
+                nextLevelButton.gameObject.SetActive(hasNext);
             }
 
             if (replayButton != null)

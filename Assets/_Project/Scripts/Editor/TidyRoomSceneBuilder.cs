@@ -330,6 +330,7 @@ namespace TidyRoom.Editor
             SetField(hud, "dustbinGoalText", dustbinGoalTxt);
             SetField(hud, "statusText", statusTxt);
             SetField(hud, "timerText", timerTxt);
+            SetField(hud, "rotateButtonObj", rotateBtn.gameObject);
             SetField(hud, "clueText", clueTxt);
             SetField(hud, "cluePanel", cluePanel);
             SetField(hud, "pausePanel", pausePanel);

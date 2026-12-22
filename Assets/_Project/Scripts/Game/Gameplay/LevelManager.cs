@@ -52,6 +52,11 @@ namespace TidyRoom.Gameplay
 
         private int placedItemsCount;
         private int cleanedStainsCount;
+        private int mistakeCount;
+        private int hintsUsedCount;
+        private int streakCount;
+        private float lastInteractionTime;
+        private bool idleWiggleShown;
         private bool hiddenStoryFound;
         private bool levelFinished;
         private bool isPaused;
@@ -134,6 +139,7 @@ namespace TidyRoom.Gameplay
                 remainingTime = currentLevel.timedModeSeconds;
             }
 
+            lastInteractionTime = Time.time;
             if (levelId == "level_01_bedroom")
             {
                 ShowGuidedHandHint();
@@ -144,7 +150,21 @@ namespace TidyRoom.Gameplay
 
         private void Update()
         {
-            if (!timedModeEnabled || levelFinished || isPaused) return;
+            if (Input.GetKeyDown(KeyCode.Escape) && !levelFinished)
+            {
+                SetPaused(!isPaused);
+                return;
+            }
+
+            if (levelFinished || isPaused) return;
+
+            if (!idleWiggleShown && Time.time - lastInteractionTime >= 6f)
+            {
+                idleWiggleShown = true;
+                WiggleFirstUnplacedItem();
+            }
+
+            if (!timedModeEnabled) return;
 
             remainingTime = Mathf.Max(0f, remainingTime - Time.deltaTime);
             OnTimerUpdated?.Invoke(remainingTime);
@@ -157,6 +177,24 @@ namespace TidyRoom.Gameplay
                 OnStatusMessage?.Invoke("Time's up! Want to try again?");
                 OnLevelFailed?.Invoke();
             }
+        }
+
+        private void WiggleFirstUnplacedItem()
+        {
+            foreach (DraggableItem2D item in items)
+            {
+                if (item != null && !item.IsPlaced)
+                {
+                    item.WiggleHint();
+                    return;
+                }
+            }
+        }
+
+        private void RegisterInteraction()
+        {
+            lastInteractionTime = Time.time;
+            idleWiggleShown = false;
         }
 
         public void SetPaused(bool paused)
@@ -201,7 +239,15 @@ namespace TidyRoom.Gameplay
 
         public void RequestHint()
         {
-            if (hintSystem == null || levelFinished) return;
+            if (hintSystem == null || levelFinished || isPaused) return;
+            RegisterInteraction();
+
+            if (ProgressionManager.Instance != null && ProgressionManager.Instance.Data.coins >= 20)
+            {
+                ProgressionManager.Instance.TrySpendCoins(20);
+            }
+
+            hintsUsedCount++;
             hintSystem.RequestHint(items, msg =>
             {
                 OnStatusMessage?.Invoke(msg);
@@ -417,33 +463,39 @@ namespace TidyRoom.Gameplay
 
         private void HandleItemPlaced(DraggableItem2D item, DropZone2D zone)
         {
+            RegisterInteraction();
             placedItemsCount++;
+            streakCount++;
             placementHistory.Push(item);
             AudioManager.Instance?.PlaySFX(placeSfx);
             JuiceEffects.SpawnSparkles(item.transform.position, PlaceholderSpriteFactory.GetSparkleSprite(), new Color(1f, 0.90f, 0.42f));
 
+            string comboMsg = (streakCount > 0 && streakCount % 3 == 0) ? " Great! +10" : " +10";
             DustbinController bin = zone.GetComponent<DustbinController>();
             if (bin != null)
             {
                 bin.RegisterTrashAdded();
-                OnStatusMessage?.Invoke($"Tossed {item.displayName}! Tap the bin to empty it when ready.");
+                OnStatusMessage?.Invoke($"Tossed {item.displayName}!{comboMsg}");
             }
             else if (zone.behavior == ZoneBehavior.Container)
             {
-                OnStatusMessage?.Invoke($"Tucked {item.displayName} into {zone.label}!");
+                OnStatusMessage?.Invoke($"Tucked {item.displayName} into {zone.label}!{comboMsg}");
             }
             else
             {
-                OnStatusMessage?.Invoke($"Placed {item.displayName}!");
+                OnStatusMessage?.Invoke($"Placed {item.displayName}!{comboMsg}");
             }
 
-            TidyRoom.UI.CatMascotController.Instance?.React("Purrfect!");
+            TidyRoom.UI.CatMascotController.Instance?.React(streakCount % 3 == 0 ? "Great!" : "Purrfect!");
             NotifyProgress();
             CheckCompletion();
         }
 
         private void HandleItemRejected(DraggableItem2D item)
         {
+            RegisterInteraction();
+            mistakeCount++;
+            streakCount = 0;
             AudioManager.Instance?.PlaySFX(rejectSfx);
             OnStatusMessage?.Invoke($"Try another spot for {item.displayName}.");
             TidyRoom.UI.CatMascotController.Instance?.React("Try again!");
@@ -505,17 +557,12 @@ namespace TidyRoom.Gameplay
         {
             if (levelFinished) return;
 
-            int pendingBins = CountPendingDustbins();
             int done = placedItemsCount + cleanedStainsCount;
             int total = items.Count + stains.Count;
             if (total == 0 || done < total) return;
 
-            if (pendingBins > 0)
-            {
-                ShowDustbinEmptyPrompt();
-                return;
-            }
-
+            // Per GAME_SPEC.md: win = all items placed AND all stains cleaned.
+            // Dustbins auto-empty on completion.
             levelFinished = true;
             DraggableItem2D.InputLocked = false;
             AudioManager.Instance?.PlaySFX(winSfx);
@@ -523,7 +570,7 @@ namespace TidyRoom.Gameplay
             TidyRoom.UI.CatMascotController.Instance?.React("Meow-velous!");
 
             List<ClueEntry> clues = currentLevel != null ? currentLevel.clues : new List<ClueEntry>();
-            LevelScoreResult result = scoringSystem.Evaluate(items, clues, hiddenStoryFound);
+            LevelScoreResult result = scoringSystem.Evaluate(items, clues, hiddenStoryFound, mistakeCount, hintsUsedCount);
 
             string levelId = currentLevel != null ? currentLevel.levelId : "level_custom";
             int coinReward = currentLevel != null ? currentLevel.coinReward : 50;

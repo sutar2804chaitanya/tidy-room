@@ -102,7 +102,7 @@ namespace TidyRoom.UI
                 if (mgr != null)
                 {
                     bool doneToday = ProgressionManager.Instance.IsDailyCompleted(mgr.GetTodaysChallengeKey());
-                    dailyStatusText.text = doneToday ? "Daily: Completed!" : $"Daily: +{mgr.BonusCoinReward} Coins";
+                    dailyStatusText.text = doneToday ? "Done for today" : $"Daily: +{mgr.BonusCoinReward} Coins";
                 }
             }
         }
@@ -115,6 +115,12 @@ namespace TidyRoom.UI
         public void OnDailyChallengePressed()
         {
             DailyChallengeManager mgr = dailyChallengeManager != null ? dailyChallengeManager : DailyChallengeManager.Instance;
+            if (mgr != null && ProgressionManager.Instance != null && ProgressionManager.Instance.IsDailyCompleted(mgr.GetTodaysChallengeKey()))
+            {
+                if (dailyStatusText != null) dailyStatusText.text = "Done for today";
+                return;
+            }
+
             if (mgr != null)
             {
                 LevelData dailyLevel = mgr.GetTodaysChallenge();
@@ -124,6 +130,12 @@ namespace TidyRoom.UI
                 }
             }
             SceneManager.LoadScene(gameplaySceneName);
+        }
+
+        public void OnResetProgressConfirmed()
+        {
+            ProgressionManager.Instance?.ResetProgress();
+            RefreshUI();
         }
 
         private void OnPetToggleChanged(bool isOn)

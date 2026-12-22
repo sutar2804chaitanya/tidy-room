@@ -18,9 +18,14 @@ namespace TidyRoom.Editor
         {
             Directory.CreateDirectory(AudioFolder);
 
+            WriteToneSequence(Path.Combine(AudioFolder, "sfx_click.wav"), new[] { 680f }, 0.04f, 0.25f);
+            WriteToneSequence(Path.Combine(AudioFolder, "sfx_pick.wav"), new[] { 440f, 554.37f }, 0.05f, 0.28f);
             WriteToneSequence(Path.Combine(AudioFolder, "sfx_place.wav"), new[] { 523.25f, 659.25f }, 0.09f, 0.35f);
             WriteToneSequence(Path.Combine(AudioFolder, "sfx_reject.wav"), new[] { 220f, 185f }, 0.08f, 0.25f);
+            WriteToneSequence(Path.Combine(AudioFolder, "sfx_coin.wav"), new[] { 987.77f, 1318.51f }, 0.07f, 0.30f);
+            WriteToneSequence(Path.Combine(AudioFolder, "sfx_star.wav"), new[] { 783.99f, 1046.50f }, 0.09f, 0.32f);
             WriteToneSequence(Path.Combine(AudioFolder, "sfx_win.wav"), new[] { 523.25f, 659.25f, 783.99f, 1046.50f }, 0.14f, 0.40f);
+            WriteToneSequence(Path.Combine(AudioFolder, "sfx_fail.wav"), new[] { 330f, 261.63f, 220f }, 0.14f, 0.32f);
             WriteCozyLoop(Path.Combine(AudioFolder, "bgm_cozy.wav"), 4.0f, 0.14f);
 
             AssetDatabase.Refresh();

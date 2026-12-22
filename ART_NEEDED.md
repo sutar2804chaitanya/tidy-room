@@ -20,4 +20,10 @@ If you want even richer variety beyond the included art, here are the recommende
 | `Assets/_Project/Art/UI/icon_star_gold.png` | `256x256` | Glossy 2D cartoon golden 5-point star with thick brown outline and sparkle highlight, transparent background. |
 | `Assets/_Project/Art/UI/icon_coin_gold.png` | `256x256` | Glossy 2D cartoon gold coin with embossed star, thick outline, transparent background. |
 | `Assets/_Project/Art/Items/stain_coffee.png` | `256x256` | 2D cartoon brown coffee spill puddle with thick outline and glossy shine, transparent background. |
-| `Assets/_Project/Art/UI/cat_mascot.png` | `512x512` | Cute 2D cartoon calico cat mascot head icon, thick warm-brown outline, big sparkling eyes, happy smile, pastel cozy style, transparent background. *(Note: image generation quota was temporarily exhausted HTTP 429; currently using `plushie.png` as mascot icon.)* |
+| `Assets/_Project/Art/UI/cat_mascot.png` | `512x512` | Cute 2D cartoon calico cat mascot head icon, thick warm-brown outline, big sparkling eyes, happy smile, pastel cozy style, transparent background. *(HTTP 429 quota exhausted; currently using `plushie.png`.)* |
+| `Assets/_Project/Art/UI/cat_mascot_happy.png` | `512x512` | Same calico cat mascot cheering with paws up and sparkles, transparent background. |
+| `Assets/_Project/Art/UI/cat_mascot_puzzled.png` | `512x512` | Same calico cat mascot tilting head curiously with a small question mark, transparent background. |
+| `Assets/_Project/Art/UI/cat_mascot_sad.png` | `512x512` | Same calico cat mascot with drooping ears and gentle sad face for Time's Up, transparent background. |
+| `Assets/_Project/Art/Containers/wardrobe_open.png` | `512x768` | 2D cartoon wooden wardrobe with doors open showing hanging rod inside, thick warm-brown outline, transparent background. |
+| `Assets/_Project/Art/Containers/fridge_open.png` | `512x768` | 2D cartoon cream retro fridge with door open showing shelves inside, transparent background. |
+| `Assets/_Project/Art/Fonts/Fredoka-Bold.ttf` | TTF (OFL) | Free rounded Google Font (`Fredoka` or `Baloo 2`, OFL license) imported as TMP Font Asset for outlined white-on-purple casual headings. |

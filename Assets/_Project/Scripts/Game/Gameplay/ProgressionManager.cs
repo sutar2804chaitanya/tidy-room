@@ -27,6 +27,7 @@ namespace TidyRoom.Gameplay
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            Application.targetFrameRate = 60;
             LoadProgress();
         }
 
@@ -147,6 +148,35 @@ namespace TidyRoom.Gameplay
         public void SetNotificationsEnabled(bool enabled)
         {
             Data.notificationsEnabled = enabled;
+            SaveProgress();
+        }
+
+        public bool TrySpendCoins(int amount)
+        {
+            if (Data.coins < amount) return false;
+            Data.coins -= amount;
+            SaveProgress();
+            return true;
+        }
+
+        public bool ToggleEquipDecor(string decorId)
+        {
+            if (!Data.unlockedDecorIds.Contains(decorId)) return false;
+            if (Data.equippedDecorIds.Contains(decorId))
+            {
+                Data.equippedDecorIds.Remove(decorId);
+                SaveProgress();
+                return false;
+            }
+            Data.equippedDecorIds.Add(decorId);
+            SaveProgress();
+            return true;
+        }
+
+        public void ResetProgress()
+        {
+            Data = new PlayerSaveData();
+            SyncAudioSettings();
             SaveProgress();
         }
 

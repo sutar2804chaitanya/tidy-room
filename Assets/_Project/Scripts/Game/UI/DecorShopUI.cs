@@ -44,14 +44,16 @@ namespace TidyRoom.UI
             DecorShopEntry entry = catalog[index];
             if (ProgressionManager.Instance.Data.unlockedDecorIds.Contains(entry.decorId))
             {
-                SetFeedback($"{entry.displayName} is already unlocked!");
+                bool equipped = ProgressionManager.Instance.ToggleEquipDecor(entry.decorId);
+                SetFeedback(equipped ? $"{entry.displayName} equipped!" : $"{entry.displayName} unequipped.");
                 return;
             }
 
             if (ProgressionManager.Instance.TryUnlockDecor(entry.decorId, entry.coinCost))
             {
+                ProgressionManager.Instance.ToggleEquipDecor(entry.decorId);
                 RefreshCoins();
-                SetFeedback($"Unlocked {entry.displayName}!");
+                SetFeedback($"Unlocked & equipped {entry.displayName}!");
             }
             else
             {

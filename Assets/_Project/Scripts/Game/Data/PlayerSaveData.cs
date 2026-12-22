@@ -33,6 +33,7 @@ namespace TidyRoom.Data
         public bool notificationsEnabled = false;
         public string lastDailyCompletedKey = "";
         public List<string> unlockedDecorIds = new List<string>();
+        public List<string> equippedDecorIds = new List<string>();
         public List<string> foundStoryIds = new List<string>();
         public List<StoryUnlockEntry> foundStories = new List<StoryUnlockEntry>();
         public List<LevelProgressEntry> levelProgress = new List<LevelProgressEntry>();

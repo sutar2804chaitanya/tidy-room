@@ -23,12 +23,14 @@ namespace TidyRoom.UI
         [SerializeField] private TMP_Text timerText;
         [SerializeField] private TMP_Text clueText;
         [SerializeField] private Slider progressBar;
+        [SerializeField] private GameObject rotateButtonObj;
         [SerializeField] private GameObject cluePanel;
         [SerializeField] private GameObject pausePanel;
         [SerializeField] private string mainMenuSceneName = "00_MainMenu";
 
         private void Start()
         {
+            if (rotateButtonObj != null) rotateButtonObj.SetActive(false);
             RefreshCluesAndTimer();
         }
 
@@ -73,6 +75,7 @@ namespace TidyRoom.UI
             levelManager.OnGoalsUpdated += UpdateGoalCards;
             levelManager.OnStatusMessage += UpdateStatus;
             levelManager.OnTimerUpdated += UpdateTimer;
+            levelManager.OnItemSelected += HandleItemSelected;
         }
 
         private void OnDisable()
@@ -82,6 +85,15 @@ namespace TidyRoom.UI
             levelManager.OnGoalsUpdated -= UpdateGoalCards;
             levelManager.OnStatusMessage -= UpdateStatus;
             levelManager.OnTimerUpdated -= UpdateTimer;
+            levelManager.OnItemSelected -= HandleItemSelected;
+        }
+
+        private void HandleItemSelected(Core.DragDrop.DraggableItem2D item)
+        {
+            if (rotateButtonObj != null)
+            {
+                rotateButtonObj.SetActive(item != null && !item.IsPlaced && item.allowRotation);
+            }
         }
 
         public void OnHintClicked() => levelManager?.RequestHint();

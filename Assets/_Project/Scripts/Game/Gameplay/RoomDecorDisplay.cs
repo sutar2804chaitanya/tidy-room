@@ -56,12 +56,16 @@ namespace TidyRoom.Gameplay
         public void RefreshDecor()
         {
             if (ProgressionManager.Instance == null) return;
-            List<string> unlocked = ProgressionManager.Instance.Data.unlockedDecorIds;
-            if (unlocked == null || unlocked.Count == 0) return;
+            List<string> equipped = ProgressionManager.Instance.Data.equippedDecorIds;
+            if (equipped == null || equipped.Count == 0)
+            {
+                equipped = ProgressionManager.Instance.Data.unlockedDecorIds;
+            }
+            if (equipped == null || equipped.Count == 0) return;
 
             foreach (RoomDecorVisual visual in decorVisuals)
             {
-                if (!unlocked.Contains(visual.decorId)) continue;
+                if (!equipped.Contains(visual.decorId)) continue;
 
                 GameObject go = new GameObject($"Decor_{visual.decorId}");
                 go.transform.SetParent(transform);

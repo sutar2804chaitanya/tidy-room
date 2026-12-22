@@ -34,6 +34,7 @@ namespace Core.DragDrop
         private Vector3 homePosition;
         private Vector3 dragOffset;
         private Vector3 baseScale;
+        private Quaternion baseRotation;
         private bool isDragging;
         private SpriteRenderer spriteRenderer;
         private int baseSortingOrder;
@@ -44,6 +45,7 @@ namespace Core.DragDrop
             mainCamera = Camera.main;
             homePosition = transform.position;
             baseScale = transform.localScale;
+            baseRotation = transform.rotation;
             spriteRenderer = GetComponent<SpriteRenderer>();
             if (spriteRenderer != null)
             {
@@ -59,6 +61,28 @@ namespace Core.DragDrop
             allowRotation = canRotate;
             homePosition = transform.position;
             baseScale = transform.localScale;
+            baseRotation = transform.rotation;
+        }
+
+        public void WiggleHint()
+        {
+            if (IsPlaced || isDragging || !gameObject.activeInHierarchy) return;
+            StopCoroutine(nameof(WiggleRoutine));
+            StartCoroutine(nameof(WiggleRoutine));
+        }
+
+        private IEnumerator WiggleRoutine()
+        {
+            Quaternion startRot = transform.rotation;
+            float t = 0f;
+            while (t < 1f)
+            {
+                t += Time.deltaTime * 2.5f;
+                float angle = Mathf.Sin(t * Mathf.PI * 6f) * (1f - t) * 12f;
+                transform.rotation = startRot * Quaternion.Euler(0f, 0f, angle);
+                yield return null;
+            }
+            transform.rotation = startRot;
         }
 
         public void Rotate90()
@@ -77,9 +101,10 @@ namespace Core.DragDrop
             Vector3 pointerWorld = GetPointerWorldPosition();
             dragOffset = transform.position - pointerWorld;
 
-            // Lift feedback + subtle haptic
+            // Lift feedback (scale 1.15, slight tilt) + subtle haptic
             StopAllCoroutines();
-            transform.localScale = baseScale * 1.12f;
+            transform.localScale = baseScale * 1.15f;
+            transform.rotation = baseRotation * Quaternion.Euler(0f, 0f, -6f);
             if (spriteRenderer != null)
             {
                 spriteRenderer.sortingOrder = baseSortingOrder + 20;

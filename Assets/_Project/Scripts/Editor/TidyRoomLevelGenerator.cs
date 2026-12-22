@@ -63,7 +63,7 @@ namespace TidyRoom.Editor
             List<DropZoneData> zones, List<RoomItemData> basePool, List<ClueEntry> clues,
             string hiddenId, string hiddenName, string hiddenSnippet)
         {
-            int[] itemCounts = { 8, 12, 16 };
+            int[] itemCounts = { 8, 11, 14 };
             int[] stainCounts = { 1, 2, 3 };
             string[] tierNames = { "Morning", "Busy", "Grand" };
             string[] tierPrefixes = { "", "Spare ", "Extra " };
@@ -78,7 +78,7 @@ namespace TidyRoom.Editor
                 level.levelTitle = $"{tierNames[t]} {roomTitle}";
                 level.characterName = owner;
                 level.roomType = roomType;
-                level.timedModeSeconds = Mathf.Max(90f, 145f - t * 18f);
+                level.timedModeSeconds = 150f;
                 level.coinReward = 45 + num * 5;
                 level.roomBackgroundColor = bgColor;
 
@@ -104,7 +104,7 @@ namespace TidyRoom.Editor
                 }
 
                 level.items = new List<RoomItemData>();
-                int targetItems = itemCounts[t] + (t == 2 && num >= 22 ? 4 : 0); // Levels 22-24 reach 20 items
+                int targetItems = itemCounts[t]; // Exact GAME_SPEC.md: 8 / 11 / 14 items
                 int cols = 5;
                 for (int i = 0; i < targetItems; i++)
                 {
