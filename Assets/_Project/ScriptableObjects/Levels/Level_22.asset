@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_22_bathroom
   levelTitle: Old House
   number: 22
-  chapterStory: An old letter holds the key to the family home. Restore it and design your own room.
+  chapterStory: Nora is restoring the washroom in the old house. Help her bring back its shine.
   chapterName: Finale
   difficultyLabel: Hard
   mechanicTag: Restore
@@ -23,10 +23,19 @@ MonoBehaviour:
   roomType: 2
   timedModeSeconds: 150
   coinReward: 155
-  backgroundMessy: {fileID: 21300000, guid: 3e2fa88bcf7e69b4ba606cfaa9b2fb6d, type: 3}
-  backgroundClean: {fileID: 21300000, guid: 4aa6b5a07fb3c17499072468c7038ffe, type: 3}
+  backgroundMessy: {fileID: 21300000, guid: c527c77d57c74868ae7188f5e24fa7ba, type: 3}
+  backgroundClean: {fileID: 21300000, guid: badb79fc3d444cb4b09b5f04eb8a8cff, type: 3}
+  posterAnchor: {x: -1.46, y: 1.63}
   roomBackgroundColor: {r: 0.9, g: 0.96, b: 0.98, a: 1}
-  clues: []
+  clues:
+  - clueId: room_22_bath_towel_0
+    description: Hang the towels on the old rack. Scrub away the grime.
+    targetItemId: bath_towel_0
+    preferredZoneId: towel_rack
+  - clueId: room_22_toothbrush_1
+    description: Set the toothbrush and lotion beside the sink.
+    targetItemId: toothbrush_1
+    preferredZoneId: sink_counter
   zones:
   - zoneId: tub
     label: Tub
@@ -38,14 +47,30 @@ MonoBehaviour:
     behavior: 0
     customSlots: []
   - zoneId: towel_rack
-    label: Towel Rack
-    position: {x: 2.12, y: 1}
-    size: {x: 1.6, y: 1.5}
+    label: Brass rail
+    position: {x: 2.19, y: 1.81}
+    size: {x: 1.49, y: 1.27}
     placeholderColor: {r: 0, g: 1, b: 1, a: 1}
     snapRadius: 1.408
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.31, y: -0.02}
+      scaleMultiplier: 0.62
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: 0.23, y: -0.02}
+      scaleMultiplier: 0.62
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: -0.31, y: 0.13}
+      scaleMultiplier: 0.64
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: 0.23, y: 0.13}
+      scaleMultiplier: 0.64
+      rotationZ: 0
+      sortingOrder: 8
   - zoneId: vanity_shelf
     label: Shelf
     position: {x: 2.33, y: 0.94}
@@ -56,18 +81,46 @@ MonoBehaviour:
     behavior: 1
     customSlots: []
   - zoneId: sink_counter
-    label: Sink
-    position: {x: -0.1, y: -0.92}
-    size: {x: 2, y: 1.3}
+    label: Vanity
+    position: {x: -0.05, y: 0.03}
+    size: {x: 2.48, y: 1.02}
     placeholderColor: {r: 1, g: 1, b: 1, a: 1}
     snapRadius: 1.408
     isDustbin: 0
     behavior: 0
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -1.00, y: 0.12}
+      scaleMultiplier: 0.48
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.68, y: 0.14}
+      scaleMultiplier: 0.45
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: -0.33, y: 0.16}
+      scaleMultiplier: 0.48
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: 0.43, y: 0.14}
+      scaleMultiplier: 0.45
+      rotationZ: 0
+      sortingOrder: 8
+    - localOffset: {x: 0.77, y: 0.12}
+      scaleMultiplier: 0.5
+      rotationZ: 0
+      sortingOrder: 9
+    - localOffset: {x: 1.08, y: 0.13}
+      scaleMultiplier: 0.45
+      rotationZ: 0
+      sortingOrder: 10
+    - localOffset: {x: 0.07, y: 0.11}
+      scaleMultiplier: 0.49
+      rotationZ: 0
+      sortingOrder: 11
   - zoneId: dustbin
     label: Bin
-    position: {x: 1.9, y: -1.8}
-    size: {x: 1.1, y: 1.1}
+    position: {x: 2.25, y: -2.26}
+    size: {x: 0.99, y: 0.99}
     placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
     snapRadius: 1.408
     isDustbin: 1
@@ -75,17 +128,17 @@ MonoBehaviour:
     customSlots: []
   stains:
   - stainId: stain_22_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: -0.42, y: 1.76}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
   - stainId: stain_22_1
-    position: {x: 0, y: -1.5}
+    position: {x: 0.49, y: 1.05}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
   - stainId: stain_22_2
-    position: {x: 1.2, y: -1.05}
+    position: {x: 0, y: -2.29}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -287,15 +340,15 @@ MonoBehaviour:
     validZoneIds:
     - sink_counter
   - itemId: nora_postcard_22
-    displayName: Seaside Postcard
+    displayName: Keepsake Photo
     category: 5
-    sprite: {fileID: 21300000, guid: 179fb7752cddd1a4eaf404d9d093a1d5, type: 3}
+    sprite: {fileID: 21300044, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1, y: 2.12}
+    startPosition: {x: -1.64, y: 0.34}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Nora dreams of opening a seaside wellness retreat.
+    storySnippet: A faded photograph shows the house on moving day.
     validZoneIds: []

@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_09_office
   levelTitle: Office
   number: 9
-  chapterStory: Alex and Elena are making a picture book for the family. Help them set up their workspace.
+  chapterStory: Alex needs a clear desk to write the first page of a family storybook.
   chapterName: Creative
   difficultyLabel: Easy
   mechanicTag: Desk order
@@ -25,44 +25,85 @@ MonoBehaviour:
   coinReward: 90
   backgroundMessy: {fileID: 21300000, guid: d6769b500acf72e47a8f531f7a0003c7, type: 3}
   backgroundClean: {fileID: 21300000, guid: d6769b500acf72e47a8f531f7a0003c7, type: 3}
+  posterAnchor: {x: 0.58, y: 1.61}
   roomBackgroundColor: {r: 0.93, g: 0.94, b: 0.96, a: 1}
   clues:
-  - clueId: alex_files
-    description: Alex archives client folders in the filing cabinet.
-    targetItemId: client_folder
-    preferredZoneId: file_cabinet
+  - clueId: room_9_laptop
+    description: Start with the laptop on the desk, then file the folder.
+    targetItemId: laptop
+    preferredZoneId: desk_center
+  - clueId: room_9_notebook
+    description: Shelve the notebook before the stapler and scrap paper.
+    targetItemId: notebook
+    preferredZoneId: book_rack
   zones:
   - zoneId: desk_center
-    label: Main Desk
-    position: {x: -0.4, y: 0.2}
-    size: {x: 2.2, y: 1.5}
+    label: Desk
+    position: {x: -0.82, y: 0.03}
+    size: {x: 3.1, y: 1.14}
     placeholderColor: {r: 0, g: 0, b: 1, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
-    customSlots: []
+    customSlots:
+    - localOffset: {x: 0.31, y: 0.19}
+      scaleMultiplier: 0.81
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -1.01, y: -0.02}
+      scaleMultiplier: 0.65
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.88, y: 0.30}
+      scaleMultiplier: 0.81
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: -0.37, y: 0.14}
+      scaleMultiplier: 0.62
+      rotationZ: 0
+      sortingOrder: 8
+    - localOffset: {x: -1.48, y: -0.04}
+      scaleMultiplier: 0.56
+      rotationZ: 0
+      sortingOrder: 9
+    - localOffset: {x: -0.08, y: -0.11}
+      scaleMultiplier: 0.52
+      rotationZ: 0
+      sortingOrder: 10
+    - localOffset: {x: -0.68, y: -0.22}
+      scaleMultiplier: 0.55
+      rotationZ: 0
+      sortingOrder: 11
   - zoneId: file_cabinet
-    label: Cabinet
-    position: {x: 1.8, y: 0.2}
-    size: {x: 1.5, y: 1.6}
+    label: Desk drawers
+    position: {x: 0.63, y: -0.91}
+    size: {x: 0.91, y: 1.58}
     placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 2
     customSlots: []
   - zoneId: book_rack
-    label: Shelf
-    position: {x: -1.8, y: 1.3}
-    size: {x: 1.7, y: 1.4}
+    label: Bookshelf
+    position: {x: 1.79, y: 1.04}
+    size: {x: 1.87, y: 2.45}
     placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.44, y: 0.20}
+      scaleMultiplier: 0.64
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: 0.13, y: 0.15}
+      scaleMultiplier: 0.64
+      rotationZ: 0
+      sortingOrder: 6
   - zoneId: dustbin
     label: Paper Bin
-    position: {x: 1.9, y: -1.8}
-    size: {x: 1.1, y: 1.1}
+    position: {x: 2.28, y: -2.22}
+    size: {x: 1.04, y: 1.04}
     placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
     snapRadius: 1.6
     isDustbin: 1
@@ -70,7 +111,7 @@ MonoBehaviour:
     customSlots: []
   stains:
   - stainId: stain_9_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: 0.93, y: -1.86}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -192,15 +233,15 @@ MonoBehaviour:
     - book_rack
     - desk_center
   - itemId: alex_letter_9
-    displayName: Acceptance Letter
+    displayName: Pearls
     category: 5
-    sprite: {fileID: 21300000, guid: 15198b46aa46e254e8291159798f06da, type: 3}
+    sprite: {fileID: 21300018, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1.9, y: 2.12}
+    startPosition: {x: 1.99, y: 1.85}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Alex finally got approved for the design fellowship!
+    storySnippet: A string of pearls marks the page about Grandma.
     validZoneIds: []

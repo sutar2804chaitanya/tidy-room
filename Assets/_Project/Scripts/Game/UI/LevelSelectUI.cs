@@ -28,6 +28,13 @@ namespace TidyRoom.UI
         public LevelData Current => levels[GetCurrentUnlockedIndex()];
         public List<LevelData> Rooms => levels;
         RectTransform pulse;
+        Material lockedPhoto;
+        bool styled;
+
+        void OnDestroy()
+        {
+            if (lockedPhoto) Destroy(lockedPhoto);
+        }
         static string lastWin;
         public static void RememberWin(string id) => lastWin=id;
 
@@ -38,22 +45,29 @@ namespace TidyRoom.UI
 
         public void RefreshLevelMap()
         {
-            if(levelButtons.Count==0) return;
+            if (levelButtons.Count==0 || styled) return;
+            styled=true;
+            Wallpaper(transform);
+            lockedPhoto = new Material(Resources.Load<Shader>("Tidy/LockedPhoto"));
+            var title=transform.Find("LevelSelectTitle").GetComponent<TMP_Text>();
+            FitLabel(title,-30,809,762,155,86);
+            var gear=Existing(transform,"RoomSettings","",406,812,151,145,Cream);
+            Badge(gear.transform,Sticker.Settings,0,4,123);
+            var timedToggle=transform.Find("TimedModeToggle").GetComponent<Toggle>();
+            Place(timedToggle.transform,0,643,504,110);
+            foreach(Transform child in timedToggle.transform) child.gameObject.SetActive(false);
+            timedToggle.transition=Selectable.Transition.None;
+            timedToggle.graphic=null;
+            timedToggle.targetGraphic=Surface(timedToggle.transform,Cream,true);
+            Text(timedToggle.transform,"Timed mode",-90,0,304,89,42,Ink);
+            SwitchTrack(timedToggle,139);
+            Existing(transform,"LevelBackBtn","Back",0,-810,480,138,Green,54);
             int current=GetCurrentUnlockedIndex();
             var content=(RectTransform)levelButtons[0].transform.parent;
             var scroll=content.GetComponentInParent<ScrollRect>();
             content.GetComponent<GridLayoutGroup>().enabled=false;
             content.GetComponent<ContentSizeFitter>().enabled=false;
             content.sizeDelta=new Vector2(980,6*1050);
-            if(!transform.Find("paw"))
-            {
-                for(int i=0;i<48;i++)
-                {
-                    var p=Pic(transform,"paw",-480+i%6*187+(i/6%2)*65,-870+i/6*240,100,100,new Color(1,1,1,.18f));
-                    p.transform.localRotation=Quaternion.Euler(0,0,i%2==0?25:-25);
-                    p.transform.SetAsFirstSibling();
-                }
-            }
             foreach(Transform child in content)
                 if(!child.GetComponent<Button>()) Destroy(child.gameObject);
             pulse=null;
@@ -64,7 +78,7 @@ namespace TidyRoom.UI
                 bool open=IsLevelUnlocked(i), now=i==current && stars==0;
                 float top=3150-i/4*1050;
                 if(i%4==0)
-                    Text(content,$"{i/4+1}    {data.chapterName.ToUpperInvariant()}",0,top-55,920,80,40,Ink);
+                    Text(content,$"{i/4+1}    {data.chapterName.ToUpperInvariant()}",0,top-55,920,87,50,Ink);
                 var btn=levelButtons[i];
                 btn.interactable=open;
                 var rect=(RectTransform)btn.transform;
@@ -79,34 +93,37 @@ namespace TidyRoom.UI
                 rect.sizeDelta=new Vector2(448,432);
                 var bg=btn.GetComponent<Image>();
                 bg.sprite=Icon("round");
+                if (!btn.TryGetComponent<Core.UI.UIButtonBounce>(out _)) btn.gameObject.AddComponent<Core.UI.UIButtonBounce>();
                 bg.type=Image.Type.Sliced;
                 bg.color=Ink;
                 btn.transition=Selectable.Transition.None;
                 Pic(rect,"round",0,3,436,414,now?new Color32(255,225,105,255):Cream);
-                var window=Pic(rect,"round",0,60,394,248,Color.white);
+                var window=Pic(rect,"round",0,now?78:60,394,now?212:248,Color.white);
+                window.name="Picture";
                 window.gameObject.AddComponent<RectMask2D>();
                 if(data.backgroundClean)
                 {
                     var photo=Pic(window.transform,"photo",0,0,394,590,Color.white);
-                    photo.sprite=open?data.backgroundClean:MonoPhoto(data.backgroundClean);
+                    photo.sprite=data.backgroundClean;
+                    if (!open) photo.material=lockedPhoto;
                     photo.preserveAspect=false;
                 }
                 if(i%3==0)
                     Pic(rect,"round",90,193,117,38,new Color(.92f,.55f,.43f,.83f)).transform.localRotation=Quaternion.Euler(0,0,-12);
                 Pic(rect,"dot",-162,155,79,79,Ink);
                 Text(rect,(i+1).ToString(),-162,156,70,64,36,Color.white);
-                Text(rect,data.levelTitle,0,-92,398,56,36,Ink);
-                Text(rect,data.difficultyLabel,-107,-155,166,50,26,Ink);
+                Text(rect,data.levelTitle,0,-92,406,64,41,Ink);
+                Text(rect,data.difficultyLabel,-107,-155,166,58,32,Ink);
                 for(int j=0;j<3;j++) Pic(rect,"star",24+55*j,-155,54,54,j<stars?Gold:new Color(.79f,.7f,.59f));
-                var badge=Pic(rect,"dot",now||!open?0:158,now||!open?52:146,98,98,open?Green:Ink);
+                var badge=Pic(rect,"dot",now||!open?0:158,now?78:!open?60:146,98,98,open?Green:Ink);
                 Pic(badge.transform,now?"play":open?"check":"lock",0,0,78,78,Color.white);
                 if(stars==3) Pic(rect,"crown",158,198,86,78,Gold);
                 if(now)
                 {
                     pulse=badge.rectTransform;
-                    Pic(rect,"round",0,-43,330,20,Ink);
+                    Pic(rect,"round",0,-48,330,20,Ink).name="CardProgress";
                     float w=320*ProgressionManager.Instance.BestFraction(data.levelId);
-                    if(w>0) Pic(rect,"round",-160+w*.5f,-43,w,12,Green);
+                    if(w>0) Pic(rect,"round",-160+w*.5f,-48,w,12,Green);
                     if(lastWin!=null) StartCoroutine(Reveal(rect));
                 }
             }
@@ -162,26 +179,19 @@ namespace TidyRoom.UI
             var intro=Pic(transform,"round",0,0,2800,3200,new Color(.17f,.08f,.22f,.68f));
             intro.name="Intro";
             intro.raycastTarget=true;
-            var root=Pic(intro.transform,"round",0,0,856,1220,Cream).transform;
-            Text(root,data.levelTitle,0,516,750,112,54,Ink);
-            var inset=Pic(root,"round",0,208,720,443,Color.white);
+            var root=Modal(intro.gameObject,913,1350);
+            Text(root,data.levelTitle,0,541,778,125,68,Ink);
+            var inset=Pic(root,"round",0,218,780,445,Color.white);
             inset.gameObject.AddComponent<RectMask2D>();
-            var picture=Pic(inset.transform,"picture",0,0,720,1080,Color.white);
+            var picture=Pic(inset.transform,"picture",0,0,780,1170,Color.white);
             picture.sprite=data.backgroundClean;
-            Text(root,data.chapterStory,0,-122,730,170,32,Ink);
-            Text(root,$"{data.mechanicTag}   /   {data.items.FindAll(i=>!i.isHiddenStoryItem).Count} items",0,-255,750,88,36,Ink);
-            var start=Pic(root,"round",0,-387,582,130,Green);
-            start.gameObject.name="StartRoom";
-            start.raycastTarget=true;
-            Text(start.transform,"START",0,0,540,100,52,Color.white);
-            start.gameObject.AddComponent<Button>().onClick.AddListener(()=>{
+            Text(root,data.chapterStory,0,-122,814,213,42,Ink);
+            Text(root,$"{data.mechanicTag}   /   {data.items.FindAll(i=>!i.isHiddenStoryItem).Count} items",0,-255,773,88,41,Ink);
+            ActionButton(root,"StartRoom","START",0,-391,665,146,Green,()=>{
                 LevelSessionContext.SetLevel(data,timedMode,false);
                 SceneManager.LoadScene(gameplaySceneName);
-            });
-            var close=Pic(root,"round",0,-526,374,94,Ink);
-            close.raycastTarget=true;
-            Text(close.transform,"Back",0,0,320,86,32,Color.white);
-            close.gameObject.AddComponent<Button>().onClick.AddListener(()=>Destroy(intro.gameObject));
+            },58);
+            ActionButton(root,"BackToRooms","Back",0,-547,413,119,Honey,()=>Destroy(intro.gameObject),45);
         }
 
         public int GetBestStarsForLevel(int index)

@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_11_office
   levelTitle: Library
   number: 11
-  chapterStory: Alex and Elena are making a picture book for the family. Help them set up their workspace.
+  chapterStory: Alex is looking for a title in the library. Sort the books so the spines are easy to read.
   chapterName: Creative
   difficultyLabel: Medium
   mechanicTag: Small to large
@@ -23,10 +23,15 @@ MonoBehaviour:
   roomType: 4
   timedModeSeconds: 150
   coinReward: 100
-  backgroundMessy: {fileID: 21300000, guid: aafab390fba0c8d47959aacaf147b199, type: 3}
-  backgroundClean: {fileID: 21300000, guid: aafab390fba0c8d47959aacaf147b199, type: 3}
+  backgroundMessy: {fileID: 21300000, guid: e1d412b5d451483e99311ebe559d9ff9, type: 3}
+  backgroundClean: {fileID: 21300000, guid: e1d412b5d451483e99311ebe559d9ff9, type: 3}
+  posterAnchor: {x: -0.64, y: 0.16}
   roomBackgroundColor: {r: 0.93, g: 0.94, b: 0.96, a: 1}
-  clues: []
+  clues:
+  - clueId: room_11_novel_0
+    description: Use the book rack. Start small with a novel, then a notebook, then a sketchbook.
+    targetItemId: novel_0
+    preferredZoneId: book_rack
   zones:
   - zoneId: desk_center
     label: Main Desk
@@ -47,14 +52,58 @@ MonoBehaviour:
     behavior: 2
     customSlots: []
   - zoneId: book_rack
-    label: Shelf
-    position: {x: -0.74, y: 1.08}
-    size: {x: 1.7, y: 1.4}
+    label: Bookcase
+    position: {x: 1.02, y: 1.26}
+    size: {x: 3.52, y: 2.04}
     placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -1.60, y: 0.64}
+      scaleMultiplier: 0.42
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -1.15, y: 0.65}
+      scaleMultiplier: 0.5
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: -0.67, y: 0.68}
+      scaleMultiplier: 0.58
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: 0.26, y: 0.72}
+      scaleMultiplier: 0.42
+      rotationZ: 0
+      sortingOrder: 8
+    - localOffset: {x: 0.70, y: 0.72}
+      scaleMultiplier: 0.5
+      rotationZ: 0
+      sortingOrder: 9
+    - localOffset: {x: 1.21, y: 0.75}
+      scaleMultiplier: 0.58
+      rotationZ: 0
+      sortingOrder: 10
+    - localOffset: {x: -1.59, y: 0.01}
+      scaleMultiplier: 0.42
+      rotationZ: 0
+      sortingOrder: 11
+    - localOffset: {x: -1.15, y: 0.02}
+      scaleMultiplier: 0.5
+      rotationZ: 0
+      sortingOrder: 12
+    - localOffset: {x: -0.67, y: 0.06}
+      scaleMultiplier: 0.58
+      rotationZ: 0
+      sortingOrder: 13
+    - localOffset: {x: 0.26, y: 0.08}
+      scaleMultiplier: 0.42
+      rotationZ: 0
+      sortingOrder: 14
+    - localOffset: {x: 0.73, y: 0.09}
+      scaleMultiplier: 0.5
+      rotationZ: 0
+      sortingOrder: 15
   - zoneId: dustbin
     label: Paper Bin
     position: {x: 1.9, y: -1.8}
@@ -66,12 +115,12 @@ MonoBehaviour:
     customSlots: []
   stains:
   - stainId: stain_11_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: -0.84, y: -1.9}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
   - stainId: stain_11_1
-    position: {x: 0, y: -1.5}
+    position: {x: 0.37, y: -2.22}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -231,15 +280,15 @@ MonoBehaviour:
     validZoneIds:
     - book_rack
   - itemId: alex_letter_11
-    displayName: Acceptance Letter
+    displayName: Brass Key
     category: 5
-    sprite: {fileID: 21300000, guid: 2f931fc2bf3b7984c9031ddf119832ec, type: 3}
+    sprite: {fileID: 21300022, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1.45, y: 2.12}
+    startPosition: {x: -1.4, y: 0.09}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Alex finally got approved for the design fellowship!
+    storySnippet: The brass key opens the library's rare book cabinet.
     validZoneIds: []

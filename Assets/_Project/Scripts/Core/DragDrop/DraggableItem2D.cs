@@ -39,10 +39,17 @@ namespace Core.DragDrop
         private SpriteRenderer spriteRenderer;
         private int baseSortingOrder;
         private DropZone2D activeHighlightedZone;
+        private Vector3 releasePoint, visualTarget;
+        private BoxCollider2D hitBox;
+        private SpriteRenderer shadow;
+        public Sprite OriginalArt => originalSprite ? originalSprite : spriteRenderer.sprite;
 
         private void Awake()
         {
             mainCamera = Camera.main;
+            hitBox=GetComponent<BoxCollider2D>();
+            shadow=TidyRoom.UI.RoomSprites.Shadow(transform,1,1,0,29);
+            shadow.enabled=false;
             homePosition = transform.position;
             baseScale = transform.localScale;
             baseRotation = transform.rotation;
@@ -101,6 +108,7 @@ namespace Core.DragDrop
         }
 
         public string CategoryHint;
+        public string SuggestedZoneId;
         public Func<bool> CanPlace;
         public bool FreePlacement;
         public Sprite FoldedSprite;
@@ -108,17 +116,28 @@ namespace Core.DragDrop
         public bool FoldOnPlacement { get; set; }
         public int TraySlot { get; private set; }
 
+        public List<DropZone2D> Zones { private get; set; }
+        private float trayY = -3.58f;
+        public void SetTrayHeight(float y)
+        {
+            trayY = y;
+            if (IsPlaced || !gameObject.activeSelf) return;
+            homePosition.y = y;
+            if (!isDragging) transform.position = homePosition;
+        }
+
         public void SetTraySlot(int index)
         {
             StopAllCoroutines();
             TraySlot = index;
             if(originalSprite) spriteRenderer.sprite = originalSprite;
             if (spriteRenderer != null) spriteRenderer.sortingOrder = baseSortingOrder;
-            homePosition = new Vector3(index - 2.5f, -3.58f, 0);
+            homePosition = new Vector3(index - 2.5f, trayY, 0);
             transform.position = homePosition;
             transform.localScale = baseScale;
             transform.rotation = baseRotation;
-            var box = GetComponent<BoxCollider2D>();
+            shadow.enabled=false;
+            var box = hitBox;
             box.size = new Vector2(.92f / baseScale.x, .92f / baseScale.y);
             box.offset = Vector2.zero;
             box.enabled = true;
@@ -159,8 +178,9 @@ namespace Core.DragDrop
             if(touchId>=0) CancelDrag();
         }
 
-        void CancelDrag()
+        public void CancelDrag()
         {
+            if (!isDragging) return;
             isDragging=false;
             touchId=-1;
             CameraController2D.IsDraggingItem=false;
@@ -171,18 +191,19 @@ namespace Core.DragDrop
         public bool BeginDrag(Vector2 screenPoint)
         {
             if (IsPlaced || InputLocked || CameraController2D.IsDraggingItem) return false;
-            if (mainCamera == null) mainCamera = Camera.main;
-
-            if (!GetComponent<Collider2D>().OverlapPoint(GetPointerWorldPosition(screenPoint))) return false;
+            if (!mainCamera || !hitBox || !hitBox.enabled || !gameObject.activeInHierarchy) return false;
+            if (!hitBox.OverlapPoint(GetPointerWorldPosition(screenPoint))) return false;
             isDragging = true;
             CameraController2D.IsDraggingItem = true;
             Vector3 pointerWorld = GetPointerWorldPosition(screenPoint);
             dragOffset = transform.position - pointerWorld;
 
-            // Lift feedback (scale 1.15, slight tilt) + subtle haptic
             StopAllCoroutines();
-            transform.localScale = baseScale * 1.15f;
-            transform.rotation = baseRotation * Quaternion.Euler(0f, 0f, -6f);
+            releasePoint=transform.position;
+            visualTarget=releasePoint+Vector3.up*.24f;
+            shadow.enabled=true;
+            shadow.transform.localScale=new Vector3(1.02f/baseScale.x,.44f/baseScale.y,1);
+            shadow.transform.localPosition=new Vector3(.05f/baseScale.x,-.28f/baseScale.y,.03f);
             if (spriteRenderer != null)
             {
                 spriteRenderer.sortingOrder = baseSortingOrder + 20;
@@ -196,12 +217,22 @@ namespace Core.DragDrop
         public void MoveDrag(Vector2 screenPoint)
         {
             if (!isDragging || IsPlaced) return;
-            Vector3 pointerWorld = GetPointerWorldPosition(screenPoint);
-            Vector3 target = pointerWorld + dragOffset + Vector3.up * .24f;
-            target.z = transform.position.z;
-            transform.position = target;
-
+            // Judge the actual release point, even on short, fast swipes.
+            releasePoint=GetPointerWorldPosition(screenPoint)+dragOffset;
+            releasePoint.z=homePosition.z;
+            visualTarget=releasePoint+Vector3.up*.24f;
             UpdateZoneHighlight();
+        }
+
+        void LateUpdate()
+        {
+            if (!isDragging) return;
+            float follow=1-Mathf.Exp(-34f*Time.unscaledDeltaTime);
+            var delta = visualTarget-transform.position;
+            float lean=Mathf.Clamp(-delta.x*5,-9,9)-3;
+            transform.position=Vector3.Lerp(transform.position,visualTarget,follow);
+            transform.localScale=Vector3.Lerp(transform.localScale,baseScale*1.16f,follow);
+            transform.rotation=Quaternion.Slerp(transform.rotation,baseRotation*Quaternion.Euler(0,0,lean),follow);
         }
 
         public void EndDrag()
@@ -210,6 +241,7 @@ namespace Core.DragDrop
             if(isDragging && InputLocked) { CancelDrag(); return; }
             if (!isDragging || IsPlaced) return;
             isDragging = false;
+            touchId = -1;
             CameraController2D.IsDraggingItem = false;
 
             if (spriteRenderer != null)
@@ -218,8 +250,8 @@ namespace Core.DragDrop
             }
 
             ClearZoneHighlight();
-
-            if (Vector2.Distance(transform.position,homePosition)<.38f)
+            shadow.enabled=false;
+            if (Vector2.Distance(releasePoint,homePosition)<.23f)
             {
                 SetTraySlot(TraySlot);
                 return;
@@ -228,11 +260,13 @@ namespace Core.DragDrop
             if (matchedZone != null && !NeedsTurn && (CanPlace == null || CanPlace()))
             {
                 IsPlaced = true;
-                GetComponent<Collider2D>().enabled = false;
+                hitBox.enabled = false;
                 PlacedZone = matchedZone;
                 PlacedZoneId = matchedZone.zoneId;
-                SlotPlacement slot = matchedZone.GetSlotPlacement(transform.position.z);
-                PlacedPosition = FreePlacement ? transform.position : slot.worldPosition;
+                SlotPlacement slot = FreePlacement ?
+                    new SlotPlacement { worldPosition=releasePoint,scaleMultiplier=.91f,sortingOrder=10 } :
+                    matchedZone.GetSlotPlacement(homePosition.z);
+                PlacedPosition = slot.worldPosition;
                 HapticManager.LightImpact();
 
                 if (spriteRenderer != null)
@@ -249,7 +283,7 @@ namespace Core.DragDrop
                     transform.localScale *= scale;
                     slot.scaleMultiplier *= scale;
                 }
-                if (matchedZone.behavior == ZoneBehavior.Container)
+                if (!FreePlacement && matchedZone.behavior == ZoneBehavior.Container)
                 {
                     StartCoroutine(AnimateShrinkIntoContainer(PlacedPosition));
                 }
@@ -271,7 +305,7 @@ namespace Core.DragDrop
         public void UndoPlacement()
         {
             if (!IsPlaced) return;
-            if (PlacedZone != null)
+            if (PlacedZone != null && !FreePlacement)
             {
                 PlacedZone.ReleaseSlot(PlacedPosition);
             }
@@ -309,24 +343,36 @@ namespace Core.DragDrop
             }
             transform.position = targetPos;
             transform.localScale = Vector3.zero;
+            Land();
             gameObject.SetActive(false);
         }
 
-        private IEnumerator AnimateSnap(Vector3 targetPos, float targetScaleFactor = 0.96f)
+        void Land()
         {
-            Vector3 startPos = transform.position;
-            float t = 0f;
-            while (t < 1f)
+            Core.VFX.JuiceEffects.SpawnSparkles(PlacedPosition,new Color(1f,.83f,.31f));
+        }
+
+        private IEnumerator AnimateSnap(Vector3 targetPos, float targetScaleFactor)
+        {
+            Vector3 startPos=transform.position;
+            Vector3 startScale=transform.localScale;
+            Vector3 endScale=baseScale*targetScaleFactor;
+            for(float t=0;t<1;t+=Time.deltaTime*6.7f)
             {
-                t += Time.deltaTime * 8f;
-                float s = Mathf.SmoothStep(0f, 1f, t);
-                transform.position = Vector3.Lerp(startPos, targetPos, s);
-                float bounce = Mathf.Sin(s * Mathf.PI) * .18f;
-                transform.localScale = Vector3.Scale(baseScale, new Vector3(1 + bounce, 1 - bounce, 1)) * targetScaleFactor;
+                float eased=1-(1-t)*(1-t)*(1-t);
+                transform.position=Vector3.Lerp(startPos,targetPos,eased)+Vector3.up*(.09f*Mathf.Sin(Mathf.PI*t));
+                transform.localScale=Vector3.Lerp(startScale,endScale,eased);
                 yield return null;
             }
-            transform.position = targetPos;
-            transform.localScale = baseScale * targetScaleFactor;
+            transform.position=targetPos;
+            Land();
+            for (float t=0;t<1;t+=Time.deltaTime*5)
+            {
+                float squish=.19f*Mathf.Sin(t*Mathf.PI*2.35f)*(1-t);
+                transform.localScale=Vector3.Scale(endScale,new Vector3(1+squish,1-squish,1));
+                yield return null;
+            }
+            transform.localScale=endScale;
         }
 
         private IEnumerator AnimateReject()
@@ -354,29 +400,28 @@ namespace Core.DragDrop
 
         private DropZone2D FindBestValidZone()
         {
-            DropZone2D[] zones = FindObjectsByType<DropZone2D>(FindObjectsSortMode.None);
+            if (Zones == null) return null;
             DropZone2D best = null;
             float bestDist = float.MaxValue;
 
-            foreach (DropZone2D zone in zones)
+            if (FreePlacement && (Mathf.Abs(releasePoint.x)>2.71f || Mathf.Abs(releasePoint.y)>2.54f)) return null;
+            foreach (DropZone2D zone in Zones)
             {
-                if (FreePlacement && zone.behavior != ZoneBehavior.Container &&
-                    Mathf.Abs(transform.position.x)<2.7f && Mathf.Abs(transform.position.y)<2.55f) return zone;
                 if (!validZoneIds.Contains(zone.zoneId)) continue;
-                float dist = Vector2.Distance(transform.position, zone.transform.position);
-                if (dist <= zone.snapRadius && dist < bestDist)
+                if (FreePlacement) return zone;
+                float dist = (releasePoint-zone.transform.position).sqrMagnitude;
+                if (dist < bestDist && zone.IsWithinSnapRadius(releasePoint))
                 {
                     bestDist = dist;
                     best = zone;
                 }
             }
-
             return best;
         }
 
         private void UpdateZoneHighlight()
         {
-            DropZone2D best = FindBestValidZone();
+            DropZone2D best = FreePlacement || NeedsTurn ? null : FindBestValidZone();
             if (best == activeHighlightedZone) return;
 
             ClearZoneHighlight();
@@ -384,6 +429,7 @@ namespace Core.DragDrop
             if (activeHighlightedZone != null)
             {
                 activeHighlightedZone.SetHighlight(true);
+                HapticManager.LightImpact();
             }
         }
 

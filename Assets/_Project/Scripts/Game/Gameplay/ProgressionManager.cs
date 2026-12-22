@@ -66,7 +66,7 @@ namespace TidyRoom.Gameplay
         {
             RefreshCalendar();
             Data.weeklyItemsCleaned += amount;
-            SaveProgress();
+            DeferProgress();
         }
 
         public bool ClaimWeeklyRoomsMission()
@@ -89,9 +89,6 @@ namespace TidyRoom.Gameplay
 
         public void LoadProgress()
         {
-            #if UNITY_EDITOR
-            if (Application.isBatchMode) { Data = new PlayerSaveData(); return; }
-#endif
             Data = SaveManager.Load<PlayerSaveData>(SaveFileName);
             SyncAudioSettings();
         }
@@ -110,11 +107,26 @@ namespace TidyRoom.Gameplay
             AudioManager.Instance.SetMusicEnabled(Data.musicEnabled);
         }
 
+        // Coalesce the weekly counter and in-room progress into one disk
+        // write after the placement animation. Purchases and wins still save immediately.
+        private float flushAt;
+        private void DeferProgress() => flushAt=Time.unscaledTime+.5f;
+        private void LateUpdate()
+        {
+            if (flushAt>0 && Time.unscaledTime>=flushAt) SaveProgress();
+        }
+        private void OnApplicationPause(bool paused)
+        {
+            if (paused && flushAt>0) SaveProgress();
+        }
+        private void OnApplicationQuit()
+        {
+            if (flushAt>0) SaveProgress();
+        }
+
         public void SaveProgress()
         {
-            #if UNITY_EDITOR
-            if (Application.isBatchMode) return;
-#endif
+            flushAt=0;
             SaveManager.Save(Data, SaveFileName);
         }
 
@@ -128,7 +140,7 @@ namespace TidyRoom.Gameplay
             }
             if(entry.completed || fraction<=entry.bestFraction) return;
             entry.bestFraction=fraction;
-            SaveProgress();
+            DeferProgress();
         }
 
         public float BestFraction(string id)
@@ -192,6 +204,27 @@ namespace TidyRoom.Gameplay
                 });
             }
 
+            SaveProgress();
+        }
+
+        public Vector2 DecorLocation(string level, string decor, Vector2 fallback)
+        {
+            var found=Data.decorPositions?.Find(p=>p.levelId==level && p.decorId==decor);
+            return found==null ? fallback : new Vector2(found.x,found.y);
+        }
+
+        public void MoveDecor(string level, string decor, Vector2 point)
+        {
+            if (!Data.equippedDecorIds.Contains(decor)) return;
+            Data.decorPositions ??= new System.Collections.Generic.List<DecorPosition>();
+            var pos=Data.decorPositions.Find(p=>p.levelId==level && p.decorId==decor);
+            if (pos==null)
+            {
+                pos=new DecorPosition { levelId=level,decorId=decor };
+                Data.decorPositions.Add(pos);
+            }
+            pos.x=point.x;
+            pos.y=point.y;
             SaveProgress();
         }
 

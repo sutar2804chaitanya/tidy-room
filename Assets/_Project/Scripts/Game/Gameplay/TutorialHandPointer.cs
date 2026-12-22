@@ -15,10 +15,11 @@ namespace TidyRoom.Gameplay
         private void Awake()
         {
             spriteRenderer = gameObject.AddComponent<SpriteRenderer>();
-            spriteRenderer.sprite = PlaceholderSpriteFactory.GetCircleSprite();
+            gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
+            spriteRenderer.sprite = TidyRoom.UI.RoomSprites.Get(TidyRoom.UI.Sticker.Clue);
             spriteRenderer.color = new Color(1f, 1f, 1f, 0.92f);
             spriteRenderer.sortingOrder = 50;
-            transform.localScale = new Vector3(0.45f, 0.45f, 1f);
+            transform.localScale = new Vector3(.62f, .62f, 1f);
             gameObject.SetActive(false);
         }
 

@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_08_kidsroom
   levelTitle: Playroom
   number: 8
-  chapterStory: The cousins are visiting. Timmy wants the toys and laundry ready before they arrive.
+  chapterStory: Timmy turned the playroom into a toy parade. Help the last float get home.
   chapterName: Busy Family
   difficultyLabel: Medium
   mechanicTag: Pack toys
@@ -23,24 +23,33 @@ MonoBehaviour:
   roomType: 5
   timedModeSeconds: 150
   coinReward: 85
-  backgroundMessy: {fileID: 21300000, guid: 9b6ffe57f90d97c428e402027fb52cc0, type: 3}
-  backgroundClean: {fileID: 21300000, guid: 9b6ffe57f90d97c428e402027fb52cc0, type: 3}
+  backgroundMessy: {fileID: 21300000, guid: c7d9b3edf089488a869a40dd3bb04ad1, type: 3}
+  backgroundClean: {fileID: 21300000, guid: c7d9b3edf089488a869a40dd3bb04ad1, type: 3}
+  posterAnchor: {x: 0.29, y: 1.78}
   roomBackgroundColor: {r: 0.99, g: 0.95, b: 0.92, a: 1}
-  clues: []
+  clues:
+  - clueId: room_8_dino_plush_1
+    description: Send the soft toys to the toy box on the right.
+    targetItemId: dino_plush_1
+    preferredZoneId: toy_box
+  - clueId: room_8_blocks_0
+    description: Sort the blocks into the left cubby.
+    targetItemId: blocks_0
+    preferredZoneId: block_cubby
   zones:
   - zoneId: block_cubby
-    label: Block Cubby
-    position: {x: -0.9, y: -0.6}
-    size: {x: 1.7, y: 1.4}
+    label: Cubbies
+    position: {x: -0.62, y: -0.97}
+    size: {x: 2.09, y: 1.98}
     placeholderColor: {r: 0, g: 0, b: 1, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 2
     customSlots: []
   - zoneId: toy_box
-    label: Toy Box
-    position: {x: 1.15, y: -0.8}
-    size: {x: 1.7, y: 1.4}
+    label: Toy basket
+    position: {x: 2.36, y: -1.36}
+    size: {x: 1.42, y: 1.43}
     placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
     snapRadius: 1.6
     isDustbin: 0
@@ -75,12 +84,12 @@ MonoBehaviour:
     customSlots: []
   stains:
   - stainId: stain_8_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: -0.83, y: -2.45}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
   - stainId: stain_8_1
-    position: {x: 0, y: -1.5}
+    position: {x: 0.71, y: -2.47}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -240,15 +249,15 @@ MonoBehaviour:
     validZoneIds:
     - toy_box
   - itemId: timmy_drawing_8
-    displayName: Crayon Rocket
+    displayName: Sealed Envelope
     category: 5
-    sprite: {fileID: 21300000, guid: e10f037c5c97a004497d6be466a55763, type: 3}
+    sprite: {fileID: 21300016, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1.45, y: 2.12}
+    startPosition: {x: 1.88, y: 0.83}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Timmy drew a rocket ship for his whole family!
+    storySnippet: An envelope holds invitations to next year's parade.
     validZoneIds: []

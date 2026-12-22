@@ -22,6 +22,8 @@ namespace Core.UI
 
         public void OnPointerDown(PointerEventData eventData)
         {
+            if (TryGetComponent<UnityEngine.UI.Selectable>(out var control) && !control.IsInteractable()) return;
+            Core.Audio.AudioManager.Instance?.Tap();
             AnimateTo(baseScale * pressedScale);
         }
 
@@ -33,6 +35,12 @@ namespace Core.UI
         public void OnPointerExit(PointerEventData eventData)
         {
             AnimateTo(baseScale);
+        }
+
+        private void OnDisable()
+        {
+            anim=null;
+            transform.localScale=baseScale;
         }
 
         private void AnimateTo(Vector3 target)

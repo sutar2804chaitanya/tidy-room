@@ -82,6 +82,11 @@ namespace TidyRoom.Editor
                 }
                 LevelData level = CreateOrLoadAsset(fileName);
 
+                // Keep the hand-authored room notes and matching keepsake when tuning a level.
+                var notes = level.clues;
+                var tunedZones = level.zones;
+                var marks = level.stains;
+                var keepsake = level.items?.Find(item => item.isHiddenStoryItem);
                 level.levelId = $"level_{num:00}_{roomType.ToString().ToLowerInvariant()}";
                 level.levelTitle = num <= 5 ? roomTitle : $"{tierNames[t]} {roomTitle}";
                 level.chapterName = GetChapterName(num);
@@ -153,6 +158,20 @@ namespace TidyRoom.Editor
 
                 level.items.Add(HiddenItem($"{hiddenId}_{num}", hiddenName, 1.9f - t * .45f, 2.12f, new Color(0.98f, 0.86f, 0.35f), hiddenSnippet));
                 ChapterRooms.Apply(level,num);
+                if (notes != null && notes.Count > 0 && notes.TrueForAll(note => level.items.Exists(item =>
+                    item.itemId == note.targetItemId && item.validZoneIds.Contains(note.preferredZoneId))))
+                    level.clues = notes;
+                if (keepsake != null)
+                {
+                    var memory = level.items.Find(item => item.isHiddenStoryItem);
+                    memory.startPosition = keepsake.startPosition;
+                    memory.displayName = keepsake.displayName;
+                    memory.storySnippet = keepsake.storySnippet;
+                }
+                if (tunedZones != null && tunedZones.Count > 0 &&
+                    level.items.TrueForAll(i=>i.validZoneIds.TrueForAll(id=>tunedZones.Exists(z=>z.zoneId==id))))
+                    level.zones=tunedZones;
+                if (marks!=null && marks.Count==level.stains.Count) level.stains=marks;
                 EditorUtility.SetDirty(level);
             }
         }

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,12 +6,12 @@ using UnityEngine.UI;
 namespace TidyRoom.UI
 {
     // Small, shared UI silhouettes drawn in normalized coordinates.
-    internal static class RoomArt
+    internal static partial class RoomArt
     {
-        public static readonly Color Ink = new Color32(105,57,48,255);
+        public static readonly Color Ink = new Color32(94,52,42,255);
         public static readonly Color Cream = new Color32(255,248,220,255);
         public static readonly Color Gold = new Color32(255,192,43,255);
-        public static readonly Color Green = new Color32(54,175,111,255);
+        public static readonly Color Green = new Color32(32,133,95,255);
         static readonly Dictionary<string,Sprite> icons = new Dictionary<string,Sprite>();
 
         static bool Shape(string id, float x, float y)
@@ -30,20 +30,49 @@ namespace TidyRoom.UI
                 case "star":
                     float angle = Mathf.Repeat(Mathf.Atan2(x,y)+Mathf.PI/5,Mathf.PI*.4f)-Mathf.PI/5;
                     return Mathf.Sqrt(x*x+y*y) * Mathf.Cos(1.04f-Mathf.Abs(angle)) < .49f;
-                case "round": return new Vector2(Mathf.Max(0,a-.72f),Mathf.Max(0,b-.72f)).sqrMagnitude < .0784f;
+                case "round": return new Vector2(Mathf.Max(0,a-.48f),Mathf.Max(0,b-.48f)).sqrMagnitude < .2704f;
                 default: return Dot(0,0,.99f);
+            }
+        }
+
+        // All of the frequently interleaved borders, badges and controls
+        // share one small texture. Keep a two-pixel gutter for bilinear sampling.
+        static readonly string[] shapes={"round","dot","play","check","lock","star","crown","paw"};
+        static void CreateIconSheet()
+        {
+            const int cell=128, side=124, width=4*cell, height=2*cell;
+            var sheet=new Texture2D(width,height,TextureFormat.RGBA32,false)
+            {
+                name="Room controls", wrapMode=TextureWrapMode.Clamp, filterMode=FilterMode.Bilinear
+            };
+            var pixels=new Color32[width*height];
+            for(int index=0;index<shapes.Length;index++)
+            {
+                int left=index%4*cell+2, bottom=index/4*cell+2;
+                string id=shapes[index];
+                for(int y=0;y<side;y++)
+                for(int x=0;x<side;x++)
+                {
+                    float u=(x-61.5f)/62f, v=(y-61.5f)/62f;
+                    pixels[(bottom+y)*width+left+x]=new Color32(255,255,255,Shape(id,u,v)?(byte)255:(byte)0);
+                }
+            }
+            sheet.SetPixels32(pixels);
+            sheet.Apply(false,true);
+            for(int i=0;i<shapes.Length;i++)
+            {
+                var rect=new Rect(i%4*cell+2,i/4*cell+2,side,side);
+                var sprite=Sprite.Create(sheet,rect,Vector2.one*.5f,100,0,SpriteMeshType.FullRect,
+                    new Vector4(34,34,34,34));
+                sprite.name=shapes[i];
+                icons[shapes[i]]=sprite;
             }
         }
 
         public static Sprite Icon(string id)
         {
-            if (icons.TryGetValue(id,out var sprite) && sprite) return sprite;
-            var tex = new Texture2D(128,128,TextureFormat.RGBA32,false);
-            tex.wrapMode = TextureWrapMode.Clamp;
-            for(int y=0;y<128;y++) for(int x=0;x<128;x++)
-                tex.SetPixel(x,y,Shape(id,(x-63.5f)/64,(y-63.5f)/64)?Color.white:new Color(1,1,1,0));
-            tex.Apply(false,true);
-            return icons[id] = Sprite.Create(tex,new Rect(0,0,128,128),Vector2.one*.5f,100,0,SpriteMeshType.FullRect,new Vector4(20,20,20,20));
+            if (!icons.TryGetValue("dot",out var dot) || !dot) CreateIconSheet();
+            return icons.TryGetValue(id,out var icon) ? icon : icons["dot"];
         }
 
         public static Image Pic(Transform parent,string id,float x,float y,float w,float h,Color color)
@@ -53,7 +82,7 @@ namespace TidyRoom.UI
             img.rectTransform.anchoredPosition = new Vector2(x,y);
             img.rectTransform.sizeDelta = new Vector2(w,h);
             img.color=color;
-            img.sprite=Icon(id);
+            img.sprite=Icon(id=="photo"||id=="picture"?"dot":id);
             if(id=="round") img.type=Image.Type.Sliced;
             img.raycastTarget=false;
             return img;
@@ -66,37 +95,9 @@ namespace TidyRoom.UI
             label.rectTransform.anchoredPosition=new Vector2(x,y);
             label.rectTransform.sizeDelta=new Vector2(w,h);
             label.text=text;
-            label.fontStyle=FontStyles.Bold;
-            label.color=color;
-            label.alignment=TextAlignmentOptions.Center;
-            label.enableAutoSizing=true;
-            label.fontSizeMin=size*.62f;
-            label.fontSizeMax=size;
-            label.raycastTarget=false;
+            Style(label,size,color);
             return label;
         }
 
-        public static Sprite MonoPhoto(Sprite photo)
-        {
-            string key="grey-"+photo.name;
-            if(icons.TryGetValue(key,out var cached) && cached) return cached;
-            var tmp=RenderTexture.GetTemporary(256,384);
-            var previous=RenderTexture.active;
-            Graphics.Blit(photo.texture,tmp);
-            RenderTexture.active=tmp;
-            var tex=new Texture2D(256,384,TextureFormat.RGB24,false);
-            tex.ReadPixels(new Rect(0,0,256,384),0,0);
-            RenderTexture.active=previous;
-            RenderTexture.ReleaseTemporary(tmp);
-            var pixels=tex.GetPixels();
-            for(int i=0;i<pixels.Length;i++)
-            {
-                float g=.16f+pixels[i].grayscale*.74f;
-                pixels[i]=new Color(g,g,g);
-            }
-            tex.SetPixels(pixels);
-            tex.Apply(false,true);
-            return icons[key]=Sprite.Create(tex,new Rect(0,0,256,384),Vector2.one*.5f);
-        }
     }
 }

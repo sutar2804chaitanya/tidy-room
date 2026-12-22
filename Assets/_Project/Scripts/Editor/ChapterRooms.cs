@@ -13,14 +13,6 @@ namespace TidyRoom.Editor
             "Office","Art Room","Library","Craft Room","Luxury Bedroom","Garden","Balcony","Guest Room",
             "Café","Pet Room","Beach House","Classroom","Mystery Room","Old House","Family Home","Dream Room"
         };
-        static readonly string[] Stories = {
-            "Maya lost her concert ticket. Can you help her tidy up before the show?",
-            "The cousins are visiting. Timmy wants the toys and laundry ready before they arrive.",
-            "Alex and Elena are making a picture book for the family. Help them set up their workspace.",
-            "Grandpa Gus is growing a welcome garden for the first guests at the new house.",
-            "The neighbours are planning a street party. Help each host get ready.",
-            "An old letter holds the key to the family home. Restore it and design your own room."
-        };
         static readonly string[] Mechanics = {
             "Place","Stack plates","Scrub","Rotate the remote","Sort toys","Fold laundry","Sort groceries","Pack toys",
             "Desk order","Arrange paints","Small to large","Store tools","Decorate","Pot, seed, water","Arrange plants","Prepare the bed",
@@ -68,10 +60,11 @@ namespace TidyRoom.Editor
         {
             level.number=n;
             level.levelTitle=Titles[n-1];
-            level.chapterStory=Stories[(n-1)/4];
+            if (string.IsNullOrEmpty(level.chapterStory))
+                level.chapterStory = $"Help {level.characterName} tidy the {level.levelTitle.ToLowerInvariant()}.";
             level.mechanicTag=Mechanics[n-1];
             if(System.Array.IndexOf(Frames,n)>=0)
-                level.backgroundClean=level.backgroundMessy=TidyRoomLevelGenerator.LoadSpriteAt(Root+$"chapter_{n:00}.png");
+                level.backgroundClean=level.backgroundMessy=TidyRoomLevelGenerator.LoadSpriteAt(Root+$"chapter_{n:00}_polish.png");
 
             void Position(string id,float x,float y)
             {
@@ -150,7 +143,7 @@ namespace TidyRoom.Editor
                     level.clues.Add(new ClueEntry { clueId="attic",targetItemId="envelope_0",preferredZoneId="easel",description="Put the letter on the easel. Take the magnifier to the shelf, hang the key above it, then put away the pearls." });
                     break;
                 case 22:
-                    level.backgroundClean=TidyRoomLevelGenerator.LoadSpriteAt(Root+"bath_v2.png");
+                    level.backgroundClean=TidyRoomLevelGenerator.LoadSpriteAt(Root+"chapter_22_restored.png");
                     Position("towel_rack",2.12f,1);
                     Pool("bath_towel/towel_rack","toothbrush/sink_counter","lotion/sink_counter","tissue_trash/dustbin");
                     break;
@@ -159,9 +152,9 @@ namespace TidyRoom.Editor
                     Pool("potted_plant/plant_shelf","plushie/wicker_chair","paint_jars/potting_bench","pillow/wicker_chair","novel/plant_shelf");
                     break;
             }
-            string[] memories={"maya_ticket","envelope","pearls","sam_polaroid","brass_key","alex_letter"};
             var memory=level.items.Find(it=>it.isHiddenStoryItem);
-            memory.sprite=TidyRoomLevelGenerator.LoadSpriteAt("Assets/_Project/Art/Items/"+memories[(n-1)%6]+".png");
+            memory.sprite=System.Array.Find(AssetDatabase.LoadAllAssetsAtPath("Assets/_Project/Art/Sheets/Keepsakes.png"),
+                asset=>asset is Sprite && asset.name==$"keepsake_{n:00}") as Sprite;
             memory.itemSize=Vector2.one*.55f;
             foreach(var item in level.items)
             {

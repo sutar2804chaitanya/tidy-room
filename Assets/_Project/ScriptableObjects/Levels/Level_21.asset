@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_21_artstudio
   levelTitle: Mystery Room
   number: 21
-  chapterStory: An old letter holds the key to the family home. Restore it and design your own room.
+  chapterStory: Elena found a mysterious letter in the attic. Follow the clues to find the family home.
   chapterName: Finale
   difficultyLabel: Hard
   mechanicTag: Follow clues
@@ -23,42 +23,103 @@ MonoBehaviour:
   roomType: 6
   timedModeSeconds: 150
   coinReward: 150
-  backgroundMessy: {fileID: 21300000, guid: 62c30cd4f11d6124bbba7bbfffc8cf93, type: 3}
-  backgroundClean: {fileID: 21300000, guid: 62c30cd4f11d6124bbba7bbfffc8cf93, type: 3}
+  backgroundMessy: {fileID: 21300000, guid: 234d00c6db7744c2b295acfc75cf4adc, type: 3}
+  backgroundClean: {fileID: 21300000, guid: 234d00c6db7744c2b295acfc75cf4adc, type: 3}
+  posterAnchor: {x: 1.58, y: 1.86}
   roomBackgroundColor: {r: 0.99, g: 0.93, b: 0.86, a: 1}
   clues:
-  - clueId: attic
-    description: Put the letter on the easel. Take the magnifier to the shelf, hang the key above it, then put away the pearls.
+  - clueId: room_21_envelope_0
+    description: Put the letter on the easel and the magnifier on the shelf.
     targetItemId: envelope_0
     preferredZoneId: easel
+  - clueId: room_21_brass_key_2
+    description: Hang the key on a brass hook, then shelve the pearls.
+    targetItemId: brass_key_2
+    preferredZoneId: pegboard
   zones:
   - zoneId: easel
     label: Easel
-    position: {x: -2.22, y: -0.2}
-    size: {x: 1.8, y: 1.8}
+    position: {x: -2.46, y: 0.32}
+    size: {x: 1.33, y: 1.46}
     placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
     snapRadius: 1.408
     isDustbin: 0
     behavior: 0
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.25, y: 0.50}
+      scaleMultiplier: 0.58
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: 0.23, y: 0.52}
+      scaleMultiplier: 0.58
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: -0.14, y: -0.06}
+      scaleMultiplier: 0.54
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: 0.32, y: -0.04}
+      scaleMultiplier: 0.57
+      rotationZ: 0
+      sortingOrder: 8
   - zoneId: pegboard
-    label: Pegboard
-    position: {x: 1.1, y: 1.4}
-    size: {x: 1.9, y: 1.4}
+    label: Brass hooks
+    position: {x: -0.1, y: 1.95}
+    size: {x: 1.26, y: 0.87}
     placeholderColor: {r: 0, g: 1, b: 0, a: 1}
     snapRadius: 1.408
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.33, y: -0.11}
+      scaleMultiplier: 0.64
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: 0.01, y: -0.10}
+      scaleMultiplier: 0.64
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.35, y: -0.09}
+      scaleMultiplier: 0.64
+      rotationZ: 0
+      sortingOrder: 7
   - zoneId: studio_shelf
-    label: Supply Shelf
-    position: {x: 1.6, y: -0.3}
-    size: {x: 1.7, y: 1.4}
+    label: Display shelf
+    position: {x: 0.61, y: -0.12}
+    size: {x: 3.74, y: 1.4}
     placeholderColor: {r: 0, g: 1, b: 1, a: 1}
     snapRadius: 1.408
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -1.49, y: -0.11}
+      scaleMultiplier: 0.55
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.97, y: -0.10}
+      scaleMultiplier: 0.55
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: -0.48, y: -0.10}
+      scaleMultiplier: 0.55
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: -0.02, y: -0.10}
+      scaleMultiplier: 0.55
+      rotationZ: 0
+      sortingOrder: 8
+    - localOffset: {x: 0.94, y: 0.29}
+      scaleMultiplier: 0.56
+      rotationZ: 0
+      sortingOrder: 9
+    - localOffset: {x: 1.44, y: 0.29}
+      scaleMultiplier: 0.55
+      rotationZ: 0
+      sortingOrder: 10
+    - localOffset: {x: 1.90, y: 0.29}
+      scaleMultiplier: 0.56
+      rotationZ: 0
+      sortingOrder: 11
   - zoneId: dustbin
     label: Studio Bin
     position: {x: -2, y: -1.8}
@@ -70,17 +131,17 @@ MonoBehaviour:
     customSlots: []
   stains:
   - stainId: stain_21_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: -1.44, y: -1.98}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
   - stainId: stain_21_1
-    position: {x: 0, y: -1.5}
+    position: {x: -0.22, y: -2.31}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
   - stainId: stain_21_2
-    position: {x: 1.2, y: -1.05}
+    position: {x: 1.31, y: -2.17}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -282,15 +343,15 @@ MonoBehaviour:
     validZoneIds:
     - studio_shelf
   - itemId: elena_badge_21
-    displayName: Gallery Pass
+    displayName: Pearls
     category: 5
-    sprite: {fileID: 21300000, guid: 15198b46aa46e254e8291159798f06da, type: 3}
+    sprite: {fileID: 21300042, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1, y: 2.12}
+    startPosition: {x: 1.24, y: 1.31}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Elena's VIP pass from her first solo exhibition!
+    storySnippet: Grandma's pearls match the ones in the old portrait.
     validZoneIds: []

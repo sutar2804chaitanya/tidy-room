@@ -29,14 +29,14 @@ namespace Core.DragDrop
         [Header("Visual Feedback")]
         [SerializeField] private SpriteRenderer zoneRenderer;
         [SerializeField] private Color idleColor = new Color(1f, 1f, 1f, 0.0f);
-        [SerializeField] private Color highlightColor = new Color(0.45f, 0.90f, 0.55f, 0.45f);
+        private SpriteRenderer glow;
+        private bool targeted, hint;
 
         public int StoredCount { get; private set; }
 
         private readonly List<Vector3> occupiedSlots = new List<Vector3>();
         private Vector2 zoneSize = new Vector2(1.8f, 1.4f);
         private Vector3 baseScale = Vector3.one;
-        private TextMesh counterText;
 
         private void Awake()
         {
@@ -64,25 +64,47 @@ namespace Core.DragDrop
             behavior = zoneBehavior;
             customSlots = slots != null ? new List<ZoneSlotData>(slots) : new List<ZoneSlotData>();
             idleColor = new Color(baseColor.r, baseColor.g, baseColor.b, idleAlpha);
-            highlightColor = new Color(0.35f, 0.92f, 0.48f, 0.45f);
             zoneRenderer = rendererRef;
             var bounds = rendererRef.sprite.bounds.size;
             transform.localScale = new Vector3(size.x / bounds.x, size.y / bounds.y, 1f);
             baseScale = transform.localScale;
+            zoneRenderer.color = idleColor;
+            zoneRenderer.enabled = idleAlpha > 0;
+            glow = new GameObject("Target glow").AddComponent<SpriteRenderer>();
+            glow.sprite = TidyRoom.UI.RoomSprites.Halo;
+            glow.transform.SetParent(transform,false);
+            glow.transform.localScale = new Vector3((size.x+1.12f)/baseScale.x, (size.y+1.02f)/baseScale.y,1);
+            glow.sortingOrder=1;
+            glow.color=new Color(.53f,1f,.65f,.82f);
             SetHighlight(false);
-
-            if (behavior == ZoneBehavior.Container)
-            {
-                EnsureCounterLabel();
-            }
         }
 
+        public bool IsHighlighted => glow && glow.enabled;
         public void SetHighlight(bool highlighted)
         {
-            if (zoneRenderer != null)
-            {
-                zoneRenderer.color = highlighted ? highlightColor : idleColor;
-            }
+            targeted = highlighted;
+            if (glow) glow.enabled = targeted || hint;
+        }
+
+        public void HintGlow()
+        {
+            StopCoroutine(nameof(ShowHint));
+            StartCoroutine(nameof(ShowHint));
+        }
+
+        System.Collections.IEnumerator ShowHint()
+        {
+            hint=true;
+            SetHighlight(targeted);
+            yield return new WaitForSeconds(2.4f);
+            hint=false;
+            SetHighlight(targeted);
+        }
+
+        public void Finish()
+        {
+            hint=false;
+            SetHighlight(false);
         }
 
         public void PulseOpenClose()
@@ -110,7 +132,6 @@ namespace Core.DragDrop
             if (behavior == ZoneBehavior.Container)
             {
                 StoredCount++;
-                UpdateCounterLabel();
                 PulseOpenClose();
                 return new SlotPlacement
                 {
@@ -158,7 +179,6 @@ namespace Core.DragDrop
             if (behavior == ZoneBehavior.Container)
             {
                 StoredCount = Mathf.Max(0, StoredCount - 1);
-                UpdateCounterLabel();
                 return;
             }
 
@@ -208,35 +228,12 @@ namespace Core.DragDrop
             return new Vector2(Mathf.Cos(angle) * r, Mathf.Sin(angle) * r);
         }
 
-        private void EnsureCounterLabel()
-        {
-            if (counterText != null) return;
-            GameObject go = new GameObject("CounterBadge");
-            go.transform.SetParent(transform, false);
-            go.transform.localPosition = new Vector3(0f, -0.45f, -0.3f);
-            go.transform.localScale = new Vector3(
-                1f / Mathf.Max(0.1f, transform.localScale.x),
-                1f / Mathf.Max(0.1f, transform.localScale.y),
-                1f
-            );
-            counterText = go.AddComponent<TextMesh>();
-            counterText.fontSize = 36;
-            counterText.characterSize = 0.12f;
-            counterText.anchor = TextAnchor.MiddleCenter;
-            counterText.alignment = TextAlignment.Center;
-            counterText.color = new Color(0.22f, 0.16f, 0.12f);
-            UpdateCounterLabel();
-        }
-
-        private void UpdateCounterLabel()
-        {
-            if (counterText == null) return;
-            counterText.text = StoredCount > 0 ? $"{StoredCount}" : "";
-        }
-
         public bool IsWithinSnapRadius(Vector2 worldPos)
         {
-            return Vector2.Distance(transform.position, worldPos) <= snapRadius;
+            Vector2 d=worldPos-(Vector2)transform.position;
+            float x = Mathf.Max(.57f,Mathf.Min(snapRadius,zoneSize.x*.5f+.2f));
+            float y = Mathf.Max(.55f,Mathf.Min(snapRadius,zoneSize.y*.5f+.18f));
+            return Mathf.Abs(d.x)<=x && Mathf.Abs(d.y)<=y;
         }
     }
 }

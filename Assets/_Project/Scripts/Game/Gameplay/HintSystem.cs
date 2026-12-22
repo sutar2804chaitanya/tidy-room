@@ -12,51 +12,37 @@ namespace TidyRoom.Gameplay
     /// </summary>
     public class HintSystem : MonoBehaviour
     {
-        public int FreeHintsRemaining { get; private set; } = 1;
-
-        private IAdsService adsService;
         private IAnalyticsService analyticsService;
         private string currentLevelId;
+        private List<DropZone2D> zones;
+        private DropZone2D highlighted;
 
-        public void Initialize(string levelId, IAdsService ads, IAnalyticsService analytics, int freeHints = 1)
+        public void ClearHint()
         {
+            if (highlighted) highlighted.Finish();
+            highlighted=null;
+        }
+
+        public void Initialize(string levelId, IAnalyticsService analytics, List<DropZone2D> targets)
+        {
+            zones = targets;
             currentLevelId = levelId;
-            adsService = ads;
             analyticsService = analytics;
-            FreeHintsRemaining = freeHints;
         }
 
-        public void RequestHint(List<DraggableItem2D> items, Action<string> onHintText)
+        public void RequestHint(DraggableItem2D item, Action<string> onHintText)
         {
-            TriggerHint(items,onHintText);
-        }
-        private void TriggerHint(List<DraggableItem2D> items, Action<string> onHintText)
-        {
-            analyticsService?.LogHintUsed(currentLevelId);
-
-            foreach (DraggableItem2D item in items)
+            if (!item || item.IsPlaced || zones==null) return;
+            string id=item.SuggestedZoneId ?? item.validZoneIds[0];
+            foreach (var zone in zones)
             {
-                if (item == null || !item.isActiveAndEnabled || item.IsPlaced || item.validZoneIds.Count == 0) continue;
-
-                string targetZoneId = item.validZoneIds[0];
-                HighlightZone(targetZoneId);
-                onHintText?.Invoke($"Hint: Try placing '{item.displayName}' in '{targetZoneId}'.");
+                if (zone.zoneId!=id) continue;
+                analyticsService?.LogHintUsed(currentLevelId);
+                ClearHint();
+                highlighted=zone;
+                zone.HintGlow();
+                onHintText?.Invoke($"Drag {item.displayName} to the {zone.label}.");
                 return;
-            }
-
-            onHintText?.Invoke("Everything is already tidy!");
-        }
-
-        private void HighlightZone(string zoneId)
-        {
-            DropZone2D[] zones = FindObjectsByType<DropZone2D>(FindObjectsSortMode.None);
-            foreach (DropZone2D zone in zones)
-            {
-                if (zone.zoneId == zoneId)
-                {
-                    zone.SetHighlight(true);
-                    break;
-                }
             }
         }
     }

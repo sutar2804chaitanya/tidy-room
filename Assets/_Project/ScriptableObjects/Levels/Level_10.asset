@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_10_artstudio
   levelTitle: Art Room
   number: 10
-  chapterStory: Alex and Elena are making a picture book for the family. Help them set up their workspace.
+  chapterStory: Elena is painting the storybook cover. The art room needs a little care first.
   chapterName: Creative
   difficultyLabel: Easy
   mechanicTag: Arrange paints
@@ -25,44 +25,93 @@ MonoBehaviour:
   coinReward: 95
   backgroundMessy: {fileID: 21300000, guid: 6619f7134eaa12748bdf230165abea86, type: 3}
   backgroundClean: {fileID: 21300000, guid: 6619f7134eaa12748bdf230165abea86, type: 3}
+  posterAnchor: {x: 0.29, y: 1.15}
   roomBackgroundColor: {r: 0.99, g: 0.93, b: 0.86, a: 1}
   clues:
-  - clueId: elena_brushes
-    description: Elena hangs clean paintbrushes on the wall pegboard.
+  - clueId: room_10_canvas
+    description: Stand the canvas on the easel.
+    targetItemId: canvas
+    preferredZoneId: easel
+  - clueId: room_10_brushes
+    description: Hang clean brushes on the pegboard.
     targetItemId: brushes
     preferredZoneId: pegboard
   zones:
   - zoneId: easel
     label: Easel
-    position: {x: -1.3, y: 0.6}
-    size: {x: 1.8, y: 1.8}
+    position: {x: -1.6, y: -0.29}
+    size: {x: 1.8, y: 1.81}
     placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.27, y: -0.16}
+      scaleMultiplier: 0.79
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: 0.27, y: -0.16}
+      scaleMultiplier: 0.79
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: -0.26, y: -0.71}
+      scaleMultiplier: 0.63
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: 0.36, y: -0.68}
+      scaleMultiplier: 0.63
+      rotationZ: 0
+      sortingOrder: 8
   - zoneId: pegboard
     label: Pegboard
-    position: {x: 1.1, y: 1.4}
-    size: {x: 1.9, y: 1.4}
+    position: {x: -1.53, y: 1.24}
+    size: {x: 2.4, y: 1.74}
     placeholderColor: {r: 0, g: 1, b: 0, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.34, y: 0.10}
+      scaleMultiplier: 0.97
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: 0.31, y: 0.10}
+      scaleMultiplier: 0.97
+      rotationZ: 0
+      sortingOrder: 6
   - zoneId: studio_shelf
-    label: Supply Shelf
-    position: {x: 1.6, y: -0.3}
-    size: {x: 1.7, y: 1.4}
+    label: Supply shelf
+    position: {x: 1.79, y: 0.88}
+    size: {x: 2.62, y: 1.44}
     placeholderColor: {r: 0, g: 1, b: 1, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.85, y: 0.19}
+      scaleMultiplier: 0.66
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.14, y: 0.17}
+      scaleMultiplier: 0.74
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.55, y: 0.17}
+      scaleMultiplier: 0.66
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: -0.47, y: 0.24}
+      scaleMultiplier: 0.5
+      rotationZ: 0
+      sortingOrder: 8
+    - localOffset: {x: 0.23, y: 0.24}
+      scaleMultiplier: 0.55
+      rotationZ: 0
+      sortingOrder: 9
   - zoneId: dustbin
     label: Studio Bin
-    position: {x: -2, y: -1.8}
-    size: {x: 1.1, y: 1.1}
+    position: {x: -2.26, y: -2.27}
+    size: {x: 1.04, y: 1.04}
     placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
     snapRadius: 1.6
     isDustbin: 1
@@ -70,7 +119,7 @@ MonoBehaviour:
     customSlots: []
   stains:
   - stainId: stain_10_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: 0.25, y: -2.36}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -192,15 +241,15 @@ MonoBehaviour:
     - studio_shelf
     - easel
   - itemId: elena_badge_10
-    displayName: Gallery Pass
+    displayName: Keepsake Photo
     category: 5
-    sprite: {fileID: 21300000, guid: 179fb7752cddd1a4eaf404d9d093a1d5, type: 3}
+    sprite: {fileID: 21300020, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1.9, y: 2.12}
+    startPosition: {x: 0.55, y: 2.16}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Elena's VIP pass from her first solo exhibition!
+    storySnippet: Elena saved a photo of her first hand-painted cover.
     validZoneIds: []

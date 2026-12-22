@@ -22,6 +22,13 @@ namespace TidyRoom.Data
     }
 
     [Serializable]
+    public class DecorPosition
+    {
+        public string levelId, decorId;
+        public float x, y;
+    }
+
+    [Serializable]
     public class PlayerSaveData
     {
         public int coins = 100;
@@ -41,6 +48,7 @@ namespace TidyRoom.Data
         public bool weeklyRoomsMissionClaimed = false;
         public bool weeklyItemsMissionClaimed = false;
         public List<string> unlockedDecorIds = new List<string>();
+        public List<DecorPosition> decorPositions = new List<DecorPosition>();
         public List<string> equippedDecorIds = new List<string>();
         public List<string> foundStoryIds = new List<string>();
         public List<StoryUnlockEntry> foundStories = new List<StoryUnlockEntry>();

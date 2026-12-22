@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_12_artstudio
   levelTitle: Craft Room
   number: 12
-  chapterStory: Alex and Elena are making a picture book for the family. Help them set up their workspace.
+  chapterStory: Elena has sewn the last storybook page. Put away the tools in the craft room.
   chapterName: Creative
   difficultyLabel: Medium
   mechanicTag: Store tools
@@ -23,46 +23,103 @@ MonoBehaviour:
   roomType: 6
   timedModeSeconds: 150
   coinReward: 105
-  backgroundMessy: {fileID: 21300000, guid: 859cf917718c15247a0f3d87f70c931c, type: 3}
-  backgroundClean: {fileID: 21300000, guid: 859cf917718c15247a0f3d87f70c931c, type: 3}
+  backgroundMessy: {fileID: 21300000, guid: 88d05cfd043448bf847292243d516da9, type: 3}
+  backgroundClean: {fileID: 21300000, guid: 88d05cfd043448bf847292243d516da9, type: 3}
+  posterAnchor: {x: -0.92, y: 1.34}
   roomBackgroundColor: {r: 0.99, g: 0.93, b: 0.86, a: 1}
   clues:
-  - clueId: elena_brushes
-    description: Elena hangs clean paintbrushes on the wall pegboard.
+  - clueId: room_12_palette
+    description: Keep the palette on the worktable.
+    targetItemId: palette
+    preferredZoneId: studio_shelf
+  - clueId: room_12_brushes
+    description: Hang the brushes on the tool board.
     targetItemId: brushes
     preferredZoneId: pegboard
   zones:
   - zoneId: easel
     label: Easel
-    position: {x: -1.3, y: 0.6}
-    size: {x: 1.8, y: 1.8}
+    position: {x: -2.13, y: 0.47}
+    size: {x: 1.55, y: 1.51}
     placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.32, y: 0.15}
+      scaleMultiplier: 0.66
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: 0.18, y: 0.20}
+      scaleMultiplier: 0.66
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.01, y: -0.32}
+      scaleMultiplier: 0.61
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: -0.46, y: -0.40}
+      scaleMultiplier: 0.52
+      rotationZ: 0
+      sortingOrder: 8
+    - localOffset: {x: 0.44, y: -0.35}
+      scaleMultiplier: 0.5
+      rotationZ: 0
+      sortingOrder: 9
   - zoneId: pegboard
     label: Pegboard
-    position: {x: 1.1, y: 1.4}
-    size: {x: 1.9, y: 1.4}
+    position: {x: 2.01, y: 1.49}
+    size: {x: 1.84, y: 1.82}
     placeholderColor: {r: 0, g: 1, b: 0, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.39, y: 0.31}
+      scaleMultiplier: 0.85
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: 0.27, y: 0.36}
+      scaleMultiplier: 0.85
+      rotationZ: 0
+      sortingOrder: 6
   - zoneId: studio_shelf
-    label: Supply Shelf
-    position: {x: 1.6, y: -0.3}
-    size: {x: 1.7, y: 1.4}
+    label: Worktable
+    position: {x: 1.58, y: 0.16}
+    size: {x: 2.86, y: 1.16}
     placeholderColor: {r: 0, g: 1, b: 1, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -1.08, y: 0.20}
+      scaleMultiplier: 0.66
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.44, y: 0.24}
+      scaleMultiplier: 0.76
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.26, y: 0.20}
+      scaleMultiplier: 0.66
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: 0.87, y: 0.24}
+      scaleMultiplier: 0.76
+      rotationZ: 0
+      sortingOrder: 8
+    - localOffset: {x: -0.91, y: 0.70}
+      scaleMultiplier: 0.57
+      rotationZ: 0
+      sortingOrder: 9
+    - localOffset: {x: 0.87, y: 0.71}
+      scaleMultiplier: 0.57
+      rotationZ: 0
+      sortingOrder: 10
   - zoneId: dustbin
     label: Studio Bin
-    position: {x: -2, y: -1.8}
-    size: {x: 1.1, y: 1.1}
+    position: {x: -2.4, y: -2.32}
+    size: {x: 1, y: 1}
     placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
     snapRadius: 1.6
     isDustbin: 1
@@ -70,12 +127,12 @@ MonoBehaviour:
     customSlots: []
   stains:
   - stainId: stain_12_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: -0.5, y: -2.12}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
   - stainId: stain_12_1
-    position: {x: 0, y: -1.5}
+    position: {x: 1.44, y: -2.22}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -239,15 +296,15 @@ MonoBehaviour:
     validZoneIds:
     - easel
   - itemId: elena_badge_12
-    displayName: Gallery Pass
+    displayName: Letter
     category: 5
-    sprite: {fileID: 21300000, guid: c195ccc5d495f5f4e83c336e70bc31cb, type: 3}
+    sprite: {fileID: 21300024, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1.45, y: 2.12}
+    startPosition: {x: 0.3, y: 1.2}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Elena's VIP pass from her first solo exhibition!
+    storySnippet: A letter from the printer says the book is ready.
     validZoneIds: []

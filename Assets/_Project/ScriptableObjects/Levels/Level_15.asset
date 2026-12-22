@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_15_greenhouse
   levelTitle: Balcony
   number: 15
-  chapterStory: Grandpa Gus is growing a welcome garden for the first guests at the new house.
+  chapterStory: Grandpa Gus wants a sunny reading spot on the balcony. Give the plants a little room.
   chapterName: Dream Home
   difficultyLabel: Medium
   mechanicTag: Arrange plants
@@ -23,38 +23,91 @@ MonoBehaviour:
   roomType: 7
   timedModeSeconds: 150
   coinReward: 120
-  backgroundMessy: {fileID: 21300000, guid: 05510c2222e5389418bd905a8208a951, type: 3}
-  backgroundClean: {fileID: 21300000, guid: 05510c2222e5389418bd905a8208a951, type: 3}
+  backgroundMessy: {fileID: 21300000, guid: a7c870b4b2394071a9ddeff5a3c9945a, type: 3}
+  backgroundClean: {fileID: 21300000, guid: a7c870b4b2394071a9ddeff5a3c9945a, type: 3}
+  posterAnchor: {x: -1.51, y: 1.77}
   roomBackgroundColor: {r: 0.91, g: 0.96, b: 0.89, a: 1}
-  clues: []
+  clues:
+  - clueId: room_15_potted_plant_0
+    description: Set the plants on the shelf.
+    targetItemId: potted_plant_0
+    preferredZoneId: plant_shelf
+  - clueId: room_15_sun_hat_2
+    description: Leave Gus's sun hat on the striped chair.
+    targetItemId: sun_hat_2
+    preferredZoneId: wicker_chair
   zones:
   - zoneId: plant_shelf
-    label: Plant Shelf
-    position: {x: -1.5, y: 1}
-    size: {x: 1.9, y: 1.5}
+    label: Plant shelf
+    position: {x: 1.16, y: 0.54}
+    size: {x: 3.42, y: 1.31}
     placeholderColor: {r: 0, g: 1, b: 0, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -1.28, y: 0.09}
+      scaleMultiplier: 0.81
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.50, y: 0.10}
+      scaleMultiplier: 0.81
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.42, y: 0.08}
+      scaleMultiplier: 0.81
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: 1.24, y: 0.10}
+      scaleMultiplier: 0.81
+      rotationZ: 0
+      sortingOrder: 8
   - zoneId: potting_bench
-    label: Potting Bench
-    position: {x: 1.4, y: 0.6}
-    size: {x: 2, y: 1.5}
+    label: Wicker table
+    position: {x: 1.19, y: -0.61}
+    size: {x: 1.72, y: 0.92}
     placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.57, y: 0.15}
+      scaleMultiplier: 0.56
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.18, y: 0.23}
+      scaleMultiplier: 0.58
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.22, y: 0.15}
+      scaleMultiplier: 0.56
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: 0.58, y: 0.21}
+      scaleMultiplier: 0.53
+      rotationZ: 0
+      sortingOrder: 8
   - zoneId: wicker_chair
-    label: Wicker Chair
-    position: {x: -1.3, y: -0.7}
-    size: {x: 1.8, y: 1.4}
+    label: Deck chair
+    position: {x: -1.17, y: -1.02}
+    size: {x: 1.85, y: 1.2}
     placeholderColor: {r: 1, g: 1, b: 1, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.37, y: 0.12}
+      scaleMultiplier: 0.72
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: 0.15, y: 0.03}
+      scaleMultiplier: 0.72
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.56, y: 0.12}
+      scaleMultiplier: 0.65
+      rotationZ: 0
+      sortingOrder: 7
   - zoneId: dustbin
     label: Compost Bin
     position: {x: 1.9, y: -1.8}
@@ -66,12 +119,12 @@ MonoBehaviour:
     customSlots: []
   stains:
   - stainId: stain_15_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: 0.03, y: -2.38}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
   - stainId: stain_15_1
-    position: {x: 0, y: -1.5}
+    position: {x: 2.22, y: -2.14}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -231,15 +284,15 @@ MonoBehaviour:
     validZoneIds:
     - potting_bench
   - itemId: gus_seeds_15
-    displayName: Golden Sunflowers
+    displayName: Pearls
     category: 5
-    sprite: {fileID: 21300000, guid: 15198b46aa46e254e8291159798f06da, type: 3}
+    sprite: {fileID: 21300030, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1.45, y: 2.12}
+    startPosition: {x: -2.51, y: -0.56}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Gus saved prize-winning sunflower seeds from 1998!
+    storySnippet: The pearls on the balcony came from a broken sun hat.
     validZoneIds: []

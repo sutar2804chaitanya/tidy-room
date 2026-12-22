@@ -31,10 +31,6 @@ namespace TidyRoom.Gameplay
         {
             trashInsideCount++;
             isEmptied = false;
-            if (dustbinZone != null)
-            {
-                dustbinZone.SetHighlight(true);
-            }
         }
 
         public void UnregisterTrashAdded()
@@ -48,7 +44,9 @@ namespace TidyRoom.Gameplay
 
         private System.Collections.IEnumerator EmptyMotion()
         {
-            for (float t = 0; t < 1; t += Time.deltaTime * 3)
+            yield return new WaitForSeconds(.16f);
+            Core.VFX.JuiceEffects.Puff(transform.position+Vector3.up*.25f);
+            for (float t = 0; t < 1; t += Time.deltaTime * 2.6f)
             {
                 transform.rotation = Quaternion.Euler(0, 0, Mathf.Sin(Mathf.PI * t) * 85);
                 yield return null;

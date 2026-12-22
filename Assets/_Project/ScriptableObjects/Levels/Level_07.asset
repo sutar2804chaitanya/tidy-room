@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_07_kitchen
   levelTitle: Messy Kitchen
   number: 7
-  chapterStory: The cousins are visiting. Timmy wants the toys and laundry ready before they arrive.
+  chapterStory: Chef Leo made pancakes for all the cousins. The kitchen still looks like breakfast.
   chapterName: Busy Family
   difficultyLabel: Medium
   mechanicTag: Sort groceries
@@ -23,46 +23,99 @@ MonoBehaviour:
   roomType: 1
   timedModeSeconds: 150
   coinReward: 80
-  backgroundMessy: {fileID: 21300000, guid: 4f42c9b20e7b078418f2f9eee83a9236, type: 3}
-  backgroundClean: {fileID: 21300000, guid: 4f42c9b20e7b078418f2f9eee83a9236, type: 3}
+  backgroundMessy: {fileID: 21300000, guid: 68bb387e27ad4d809736c49dd164649f, type: 3}
+  backgroundClean: {fileID: 21300000, guid: 68bb387e27ad4d809736c49dd164649f, type: 3}
+  posterAnchor: {x: -0.63, y: 1.06}
   roomBackgroundColor: {r: 0.95, g: 0.97, b: 0.92, a: 1}
   clues:
-  - clueId: leo_spice
-    description: Leo keeps his spice jar right next to the stove counter.
-    targetItemId: spice_jar
+  - clueId: room_7_milk_carton
+    description: Return the milk to the fridge before it gets warm.
+    targetItemId: milk_carton
+    preferredZoneId: fridge
+  - clueId: room_7_spatula
+    description: Leave the spatula at the stove.
+    targetItemId: spatula
     preferredZoneId: stove_counter
   zones:
   - zoneId: dish_rack
-    label: Dish Rack
-    position: {x: 0.35, y: -0.12}
-    size: {x: 1.8, y: 1.4}
+    label: Dish counter
+    position: {x: -0.93, y: 0.04}
+    size: {x: 1.42, y: 1.07}
     placeholderColor: {r: 0, g: 1, b: 1, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.03, y: 0.18}
+      scaleMultiplier: 0.75
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.02, y: 0.31}
+      scaleMultiplier: 0.75
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: -0.51, y: 0.09}
+      scaleMultiplier: 0.6
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: 0.50, y: 0.10}
+      scaleMultiplier: 0.62
+      rotationZ: 0
+      sortingOrder: 8
   - zoneId: pantry
-    label: Pantry
-    position: {x: -1.1, y: 1.45}
-    size: {x: 1.8, y: 1.5}
+    label: Pantry shelves
+    position: {x: -0.78, y: 1.79}
+    size: {x: 1.75, y: 1.25}
     placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.51, y: 0.04}
+      scaleMultiplier: 0.62
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: 0.04, y: 0.05}
+      scaleMultiplier: 0.61
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.51, y: 0.05}
+      scaleMultiplier: 0.61
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: -0.07, y: 0.69}
+      scaleMultiplier: 0.58
+      rotationZ: 0
+      sortingOrder: 8
   - zoneId: stove_counter
     label: Stove
-    position: {x: 0.75, y: -0.56}
-    size: {x: 1.8, y: 1.3}
+    position: {x: 0.73, y: 0.02}
+    size: {x: 1.63, y: 1.01}
     placeholderColor: {r: 1, g: 0, b: 0, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.31, y: 0.15}
+      scaleMultiplier: 0.68
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: 0.19, y: 0.22}
+      scaleMultiplier: 0.61
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.61, y: 0.16}
+      scaleMultiplier: 0.68
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: 1.06, y: 0.26}
+      scaleMultiplier: 0.66
+      rotationZ: 0
+      sortingOrder: 8
   - zoneId: fridge
     label: Fridge
-    position: {x: 2.32, y: -0.5}
-    size: {x: 1.6, y: 1.8}
+    position: {x: 2.53, y: -0.15}
+    size: {x: 1.21, y: 3.29}
     placeholderColor: {r: 0, g: 1, b: 1, a: 1}
     snapRadius: 1.6
     isDustbin: 0
@@ -70,8 +123,8 @@ MonoBehaviour:
     customSlots: []
   - zoneId: dustbin
     label: Compost
-    position: {x: -2, y: -1.9}
-    size: {x: 1.1, y: 1.1}
+    position: {x: -2.23, y: -2.32}
+    size: {x: 1, y: 1}
     placeholderColor: {r: 0, g: 1, b: 0, a: 1}
     snapRadius: 1.6
     isDustbin: 1
@@ -79,12 +132,12 @@ MonoBehaviour:
     customSlots: []
   stains:
   - stainId: stain_7_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: -0.47, y: -2.31}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
   - stainId: stain_7_1
-    position: {x: 0, y: -1.5}
+    position: {x: 0.66, y: -1.13}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -248,15 +301,15 @@ MonoBehaviour:
     validZoneIds:
     - fridge
   - itemId: leo_recipe_7
-    displayName: Grandma's Recipe
+    displayName: Ticket
     category: 5
-    sprite: {fileID: 21300000, guid: eac9fdbea538e934abb2638886dc44b1, type: 3}
+    sprite: {fileID: 21300014, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1.45, y: 2.12}
+    startPosition: {x: -2.67, y: 0.5}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Leo's secret soup recipe has a handwritten note from his grandma.
+    storySnippet: Leo found a ticket to the cousins' pancake fair.
     validZoneIds: []

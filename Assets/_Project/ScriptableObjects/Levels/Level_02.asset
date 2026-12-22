@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_02_kitchen
   levelTitle: Kitchen
   number: 2
-  chapterStory: Maya lost her concert ticket. Can you help her tidy up before the show?
+  chapterStory: Chef Leo has one more dish to make before the show. Help him clear the kitchen.
   chapterName: Cozy Home
   difficultyLabel: Easy
   mechanicTag: Stack plates
@@ -25,56 +25,85 @@ MonoBehaviour:
   coinReward: 55
   backgroundMessy: {fileID: 21300000, guid: ac4104bc3c2d9c943affe44f133f948e, type: 3}
   backgroundClean: {fileID: 21300000, guid: ac4104bc3c2d9c943affe44f133f948e, type: 3}
+  posterAnchor: {x: -1.1, y: 0.38}
   roomBackgroundColor: {r: 0.95, g: 0.97, b: 0.92, a: 1}
   clues:
-  - clueId: leo_spice
-    description: Leo keeps his spice jar right next to the stove counter.
+  - clueId: room_2_plate_stack
+    description: Stack the clean plates on the counter beside the stove.
+    targetItemId: plate_stack
+    preferredZoneId: dish_rack
+  - clueId: room_2_spice_jar
+    description: Leo likes his spices beside the stove.
     targetItemId: spice_jar
     preferredZoneId: stove_counter
   zones:
   - zoneId: dish_rack
-    label: Dish Rack
-    position: {x: 0.35, y: -0.12}
-    size: {x: 1.8, y: 1.4}
+    label: Dish counter
+    position: {x: 0.44, y: -0.31}
+    size: {x: 1.12, y: 0.92}
     placeholderColor: {r: 0, g: 1, b: 1, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
     customSlots:
-    - localOffset: {x: 0, y: 0}
-      scaleMultiplier: 0.72
+    - localOffset: {x: -0.01, y: 0.14}
+      scaleMultiplier: 0.76
       rotationZ: 0
       sortingOrder: 5
-    - localOffset: {x: 0, y: 0.12}
-      scaleMultiplier: 0.72
+    - localOffset: {x: 0.00, y: 0.265}
+      scaleMultiplier: 0.76
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: 0, y: 0.24}
-      scaleMultiplier: 0.72
+    - localOffset: {x: -0.49, y: 0.11}
+      scaleMultiplier: 0.63
       rotationZ: 0
       sortingOrder: 7
+    - localOffset: {x: 0.47, y: 0.16}
+      scaleMultiplier: 0.65
+      rotationZ: 0
+      sortingOrder: 8
   - zoneId: pantry
-    label: Pantry
-    position: {x: 1.7, y: 1.2}
-    size: {x: 1.8, y: 1.5}
+    label: Open shelf
+    position: {x: 1.53, y: 1.15}
+    size: {x: 1.38, y: 1.53}
     placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: 0.01, y: 0.33}
+      scaleMultiplier: 0.68
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.23, y: -0.28}
+      scaleMultiplier: 0.58
+      rotationZ: 0
+      sortingOrder: 6
   - zoneId: stove_counter
     label: Stove
-    position: {x: -1.42, y: -0.25}
-    size: {x: 1.8, y: 1.3}
+    position: {x: -1.42, y: -0.49}
+    size: {x: 1.89, y: 1.05}
     placeholderColor: {r: 1, g: 0, b: 0, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
-    customSlots: []
+    customSlots:
+    - localOffset: {x: 0.20, y: 0.12}
+      scaleMultiplier: 0.7
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.43, y: 0.20}
+      scaleMultiplier: 0.72
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.57, y: 0.11}
+      scaleMultiplier: 0.69
+      rotationZ: 0
+      sortingOrder: 7
   - zoneId: fridge
     label: Fridge
-    position: {x: 2.32, y: -0.5}
-    size: {x: 1.6, y: 1.8}
+    position: {x: 2.48, y: -0.75}
+    size: {x: 1.35, y: 2.93}
     placeholderColor: {r: 0, g: 1, b: 1, a: 1}
     snapRadius: 1.6
     isDustbin: 0
@@ -82,8 +111,8 @@ MonoBehaviour:
     customSlots: []
   - zoneId: dustbin
     label: Compost
-    position: {x: -2, y: -1.9}
-    size: {x: 1.1, y: 1.1}
+    position: {x: -2.23, y: -2.23}
+    size: {x: 1.04, y: 1.04}
     placeholderColor: {r: 0, g: 1, b: 0, a: 1}
     snapRadius: 1.6
     isDustbin: 1
@@ -91,7 +120,7 @@ MonoBehaviour:
     customSlots: []
   stains:
   - stainId: stain_2_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: 0.72, y: -1.86}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -212,15 +241,15 @@ MonoBehaviour:
     - stove_counter
     - dish_rack
   - itemId: leo_recipe_2
-    displayName: Grandma's Recipe
+    displayName: Sealed Envelope
     category: 5
-    sprite: {fileID: 21300000, guid: e10f037c5c97a004497d6be466a55763, type: 3}
+    sprite: {fileID: 21300004, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1.9, y: 2.12}
+    startPosition: {x: 1.82, y: 1.98}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Leo's secret soup recipe has a handwritten note from his grandma.
+    storySnippet: The envelope holds Grandma's secret pasta recipe.
     validZoneIds: []

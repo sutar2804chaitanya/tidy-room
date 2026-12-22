@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using Core.VFX;
+using static TidyRoom.UI.RoomArt;
 using TMPro;
 using TidyRoom.Data;
 using TidyRoom.Gameplay;
@@ -33,10 +33,6 @@ namespace TidyRoom.UI
         {
             if (panelRoot != null) panelRoot.SetActive(false);
 
-            if (beforeAfterSlider != null && beforeAfterController != null)
-            {
-                beforeAfterSlider.onValueChanged.AddListener(beforeAfterController.SetReveal);
-            }
         }
 
         private void OnEnable()
@@ -64,136 +60,149 @@ namespace TidyRoom.UI
             if(after) Destroy(after);
         }
 
-        private void ShowResults(LevelScoreResult result)
+        Transform paper;
+        Button home;
+        GameObject visitUI;
+        PhotoWipe photos;
+        readonly Image[] stars = new Image[3];
+
+        private void OpenCard(float height)
         {
-            if(levelManager.currentLevel && beforeAfterSlider && panelRoot)
-            {
-                int n=levelManager.currentLevel.number;
-                before=RoomPhotos.Read(n,false);
-                after=RoomPhotos.Read(n,true);
-                if(before && after)
-                {
-                    var img=new GameObject("Comparison",typeof(RectTransform),typeof(RawImage)).GetComponent<RawImage>();
-                    img.transform.SetParent(panelRoot.transform,false);
-                    img.rectTransform.sizeDelta=new Vector2(219,292);
-                    img.rectTransform.anchoredPosition=new Vector2(222,168);
-                    img.texture=before;
-                    var mask=new GameObject("Reveal",typeof(RectTransform),typeof(RectMask2D)).GetComponent<RectTransform>();
-                    mask.SetParent(img.transform,false);
-                    mask.anchorMin=Vector2.zero;
-                    mask.anchorMax=Vector2.one;
-                    mask.sizeDelta=Vector2.zero;
-                    var clean=new GameObject("After",typeof(RectTransform),typeof(RawImage)).GetComponent<RawImage>();
-                    clean.transform.SetParent(mask,false);
-                    clean.texture=after;
-                    clean.rectTransform.anchorMin=clean.rectTransform.anchorMax=clean.rectTransform.pivot=new Vector2(0,.5f);
-                    clean.rectTransform.sizeDelta=img.rectTransform.sizeDelta;
-                    clean.rectTransform.anchoredPosition=Vector2.zero;
-                    beforeAfterSlider.onValueChanged.AddListener(v=>mask.anchorMax=new Vector2(v,1));
-                }
-            }
-            if (panelRoot != null)
-            {
-                panelRoot.SetActive(true);
-                CanvasGroup cg = panelRoot.GetComponent<CanvasGroup>();
-                if (cg != null) StartCoroutine(JuiceEffects.FadeCanvasGroup(cg, 0f, 1f, 0.25f));
-            }
-
-            bool hasNext = !LevelSessionContext.IsDailyChallenge && GetNextLevel() != null;
-            if (titleText != null) titleText.text = LevelSessionContext.IsDailyChallenge ? "Daily Tidy!" : hasNext ? "Congratulations!" : "All rooms tidy!";
-
-            if (beforeAfterSlider != null)
-            {
-                beforeAfterSlider.gameObject.SetActive(true);
-                beforeAfterSlider.SetValueWithoutNotify(1f);
-            }
-
-            if (nextLevelButton != null)
-            {
-                nextLevelButton.gameObject.SetActive(hasNext);
-            }
-
-            if (replayButton != null)
-            {
-                TMP_Text lbl = replayButton.GetComponentInChildren<TMP_Text>();
-                if (lbl != null) lbl.text = "Replay";
-            }
-
-            int coins = levelManager != null && levelManager.currentLevel != null ? levelManager.AwardedCoins : 50;
-            if (scoreBreakdownText != null)
-            {
-                scoreBreakdownText.text =
-                    $"Total: {result.totalScore}%\n" +
-                    $"Accuracy: {result.accuracyScore}/50\n" +
-                    $"Clue Match: {result.clueMatchScore}/30\n" +
-                    $"Style: {result.styleScore}/20";
-            }
-
-            StartCoroutine(AnimateStarsAndCoins(result.stars, coins));
+            home = panelRoot.transform.Find("MainMenuBtn").GetComponent<Button>();
+            panelRoot.transform.Find("BeforeAfterLabel").gameObject.SetActive(false);
+            panelRoot.GetComponent<CanvasGroup>().alpha = 1;
+            paper = Modal(panelRoot,952,height);
+            foreach (var control in new Component[]{ titleText, starsText, coinsEarnedText, scoreBreakdownText,
+                nextLevelButton, replayButton, home })
+                control.transform.SetParent(paper,false);
+            panelRoot.SetActive(true);
         }
 
-        private IEnumerator AnimateStarsAndCoins(int targetStars, int targetCoins)
+        private void ShowResults(LevelScoreResult result)
         {
-            if (starsText != null)
+            OpenCard(1670);
+            bool hasNext = !LevelSessionContext.IsDailyChallenge && GetNextLevel() != null;
+            FitLabel(titleText,0,719,828,129,82);
+            titleText.text = LevelSessionContext.IsDailyChallenge ? "Daily Tidy!" : hasNext ? "Room tidy!" : "All rooms tidy!";
+            starsText.gameObject.SetActive(false);
+            for (int i=0;i<3;i++)
             {
-                starsText.text = "0 / 3 Stars";
-                for (int s = 1; s <= targetStars; s++)
+                stars[i] = Badge(paper,Sticker.Star,(i-1)*172,i==1?595:576,i==1?178:145);
+                stars[i].color = new Color(.67f,.59f,.52f,.48f);
+            }
+            int number = levelManager.currentLevel.number;
+            before = RoomPhotos.Read(number,false);
+            after = RoomPhotos.Read(number,true);
+            photos = new PhotoWipe(paper,"Comparison",109,724,beforeAfterSlider);
+            photos.Show(before,after);
+            if (!photos.Root.activeSelf)
+                Art(paper,levelManager.currentLevel.backgroundClean,0,109,712,700);
+            Pic(paper,"round",0,-338,796,96,Blush);
+            Badge(paper,Sticker.Coin,-302,-338,83);
+            coinsEarnedText.transform.SetAsLastSibling();
+            scoreBreakdownText.transform.SetAsLastSibling();
+            FitLabel(coinsEarnedText,-173,-338,185,80,50);
+            FitLabel(scoreBreakdownText,162,-338,398,78,38);
+            scoreBreakdownText.text = $"Score  {result.totalScore}%     Clues  {result.cluesMatched}/{result.totalClues}";
+            var visit=ActionButton(paper,"ExploreRoom","Room Comes Alive",0,-471,751,124,Mint,EnterRoom,47);
+            Art(visit.transform,RoomSprites.Get(Pose.Wave),-288,6,117,116);
+            Place(visit.GetComponentInChildren<TMP_Text>().transform,52,4,592,98);
+            Dress(nextLevelButton,"Next Level",0,-611,754,136,Green,56);
+            nextLevelButton.gameObject.SetActive(hasNext);
+            float y = hasNext ? -747 : -654;
+            Dress(replayButton,"Replay",-195,y,359,121,Lilac,45);
+            Dress(home,"Home",195,y,359,121,Honey,45);
+            StartCoroutine(AnimateStarsAndCoins(result.stars,levelManager.AwardedCoins));
+        }
+
+        private IEnumerator AnimateStarsAndCoins(int count,int coins)
+        {
+            for (float t=0;t<1;t+=Time.unscaledDeltaTime*1.25f)
+            {
+                for (int i=0;i<count;i++)
                 {
-                    yield return new WaitForSecondsRealtime(0.28f);
-                    starsText.text = $"{s} / 3 Stars";
-                    starsText.transform.localScale = Vector3.one * 1.28f;
-                    float t = 0f;
-                    while (t < 1f)
+                    float p = Mathf.Clamp01((t-i*.21f)*2.8f);
+                    stars[i].transform.localScale = Vector3.one * (1+.23f*Mathf.Sin(p*Mathf.PI));
+                    if (p>0) stars[i].color=Color.white;
+                }
+                coinsEarnedText.SetText("+{0}",Mathf.RoundToInt(coins*t));
+                yield return null;
+            }
+            for (int i=0;i<count;i++)
+            {
+                stars[i].color=Color.white;
+                stars[i].transform.localScale=Vector3.one;
+            }
+            coinsEarnedText.text = $"+{coins}";
+        }
+
+        void EnterRoom()
+        {
+            if (!visitUI)
+            {
+                visitUI=new GameObject("Visit",typeof(RectTransform));
+                var rt=(RectTransform)visitUI.transform;
+                rt.SetParent(transform,false);
+                rt.anchorMin=Vector2.zero;
+                rt.anchorMax=Vector2.one;
+                rt.offsetMax=rt.offsetMin=Vector2.zero;
+                var top=Pic(rt,"round",0,0,994,201,Cream);
+                Place(top.transform,0,-160,994,201,1);
+                Badge(top.transform,Sticker.Star,-390,12,153);
+                Text(top.transform,"Room Comes Alive",74,41,776,103,68,Ink);
+                bool decorated=ProgressionManager.Instance && ProgressionManager.Instance.Data.equippedDecorIds.Count>0;
+                Text(top.transform,decorated ? "Tap objects or drag your decor" : "Tap things in the room to play",65,-47,776,80,43,Ink);
+                var back=ActionButton(rt,"RoomResults","Back to results",0,0,722,154,Honey,LeaveRoom,54);
+                Place(back.transform,0,156,722,154,0);
+            }
+            panelRoot.SetActive(false);
+            visitUI.SetActive(true);
+            levelManager.FinishedRoom.SetExploring(true);
+        }
+
+        void LeaveRoom()
+        {
+            var room=levelManager.FinishedRoom;
+            room.SetExploring(false);
+            visitUI.SetActive(false);
+            if (room.Rearranged && before)
+            {
+                try
+                {
+                    int n=levelManager.currentLevel.number;
+                    RoomPhotos.UpdateAfter(n);
+                    var changed=RoomPhotos.Read(n,true);
+                    if (changed)
                     {
-                        t += Time.unscaledDeltaTime * 5f;
-                        starsText.transform.localScale = Vector3.Lerp(Vector3.one * 1.28f, Vector3.one, t);
-                        yield return null;
+                        Destroy(after);
+                        after=changed;
+                        photos.Show(before,after);
                     }
                 }
+                catch (System.Exception e) { Debug.LogWarning("Room photo unavailable. "+e.Message); }
             }
+            panelRoot.SetActive(true);
+        }
 
-            if (coinsEarnedText != null)
-            {
-                float elapsed = 0f;
-                float dur = 0.65f;
-                while (elapsed < dur)
-                {
-                    elapsed += Time.unscaledDeltaTime;
-                    int shown = Mathf.RoundToInt(Mathf.Lerp(0f, targetCoins, Mathf.Clamp01(elapsed / dur)));
-                    coinsEarnedText.text = $"+{shown} Coins";
-                    yield return null;
-                }
-                coinsEarnedText.text = $"+{targetCoins} Coins";
-            }
+        void Update()
+        {
+            if (visitUI && visitUI.activeSelf && Input.GetKeyDown(KeyCode.Escape)) LeaveRoom();
         }
 
         private void ShowTimeUp()
         {
-            if (panelRoot != null)
-            {
-                panelRoot.SetActive(true);
-                CanvasGroup cg = panelRoot.GetComponent<CanvasGroup>();
-                if (cg != null) StartCoroutine(JuiceEffects.FadeCanvasGroup(cg, 0f, 1f, 0.25f));
-            }
-
-            if (titleText != null) titleText.text = "Time's Up!";
-            if (starsText != null) starsText.text = "Try Again";
-            if (coinsEarnedText != null) coinsEarnedText.text = "";
-            if (nextLevelButton != null) nextLevelButton.gameObject.SetActive(false);
-            if (beforeAfterSlider != null) beforeAfterSlider.gameObject.SetActive(false);
-            panelRoot.transform.Find("BeforeAfterLabel")?.gameObject.SetActive(false);
-            if(scoreBreakdownText) scoreBreakdownText.rectTransform.anchoredPosition=new Vector2(0,160);
-
-            if (replayButton != null)
-            {
-                TMP_Text lbl = replayButton.GetComponentInChildren<TMP_Text>();
-                if (lbl != null) lbl.text = "Try Again";
-            }
-
-            if (scoreBreakdownText != null)
-            {
-                scoreBreakdownText.text = "Almost there! Tap Try Again or switch to Relaxed Mode.";
-            }
+            OpenCard(1120);
+            FitLabel(titleText,0,420,818,120,79);
+            titleText.text = "Time's up!";
+            Art(paper,RoomSprites.Get(Pose.Crouch),0,170,370,330);
+            starsText.gameObject.SetActive(false);
+            coinsEarnedText.gameObject.SetActive(false);
+            nextLevelButton.gameObject.SetActive(false);
+            beforeAfterSlider.gameObject.SetActive(false);
+            FitLabel(scoreBreakdownText,0,-71,763,155,43,true);
+            scoreBreakdownText.text = "Try again, or turn off Timed Mode in My Rooms to tidy at your own pace.";
+            Dress(replayButton,"Try again",0,-261,678,141,Green,55);
+            Dress(home,"Home",0,-415,418,114,Honey);
         }
 
         private LevelData GetNextLevel()

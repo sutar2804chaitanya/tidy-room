@@ -12,9 +12,13 @@ namespace Core.Save
         public static void Save<T>(T data, string fileName = "save.json")
         {
             string path = GetPath(fileName);
-            string json = JsonUtility.ToJson(data, prettyPrint: true);
-            File.WriteAllText(path, json);
-            Debug.Log($"[SaveManager] Saved to {path}");
+            string json = JsonUtility.ToJson(data);
+            try { File.WriteAllText(path, json); }
+            catch (System.Exception ex) when (ex is IOException || ex is System.UnauthorizedAccessException)
+            {
+                // Lack of storage must never strand a completed puzzle.
+                Debug.LogWarning("Unable to save progress. "+ex.Message);
+            }
         }
 
         public static T Load<T>(string fileName = "save.json") where T : new()
@@ -39,8 +43,24 @@ namespace Core.Save
             }
         }
 
-        private static string GetPath(string fileName)
+#if UNITY_EDITOR
+        private static string batchDirectory;
+#endif
+        public static string GetPath(string fileName)
         {
+#if UNITY_EDITOR
+            // Batch Play Mode uses the real file and JSON code paths but can
+            // never read or overwrite a developer's normal playthrough.
+            if (Application.isBatchMode)
+            {
+                if (string.IsNullOrEmpty(batchDirectory))
+                {
+                    batchDirectory=Path.GetFullPath(Path.Combine("Logs","PolishQA","Saves",System.Guid.NewGuid().ToString("N")));
+                    Directory.CreateDirectory(batchDirectory);
+                }
+                return Path.Combine(batchDirectory,fileName);
+            }
+#endif
             return Path.Combine(Application.persistentDataPath, fileName);
         }
     }

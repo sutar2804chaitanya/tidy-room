@@ -3,12 +3,6 @@ using UnityEngine;
 
 namespace TidyRoom.Gameplay
 {
-    /// <summary>
-    /// Scrub-to-clean stain component with:
-    /// - Pulsing highlight ring so players immediately spot uncleaned stains
-    /// - Scrubbing progress bar/ring that fills while dragging across the stain
-    /// - Continuous overlap check so swiping from outside cleans smoothly
-    /// </summary>
     [RequireComponent(typeof(Collider2D))]
     [RequireComponent(typeof(SpriteRenderer))]
     public class StainCleaner : MonoBehaviour
@@ -24,8 +18,9 @@ namespace TidyRoom.Gameplay
         private Camera mainCamera;
         private Color baseColor;
 
-        private Transform outlineRing;
-        private SpriteRenderer outlineRenderer;
+        private SpriteRenderer shadow;
+        private Color shadowTint;
+        private float nextPuff;
         private Transform progressFill;
         private GameObject progressRoot;
 
@@ -41,15 +36,12 @@ namespace TidyRoom.Gameplay
 
         private void BuildOutlineAndProgressVisuals()
         {
-            // Pulsing bright outline ring
-            GameObject ringGo = new GameObject("StainPulseRing");
-            ringGo.transform.SetParent(transform, false);
-            ringGo.transform.localPosition = new Vector3(0f, 0f, 0.05f);
-            outlineRenderer = ringGo.AddComponent<SpriteRenderer>();
-            outlineRenderer.sprite = PlaceholderSpriteFactory.GetCircleSprite();
-            outlineRenderer.color = new Color(1f, 0.85f, 0.25f, 0.55f);
-            outlineRenderer.sortingOrder = spriteRenderer.sortingOrder - 1;
-            outlineRing = ringGo.transform;
+            var child = transform.Find("Soft shadow");
+            if (child)
+            {
+                shadow=child.GetComponent<SpriteRenderer>();
+                shadowTint=shadow.color;
+            }
 
             // Progress bar directly above stain while scrubbing
             progressRoot = new GameObject("ScrubProgress");
@@ -83,37 +75,33 @@ namespace TidyRoom.Gameplay
 
         private void Update()
         {
-            if (IsCleaned) return;
-
-            // Gentle pulsing ring so stains stand out
-            if (outlineRing != null)
-            {
-                float pulse = 1.08f + Mathf.Sin(Time.time * 4.5f) * 0.12f;
-                outlineRing.localScale = Vector3.one * pulse;
-            }
-
-            if (Core.DragDrop.DraggableItem2D.InputLocked || Core.CameraTools.CameraController2D.IsDraggingItem || (Input.touchCount==0 && !Input.GetMouseButton(0))) return;
-            if (mainCamera == null) mainCamera = Camera.main;
-            if (mainCamera == null || stainCollider == null) return;
-
-            Vector3 screenPos = Input.touchCount>0 ? (Vector3)Input.GetTouch(0).position : Input.mousePosition;
-            screenPos.z = Mathf.Abs(mainCamera.transform.position.z - transform.position.z);
-            Vector2 worldPos = mainCamera.ScreenToWorldPoint(screenPos);
-
-            if (stainCollider.OverlapPoint(worldPos))
-            {
-                ScrubStep();
-            }
+            if (Input.touchCount>0) ScrubAt(Input.GetTouch(0).position,Time.deltaTime);
+            else if (Input.GetMouseButton(0)) ScrubAt(Input.mousePosition,Time.deltaTime);
         }
 
-        private void ScrubStep()
+        public void ScrubAt(Vector2 screenPoint,float seconds)
         {
-            if (IsCleaned) return;
+            if (IsCleaned || seconds<=0 || Core.DragDrop.DraggableItem2D.InputLocked ||
+                Core.CameraTools.CameraController2D.IsDraggingItem || !mainCamera || !stainCollider) return;
+            var screenPos=new Vector3(screenPoint.x,screenPoint.y,
+                Mathf.Abs(mainCamera.transform.position.z-transform.position.z));
+            if (!stainCollider.OverlapPoint(mainCamera.ScreenToWorldPoint(screenPos))) return;
+            if (Time.time >= nextPuff)
+            {
+                Core.VFX.JuiceEffects.Puff(transform.position);
+                nextPuff=Time.time+.27f;
+            }
 
-            CleanProgress = Mathf.Clamp01(CleanProgress + cleanAmountPerSecond * Time.deltaTime);
+            CleanProgress = Mathf.Clamp01(CleanProgress + cleanAmountPerSecond * seconds);
             Color c = baseColor;
             c.a = baseColor.a * (1f - CleanProgress);
             spriteRenderer.color = c;
+            if(shadow)
+            {
+                var tint=shadowTint;
+                tint.a *= 1-CleanProgress;
+                shadow.color=tint;
+            }
 
             if (progressRoot != null && !progressRoot.activeSelf)
             {

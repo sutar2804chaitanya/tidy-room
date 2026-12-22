@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_01_bedroom
   levelTitle: Bedroom
   number: 1
-  chapterStory: Maya lost her concert ticket. Can you help her tidy up before the show?
+  chapterStory: Maya needs to leave for the concert soon. Her ticket is somewhere in the bedroom.
   chapterName: Cozy Home
   difficultyLabel: Easy
   mechanicTag: Place
@@ -25,14 +25,15 @@ MonoBehaviour:
   coinReward: 50
   backgroundMessy: {fileID: 21300000, guid: 5af02e190f5b75f449f3c6f7e26b0b41, type: 3}
   backgroundClean: {fileID: 21300000, guid: 5af02e190f5b75f449f3c6f7e26b0b41, type: 3}
+  posterAnchor: {x: 1.47, y: 1.47}
   roomBackgroundColor: {r: 0.97, g: 0.94, b: 0.89, a: 1}
   clues:
-  - clueId: maya_left
-    description: Maya is left-handed, so she keeps pens on the left side of her desk.
+  - clueId: room_1_pens
+    description: Maya draws left-handed. Keep her pens on the left side of the desk.
     targetItemId: pens
     preferredZoneId: desk_left
-  - clueId: maya_book
-    description: Maya keeps her sketchbook on the bookshelf when done.
+  - clueId: room_1_sketchbook
+    description: Slide the sketchbook onto the bookshelf.
     targetItemId: sketchbook
     preferredZoneId: bookshelf
   zones:
@@ -47,46 +48,46 @@ MonoBehaviour:
     customSlots: []
   - zoneId: bookshelf
     label: Bookshelf
-    position: {x: 2.48, y: 0.5}
-    size: {x: 1.15, y: 2.2}
+    position: {x: 2.66, y: 0.51}
+    size: {x: 0.95, y: 2.3}
     placeholderColor: {r: 0.92, g: 0.8, b: 0.6, a: 0.08}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
     customSlots:
-    - localOffset: {x: -0.14, y: 0.42}
-      scaleMultiplier: 0.52
-      rotationZ: 0
-      sortingOrder: 4
-    - localOffset: {x: 0.18, y: 0.42}
-      scaleMultiplier: 0.52
+    - localOffset: {x: -0.13, y: 0.56}
+      scaleMultiplier: 0.48
       rotationZ: 0
       sortingOrder: 5
-    - localOffset: {x: -0.14, y: -0.18}
-      scaleMultiplier: 0.52
+    - localOffset: {x: 0.22, y: 0.53}
+      scaleMultiplier: 0.48
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: 0.18, y: -0.18}
-      scaleMultiplier: 0.52
+    - localOffset: {x: -0.13, y: -0.05}
+      scaleMultiplier: 0.48
       rotationZ: 0
       sortingOrder: 7
-    - localOffset: {x: -0.14, y: -0.78}
-      scaleMultiplier: 0.52
+    - localOffset: {x: 0.22, y: -0.08}
+      scaleMultiplier: 0.48
       rotationZ: 0
       sortingOrder: 8
-    - localOffset: {x: 0.18, y: -0.78}
-      scaleMultiplier: 0.52
-      rotationZ: 0
-      sortingOrder: 9
   - zoneId: desk_left
-    label: Desk Left
-    position: {x: -0.8, y: 0.3}
-    size: {x: 1.4, y: 1.2}
+    label: Left desk
+    position: {x: -0.84, y: 0.03}
+    size: {x: 1.62, y: 1}
     placeholderColor: {r: 0.75, g: 0.9, b: 0.75, a: 0.1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.10, y: 0.25}
+      scaleMultiplier: 0.83
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: 0.38, y: 0.19}
+      scaleMultiplier: 0.56
+      rotationZ: 0
+      sortingOrder: 6
   - zoneId: toy_box
     label: Toy Box
     position: {x: 1.4, y: -1.3}
@@ -98,17 +99,29 @@ MonoBehaviour:
     customSlots: []
   - zoneId: bed
     label: Bed
-    position: {x: 1.1, y: -0.4}
-    size: {x: 2, y: 1.5}
+    position: {x: 1.04, y: -0.35}
+    size: {x: 2.16, y: 1.31}
     placeholderColor: {r: 0.88, g: 0.78, b: 0.95, a: 0.1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
-    customSlots: []
+    customSlots:
+    - localOffset: {x: 0.27, y: 0.06}
+      scaleMultiplier: 0.96
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.37, y: 0.04}
+      scaleMultiplier: 0.91
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.64, y: -0.26}
+      scaleMultiplier: 0.64
+      rotationZ: 0
+      sortingOrder: 7
   - zoneId: dustbin
     label: Dustbin
-    position: {x: -2, y: -2}
-    size: {x: 1.1, y: 1.1}
+    position: {x: -2.15, y: -2.12}
+    size: {x: 1.07, y: 1.07}
     placeholderColor: {r: 0.75, g: 0.75, b: 0.78, a: 0.2}
     snapRadius: 1.6
     isDustbin: 1
@@ -116,7 +129,7 @@ MonoBehaviour:
     customSlots: []
   stains:
   - stainId: stain_1_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: -0.5, y: -2.23}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -235,15 +248,15 @@ MonoBehaviour:
     validZoneIds:
     - dustbin
   - itemId: maya_ticket_1
-    displayName: Concert Ticket
+    displayName: Ticket
     category: 5
-    sprite: {fileID: 21300000, guid: eac9fdbea538e934abb2638886dc44b1, type: 3}
+    sprite: {fileID: 21300002, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1.9, y: 2.12}
+    startPosition: {x: 1.3, y: 1.52}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Maya kept a ticket from her first art gallery opening!
+    storySnippet: Maya's ticket has a tiny sketch of the band on the back.
     validZoneIds: []

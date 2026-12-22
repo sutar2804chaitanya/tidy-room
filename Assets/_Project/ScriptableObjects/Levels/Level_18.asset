@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_18_kidsroom
   levelTitle: Pet Room
   number: 18
-  chapterStory: The neighbours are planning a street party. Help each host get ready.
+  chapterStory: Timmy is hosting the party pets. Set out treats and pack up their toys.
   chapterName: Special
   difficultyLabel: Hard
   mechanicTag: Sort toys
@@ -23,24 +23,33 @@ MonoBehaviour:
   roomType: 5
   timedModeSeconds: 150
   coinReward: 135
-  backgroundMessy: {fileID: 21300000, guid: 0111e833238e7744aa110b6a300d9a37, type: 3}
-  backgroundClean: {fileID: 21300000, guid: 0111e833238e7744aa110b6a300d9a37, type: 3}
+  backgroundMessy: {fileID: 21300000, guid: c8298bb50a534633851b1583a77bd7cb, type: 3}
+  backgroundClean: {fileID: 21300000, guid: c8298bb50a534633851b1583a77bd7cb, type: 3}
+  posterAnchor: {x: 0.88, y: 1.17}
   roomBackgroundColor: {r: 0.99, g: 0.95, b: 0.92, a: 1}
-  clues: []
+  clues:
+  - clueId: room_18_biscuit_0
+    description: Store treats and bowls in the left cubby.
+    targetItemId: biscuit_0
+    preferredZoneId: block_cubby
+  - clueId: room_18_yarn_2
+    description: The yarn and brush go in the toy box.
+    targetItemId: yarn_2
+    preferredZoneId: toy_box
   zones:
   - zoneId: block_cubby
-    label: Block Cubby
-    position: {x: -0.96, y: -0.56}
-    size: {x: 1.7, y: 1.4}
+    label: Left cubbies
+    position: {x: -0.98, y: -0.36}
+    size: {x: 1.4, y: 1.83}
     placeholderColor: {r: 0, g: 0, b: 1, a: 1}
     snapRadius: 1.408
     isDustbin: 0
     behavior: 2
     customSlots: []
   - zoneId: toy_box
-    label: Toy Box
-    position: {x: 0.74, y: -0.51}
-    size: {x: 1.7, y: 1.4}
+    label: Right cubbies
+    position: {x: 1.21, y: -0.35}
+    size: {x: 1.45, y: 1.86}
     placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
     snapRadius: 1.408
     isDustbin: 0
@@ -75,17 +84,17 @@ MonoBehaviour:
     customSlots: []
   stains:
   - stainId: stain_18_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: -0.74, y: -2.22}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
   - stainId: stain_18_1
-    position: {x: 0, y: -1.5}
+    position: {x: 1.66, y: -1.73}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
   - stainId: stain_18_2
-    position: {x: 1.2, y: -1.05}
+    position: {x: 0.79, y: -2.32}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -287,15 +296,15 @@ MonoBehaviour:
     validZoneIds:
     - toy_box
   - itemId: timmy_drawing_18
-    displayName: Crayon Rocket
+    displayName: Letter
     category: 5
-    sprite: {fileID: 21300000, guid: c195ccc5d495f5f4e83c336e70bc31cb, type: 3}
+    sprite: {fileID: 21300036, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1, y: 2.12}
+    startPosition: {x: 1.54, y: 0.99}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Timmy drew a rocket ship for his whole family!
+    storySnippet: A letter from the neighbours thanks Timmy for pet sitting.
     validZoneIds: []

@@ -16,6 +16,12 @@ namespace Core.Audio
 
         private bool musicEnabled = true;
         private bool soundEnabled = true;
+        public bool MusicEnabled => musicEnabled;
+        public bool SoundEnabled => soundEnabled;
+        public AudioSource MusicSource => musicSource;
+        private AudioClip click, chirp;
+        public void Tap() => PlaySFX(click);
+        public void Chirp() => PlaySFX(chirp);
 
         private void Awake()
         {
@@ -26,6 +32,8 @@ namespace Core.Audio
             }
 
             Instance = this;
+            click=Resources.Load<AudioClip>("Tidy/Tap");
+            chirp=Resources.Load<AudioClip>("Tidy/PipChirp");
             DontDestroyOnLoad(gameObject);
         }
 
@@ -49,6 +57,7 @@ namespace Core.Audio
         public void SetSoundEnabled(bool enabled)
         {
             soundEnabled = enabled;
+            if (sfxSource) sfxSource.mute=!enabled;
         }
 
         public void PlayMusic(AudioClip clip, float volume = 0.4f)

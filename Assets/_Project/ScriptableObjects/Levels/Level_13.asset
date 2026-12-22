@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_13_bedroom
   levelTitle: Luxury Bedroom
   number: 13
-  chapterStory: Grandpa Gus is growing a welcome garden for the first guests at the new house.
+  chapterStory: Maya wants the big bedroom to feel like a hotel for the first weekend at the new house.
   chapterName: Dream Home
   difficultyLabel: Medium
   mechanicTag: Decorate
@@ -23,15 +23,24 @@ MonoBehaviour:
   roomType: 0
   timedModeSeconds: 150
   coinReward: 110
-  backgroundMessy: {fileID: 21300000, guid: da45c391425565d48bbd43522acf8e58, type: 3}
-  backgroundClean: {fileID: 21300000, guid: da45c391425565d48bbd43522acf8e58, type: 3}
+  backgroundMessy: {fileID: 21300000, guid: 8d10dfdd19564c30a0b31734af818325, type: 3}
+  backgroundClean: {fileID: 21300000, guid: 8d10dfdd19564c30a0b31734af818325, type: 3}
+  posterAnchor: {x: 0.32, y: 1.7}
   roomBackgroundColor: {r: 0.97, g: 0.94, b: 0.89, a: 1}
-  clues: []
+  clues:
+  - clueId: room_13_pillow_0
+    description: Pile the pillows and blankets on the bed.
+    targetItemId: pillow_0
+    preferredZoneId: bed
+  - clueId: room_13_shirt_blue_2
+    description: Tuck the spare shirts into the wardrobe.
+    targetItemId: shirt_blue_2
+    preferredZoneId: wardrobe
   zones:
   - zoneId: wardrobe
     label: Wardrobe
-    position: {x: -2.4, y: 0.2}
-    size: {x: 1.5, y: 2.5}
+    position: {x: -2.14, y: 0.36}
+    size: {x: 1.86, y: 3.23}
     placeholderColor: {r: 0.65, g: 0.78, b: 0.95, a: 0.1}
     snapRadius: 1.6
     isDustbin: 0
@@ -90,13 +99,41 @@ MonoBehaviour:
     customSlots: []
   - zoneId: bed
     label: Bed
-    position: {x: 1.1, y: -0.4}
-    size: {x: 2, y: 1.5}
+    position: {x: 1.71, y: -0.35}
+    size: {x: 2.37, y: 1.14}
     placeholderColor: {r: 0.88, g: 0.78, b: 0.95, a: 0.1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.72, y: 0.04}
+      scaleMultiplier: 0.58
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.21, y: 0.03}
+      scaleMultiplier: 0.61
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.65, y: 0.25}
+      scaleMultiplier: 0.71
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: 0.21, y: 0.06}
+      scaleMultiplier: 0.62
+      rotationZ: 0
+      sortingOrder: 8
+    - localOffset: {x: -0.21, y: 0.18}
+      scaleMultiplier: 0.61
+      rotationZ: 0
+      sortingOrder: 9
+    - localOffset: {x: 1.02, y: -0.07}
+      scaleMultiplier: 0.61
+      rotationZ: 0
+      sortingOrder: 10
+    - localOffset: {x: -1.06, y: -0.14}
+      scaleMultiplier: 0.64
+      rotationZ: 0
+      sortingOrder: 11
   - zoneId: dustbin
     label: Dustbin
     position: {x: -2, y: -2}
@@ -108,12 +145,12 @@ MonoBehaviour:
     customSlots: []
   stains:
   - stainId: stain_13_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: -0.23, y: -2.36}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
   - stainId: stain_13_1
-    position: {x: 0, y: -1.5}
+    position: {x: -1.82, y: -1.85}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -273,15 +310,15 @@ MonoBehaviour:
     validZoneIds:
     - bed
   - itemId: maya_ticket_13
-    displayName: Concert Ticket
+    displayName: Ticket
     category: 5
-    sprite: {fileID: 21300000, guid: eac9fdbea538e934abb2638886dc44b1, type: 3}
+    sprite: {fileID: 21300026, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1.45, y: 2.12}
+    startPosition: {x: 0.6, y: 0.02}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Maya kept a ticket from her first art gallery opening!
+    storySnippet: Maya saved a ticket from the train ride to the house.
     validZoneIds: []

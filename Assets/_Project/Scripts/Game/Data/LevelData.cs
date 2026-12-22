@@ -64,6 +64,8 @@ namespace TidyRoom.Data
         [Header("Visuals")]
         public Sprite backgroundMessy;
         public Sprite backgroundClean;
+        [Tooltip("Initial wall art position before the player moves it.")]
+        public Vector2 posterAnchor = new Vector2(-1.51f,1.85f);
         public Color roomBackgroundColor = new Color(0.98f, 0.95f, 0.90f);
 
         [Header("Clues & Habits")]

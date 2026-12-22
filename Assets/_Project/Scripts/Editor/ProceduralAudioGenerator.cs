@@ -26,13 +26,16 @@ namespace TidyRoom.Editor
             WriteToneSequence(Path.Combine(AudioFolder, "sfx_star.wav"), new[] { 783.99f, 1046.50f }, 0.09f, 0.32f);
             WriteToneSequence(Path.Combine(AudioFolder, "sfx_win.wav"), new[] { 523.25f, 659.25f, 783.99f, 1046.50f }, 0.14f, 0.40f);
             WriteToneSequence(Path.Combine(AudioFolder, "sfx_fail.wav"), new[] { 330f, 261.63f, 220f }, 0.14f, 0.32f);
-            WriteCozyLoop(Path.Combine(AudioFolder, "bgm_cozy.wav"), 4.0f, 0.14f);
+            // Preserve the hand-scored loop and sound effects in Tools/ComposeTidyRoom.cjs.
+            if (!File.Exists(Path.Combine(AudioFolder, "bgm_cozy.wav")))
+                WriteCozyLoop(Path.Combine(AudioFolder, "bgm_cozy.wav"), 4.0f, 0.14f);
 
             AssetDatabase.Refresh();
         }
 
         private static void WriteToneSequence(string filePath, float[] freqs, float noteDuration, float volume)
         {
+            if (File.Exists(filePath)) return;
             int samplesPerNote = Mathf.RoundToInt(SampleRate * noteDuration);
             int totalSamples = samplesPerNote * freqs.Length;
             float[] data = new float[totalSamples];

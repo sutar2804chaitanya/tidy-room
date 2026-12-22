@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_14_greenhouse
   levelTitle: Garden
   number: 14
-  chapterStory: Grandpa Gus is growing a welcome garden for the first guests at the new house.
+  chapterStory: Grandpa Gus is growing flowers to welcome the first guests. Help him start the garden.
   chapterName: Dream Home
   difficultyLabel: Easy
   mechanicTag: Pot, seed, water
@@ -23,29 +23,70 @@ MonoBehaviour:
   roomType: 7
   timedModeSeconds: 150
   coinReward: 115
-  backgroundMessy: {fileID: 21300000, guid: 69b70a56fad0a0f449738f8f41a223c9, type: 3}
-  backgroundClean: {fileID: 21300000, guid: 69b70a56fad0a0f449738f8f41a223c9, type: 3}
+  backgroundMessy: {fileID: 21300000, guid: e9bd0b34f93a4d9c85b3f2abf92b1713, type: 3}
+  backgroundClean: {fileID: 21300000, guid: e9bd0b34f93a4d9c85b3f2abf92b1713, type: 3}
+  posterAnchor: {x: 2.51, y: 1.43}
   roomBackgroundColor: {r: 0.91, g: 0.96, b: 0.89, a: 1}
-  clues: []
+  clues:
+  - clueId: room_14_terracotta_pot_0
+    description: Set a pot on the lower shelf first.
+    targetItemId: terracotta_pot_0
+    preferredZoneId: plant_shelf
+  - clueId: room_14_seed_packets_1
+    description: Bring seeds to the bench, then the watering can.
+    targetItemId: seed_packets_1
+    preferredZoneId: potting_bench
   zones:
   - zoneId: plant_shelf
-    label: Plant Shelf
-    position: {x: -1.38, y: -1.31}
-    size: {x: 1.9, y: 1.5}
+    label: Lower shelf
+    position: {x: 1.66, y: -1.08}
+    size: {x: 2.42, y: 1.13}
     placeholderColor: {r: 0, g: 1, b: 0, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.82, y: 0.25}
+      scaleMultiplier: 0.84
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.11, y: 0.17}
+      scaleMultiplier: 0.84
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.68, y: 0.08}
+      scaleMultiplier: 0.84
+      rotationZ: 0
+      sortingOrder: 7
   - zoneId: potting_bench
-    label: Potting Bench
-    position: {x: 1.23, y: 0.63}
-    size: {x: 2, y: 1.5}
+    label: Workbench
+    position: {x: 1.51, y: 0.54}
+    size: {x: 2.92, y: 1.36}
     placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -1.08, y: 0.20}
+      scaleMultiplier: 0.73
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.50, y: 0.17}
+      scaleMultiplier: 0.79
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.11, y: 0.18}
+      scaleMultiplier: 0.73
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: 0.72, y: 0.13}
+      scaleMultiplier: 0.79
+      rotationZ: 0
+      sortingOrder: 8
+    - localOffset: {x: 1.21, y: 0.09}
+      scaleMultiplier: 0.64
+      rotationZ: 0
+      sortingOrder: 9
   - zoneId: wicker_chair
     label: Wicker Chair
     position: {x: -1.3, y: -0.7}
@@ -66,7 +107,7 @@ MonoBehaviour:
     customSlots: []
   stains:
   - stainId: stain_14_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: -0.48, y: -1.99}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -184,15 +225,15 @@ MonoBehaviour:
     validZoneIds:
     - potting_bench
   - itemId: gus_seeds_14
-    displayName: Golden Sunflowers
+    displayName: Sealed Envelope
     category: 5
-    sprite: {fileID: 21300000, guid: e10f037c5c97a004497d6be466a55763, type: 3}
+    sprite: {fileID: 21300028, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1.9, y: 2.12}
+    startPosition: {x: -1.39, y: 1.68}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Gus saved prize-winning sunflower seeds from 1998!
+    storySnippet: The envelope is full of sunflower seeds from Gus.
     validZoneIds: []

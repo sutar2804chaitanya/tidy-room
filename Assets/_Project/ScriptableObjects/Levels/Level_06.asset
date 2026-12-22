@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_06_bathroom
   levelTitle: Laundry
   number: 6
-  chapterStory: The cousins are visiting. Timmy wants the toys and laundry ready before they arrive.
+  chapterStory: Nora has a mountain of laundry from the sleepover. Help her fold the last load.
   chapterName: Busy Family
   difficultyLabel: Medium
   mechanicTag: Fold laundry
@@ -23,15 +23,24 @@ MonoBehaviour:
   roomType: 2
   timedModeSeconds: 150
   coinReward: 75
-  backgroundMessy: {fileID: 21300000, guid: 7dc503c87a660f3419bab9b6348229d6, type: 3}
-  backgroundClean: {fileID: 21300000, guid: 7dc503c87a660f3419bab9b6348229d6, type: 3}
+  backgroundMessy: {fileID: 21300000, guid: de9f10b8ca4540c1bd4a7e26512442b2, type: 3}
+  backgroundClean: {fileID: 21300000, guid: de9f10b8ca4540c1bd4a7e26512442b2, type: 3}
+  posterAnchor: {x: -0.35, y: 1.27}
   roomBackgroundColor: {r: 0.9, g: 0.96, b: 0.98, a: 1}
-  clues: []
+  clues:
+  - clueId: room_6_shirt_blue_0
+    description: Drop shirts into the basket to fold them.
+    targetItemId: shirt_blue_0
+    preferredZoneId: basket
+  - clueId: room_6_bath_towel_2
+    description: Keep clean towels on the linen shelf.
+    targetItemId: bath_towel_2
+    preferredZoneId: linen_shelf
   zones:
   - zoneId: basket
-    label: Basket
-    position: {x: -2.3, y: -2}
-    size: {x: 2, y: 1.4}
+    label: Laundry basket
+    position: {x: -2.3, y: -1.25}
+    size: {x: 1.52, y: 1.54}
     placeholderColor: {r: 0.8, g: 0.85, b: 0.9, a: 0.45}
     snapRadius: 1.6
     isDustbin: 0
@@ -39,21 +48,33 @@ MonoBehaviour:
     customSlots: []
   - zoneId: linen_shelf
     label: Linen shelf
-    position: {x: 1.36, y: 1.15}
-    size: {x: 2, y: 1.4}
+    position: {x: 1.56, y: 1.48}
+    size: {x: 2.68, y: 1.4}
     placeholderColor: {r: 0.8, g: 0.85, b: 0.9, a: 0.45}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.88, y: -0.16}
+      scaleMultiplier: 0.8
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.17, y: -0.14}
+      scaleMultiplier: 0.8
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.54, y: -0.14}
+      scaleMultiplier: 0.8
+      rotationZ: 0
+      sortingOrder: 7
   stains:
   - stainId: stain_6_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: -0.68, y: -0.87}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
   - stainId: stain_6_1
-    position: {x: 0, y: -1.5}
+    position: {x: 0.76, y: -2.31}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -213,15 +234,15 @@ MonoBehaviour:
     validZoneIds:
     - linen_shelf
   - itemId: nora_postcard_6
-    displayName: Seaside Postcard
+    displayName: Letter
     category: 5
-    sprite: {fileID: 21300000, guid: c195ccc5d495f5f4e83c336e70bc31cb, type: 3}
+    sprite: {fileID: 21300012, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1.45, y: 2.12}
+    startPosition: {x: -0.65, y: 0.59}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Nora dreams of opening a seaside wellness retreat.
+    storySnippet: A thank-you letter fell out of a hoodie pocket.
     validZoneIds: []

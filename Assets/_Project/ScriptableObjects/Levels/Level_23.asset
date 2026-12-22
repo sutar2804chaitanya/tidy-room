@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_23_livingroom
   levelTitle: Family Home
   number: 23
-  chapterStory: An old letter holds the key to the family home. Restore it and design your own room.
+  chapterStory: Sam has the whole family coming home. Help make the sofa cosy again.
   chapterName: Finale
   difficultyLabel: Hard
   mechanicTag: Family cleanup
@@ -23,55 +23,132 @@ MonoBehaviour:
   roomType: 3
   timedModeSeconds: 150
   coinReward: 160
-  backgroundMessy: {fileID: 21300000, guid: e0862edc93fdbc54bbdec40b4b65ff70, type: 3}
-  backgroundClean: {fileID: 21300000, guid: e0862edc93fdbc54bbdec40b4b65ff70, type: 3}
+  backgroundMessy: {fileID: 21300000, guid: 169b10988f6d4ac1b97b2942ef77272c, type: 3}
+  backgroundClean: {fileID: 21300000, guid: 169b10988f6d4ac1b97b2942ef77272c, type: 3}
+  posterAnchor: {x: -0.26, y: 1.78}
   roomBackgroundColor: {r: 0.96, g: 0.93, b: 0.88, a: 1}
   clues:
-  - clueId: sam_remote
-    description: Sam keeps the TV remote on the coffee table.
+  - clueId: room_23_throw_blanket
+    description: Lay the blankets over the sofa.
+    targetItemId: throw_blanket
+    preferredZoneId: sofa
+  - clueId: room_23_remote
+    description: Rotate each remote and leave it on the coffee table.
     targetItemId: remote
     preferredZoneId: coffee_table
   zones:
   - zoneId: sofa
     label: Sofa
-    position: {x: 1.36, y: -0.3}
-    size: {x: 2.2, y: 1.6}
+    position: {x: 1.22, y: -0.19}
+    size: {x: 3.48, y: 1.11}
     placeholderColor: {r: 0, g: 1, b: 0, a: 1}
     snapRadius: 1.408
     isDustbin: 0
     behavior: 0
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -1.26, y: -0.03}
+      scaleMultiplier: 0.79
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.58, y: -0.14}
+      scaleMultiplier: 0.69
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.09, y: -0.01}
+      scaleMultiplier: 0.78
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: -0.58, y: 0.02}
+      scaleMultiplier: 0.69
+      rotationZ: 0
+      sortingOrder: 8
+    - localOffset: {x: 0.72, y: -0.05}
+      scaleMultiplier: 0.77
+      rotationZ: 0
+      sortingOrder: 9
+    - localOffset: {x: 1.35, y: -0.08}
+      scaleMultiplier: 0.69
+      rotationZ: 0
+      sortingOrder: 10
   - zoneId: tv_stand
-    label: TV Stand
-    position: {x: -1.6, y: 0.8}
-    size: {x: 1.7, y: 1.4}
+    label: Cabinet
+    position: {x: -1.76, y: -0.28}
+    size: {x: 1.86, y: 1.48}
     placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
     snapRadius: 1.408
     isDustbin: 0
     behavior: 0
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.28, y: 0.26}
+      scaleMultiplier: 0.55
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: 0.21, y: 0.26}
+      scaleMultiplier: 0.55
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.64, y: 0.27}
+      scaleMultiplier: 0.55
+      rotationZ: 0
+      sortingOrder: 7
   - zoneId: coffee_table
     label: Coffee Table
-    position: {x: 0.05, y: -1.54}
-    size: {x: 2, y: 1.3}
+    position: {x: -0.07, y: -0.88}
+    size: {x: 3.48, y: 0.93}
     placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
     snapRadius: 1.408
     isDustbin: 0
     behavior: 0
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.93, y: 0.07}
+      scaleMultiplier: 0.61
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.15, y: 0.05}
+      scaleMultiplier: 0.62
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.67, y: 0.00}
+      scaleMultiplier: 0.6
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: -1.37, y: 0.12}
+      scaleMultiplier: 0.54
+      rotationZ: 0
+      sortingOrder: 8
+    - localOffset: {x: 1.21, y: -0.01}
+      scaleMultiplier: 0.53
+      rotationZ: 0
+      sortingOrder: 9
+    - localOffset: {x: 0.25, y: 0.02}
+      scaleMultiplier: 0.53
+      rotationZ: 0
+      sortingOrder: 10
   - zoneId: decor_shelf
-    label: Decor Shelf
-    position: {x: 1.5, y: 2}
-    size: {x: 1.8, y: 1.2}
+    label: Bookcase
+    position: {x: -1.73, y: 1.16}
+    size: {x: 1.35, y: 2.09}
     placeholderColor: {r: 0, g: 1, b: 1, a: 1}
     snapRadius: 1.408
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.24, y: 0.23}
+      scaleMultiplier: 0.53
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: 0.23, y: 0.21}
+      scaleMultiplier: 0.53
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: -0.05, y: -0.28}
+      scaleMultiplier: 0.53
+      rotationZ: 0
+      sortingOrder: 7
   - zoneId: dustbin
     label: Waste Bin
-    position: {x: -2, y: -1.9}
-    size: {x: 1.1, y: 1.1}
+    position: {x: -2.43, y: -1.91}
+    size: {x: 1.05, y: 1.05}
     placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
     snapRadius: 1.408
     isDustbin: 1
@@ -79,17 +156,17 @@ MonoBehaviour:
     customSlots: []
   stains:
   - stainId: stain_23_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: -0.71, y: -2.35}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
   - stainId: stain_23_1
-    position: {x: 0, y: -1.5}
+    position: {x: 1.02, y: -2.24}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
   - stainId: stain_23_2
-    position: {x: 1.2, y: -1.05}
+    position: {x: 2.14, y: -1.39}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -297,15 +374,15 @@ MonoBehaviour:
     - decor_shelf
     - coffee_table
   - itemId: sam_polaroid_23
-    displayName: Family Polaroid
+    displayName: Brass Key
     category: 5
-    sprite: {fileID: 21300000, guid: 2f931fc2bf3b7984c9031ddf119832ec, type: 3}
+    sprite: {fileID: 21300046, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1, y: 2.12}
+    startPosition: {x: -1.43, y: 0.49}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Sam's favorite polaroid from last summer's road trip.
+    storySnippet: Sam found the spare front door key under a cushion.
     validZoneIds: []

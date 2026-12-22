@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_05_kidsroom
   levelTitle: Kids' Room
   number: 5
-  chapterStory: The cousins are visiting. Timmy wants the toys and laundry ready before they arrive.
+  chapterStory: Timmy's cousins are on their way. Make space for a blanket fort in the kids' room.
   chapterName: Busy Family
   difficultyLabel: Easy
   mechanicTag: Sort toys
@@ -25,26 +25,39 @@ MonoBehaviour:
   coinReward: 70
   backgroundMessy: {fileID: 21300000, guid: 4a26552ca08cfcf4a8e25be49ea654a5, type: 3}
   backgroundClean: {fileID: 21300000, guid: 4a26552ca08cfcf4a8e25be49ea654a5, type: 3}
+  posterAnchor: {x: 0.24, y: 1.31}
   roomBackgroundColor: {r: 0.99, g: 0.95, b: 0.92, a: 1}
   clues:
-  - clueId: timmy_blocks
-    description: Timmy puts wooden blocks in the left cubby.
+  - clueId: room_5_blocks
+    description: Put the blocks in the left cubby.
     targetItemId: blocks
     preferredZoneId: block_cubby
+  - clueId: room_5_dino_plush
+    description: Tuck the dinosaur into the toy box on the right.
+    targetItemId: dino_plush
+    preferredZoneId: toy_box
   zones:
   - zoneId: block_cubby
-    label: Block Cubby
-    position: {x: -1.5, y: -0.25}
-    size: {x: 1.7, y: 1.4}
+    label: Block cubbies
+    position: {x: -1.36, y: -0.36}
+    size: {x: 2.67, y: 1.47}
     placeholderColor: {r: 0, g: 0, b: 1, a: 1}
     snapRadius: 1.6
     isDustbin: 0
-    behavior: 2
-    customSlots: []
+    behavior: 1
+    customSlots:
+    - localOffset: {x: -0.74, y: 0.30}
+      scaleMultiplier: 0.65
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.07, y: 0.39}
+      scaleMultiplier: 0.65
+      rotationZ: 0
+      sortingOrder: 6
   - zoneId: toy_box
     label: Toy Box
-    position: {x: 0.85, y: -0.2}
-    size: {x: 1.7, y: 1.4}
+    position: {x: 0.89, y: -0.3}
+    size: {x: 1.18, y: 0.99}
     placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
     snapRadius: 1.6
     isDustbin: 0
@@ -52,13 +65,21 @@ MonoBehaviour:
     customSlots: []
   - zoneId: story_shelf
     label: Story Shelf
-    position: {x: 1.92, y: 1.28}
-    size: {x: 1.8, y: 1.3}
+    position: {x: 1.92, y: 1.3}
+    size: {x: 1.85, y: 1.89}
     placeholderColor: {r: 1, g: 0, b: 1, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
-    customSlots: []
+    customSlots:
+    - localOffset: {x: -0.33, y: 0.4}
+      scaleMultiplier: 0.61
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: 0.26, y: 0.35}
+      scaleMultiplier: 0.61
+      rotationZ: 0
+      sortingOrder: 6
   - zoneId: clothes_basket
     label: Clothes Basket
     position: {x: 1.65, y: -0.55}
@@ -70,8 +91,8 @@ MonoBehaviour:
     customSlots: []
   - zoneId: dustbin
     label: Trash Bin
-    position: {x: 1.9, y: -1.8}
-    size: {x: 1.1, y: 1.1}
+    position: {x: 2.25, y: -2.11}
+    size: {x: 1.04, y: 1.04}
     placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
     snapRadius: 1.6
     isDustbin: 1
@@ -79,7 +100,7 @@ MonoBehaviour:
     customSlots: []
   stains:
   - stainId: stain_5_0
-    position: {x: -1.2, y: -1.05}
+    position: {x: -1.3, y: -1.45}
     size: {x: 0.95, y: 0.78}
     placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
     sprite: {fileID: 0}
@@ -197,15 +218,15 @@ MonoBehaviour:
     validZoneIds:
     - story_shelf
   - itemId: timmy_drawing_5
-    displayName: Crayon Rocket
+    displayName: Brass Key
     category: 5
-    sprite: {fileID: 21300000, guid: 2f931fc2bf3b7984c9031ddf119832ec, type: 3}
+    sprite: {fileID: 21300010, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 1.9, y: 2.12}
+    startPosition: {x: 2.33, y: 2}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
     isHiddenStoryItem: 1
-    storySnippet: Timmy drew a rocket ship for his whole family!
+    storySnippet: The brass key opens Timmy's secret treasure box.
     validZoneIds: []

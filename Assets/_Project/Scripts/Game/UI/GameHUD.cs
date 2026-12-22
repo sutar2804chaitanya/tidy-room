@@ -1,4 +1,4 @@
-using System.Text;
+using static TidyRoom.UI.RoomArt;
 using TMPro;
 using TidyRoom.Data;
 using TidyRoom.Gameplay;
@@ -28,6 +28,9 @@ namespace TidyRoom.UI
         [SerializeField] private GameObject pausePanel;
         [SerializeField] private string mainMenuSceneName = "00_MainMenu";
 
+        private Image thirdGoalIcon;
+        private Transform clueSticker,clueLabel;
+        private Transform undoFace,hintFace,clueFace;
         private void Start()
         {
             if (rotateButtonObj != null) rotateButtonObj.SetActive(false);
@@ -41,7 +44,29 @@ namespace TidyRoom.UI
                 music.SetIsOnWithoutNotify(pm.Data.musicEnabled);
                 music.onValueChanged.AddListener(pm.SetMusicEnabled);
             }
+            StylePause();
             RefreshCluesAndTimer();
+            StyleHUD();
+        }
+
+        void StylePause()
+        {
+            var panel = pausePanel.transform;
+            var card = Modal(pausePanel,922,1350);
+            var title = panel.Find("PauseTitle").GetComponent<TMP_Text>();
+            title.transform.SetParent(card,false);
+            FitLabel(title,63,510,618,140,75);
+            title.text="Take a break";
+            Badge(card,Sticker.Home,-302,510,147);
+            var music=panel.Find("PauseMusic").GetComponent<Toggle>();
+            var sound=panel.Find("PauseSound").GetComponent<Toggle>();
+            music.transform.SetParent(card,false);
+            sound.transform.SetParent(card,false);
+            Switch(music,"Music",RoomSprites.Get(Sticker.Music),288);
+            Switch(sound,"Sound",RoomSprites.Get(Sticker.Sound),112);
+            Existing(panel,"ResumeBtn","Resume",0,-105,760,154,Green,62).transform.SetParent(card,false);
+            Existing(panel,"PauseRestartBtn","Restart room",0,-287,662,142,Honey,51).transform.SetParent(card,false);
+            Existing(panel,"PauseHomeBtn","Home",0,-462,493,133,Lilac,48).transform.SetParent(card,false);
         }
 
         private void RefreshCluesAndTimer()
@@ -61,22 +86,87 @@ namespace TidyRoom.UI
             if (clueText != null && levelManager.currentLevel != null)
             {
                 LevelData data = levelManager.currentLevel;
-                StringBuilder sb = new StringBuilder();
-                sb.AppendLine(data.chapterStory);
-                sb.AppendLine(data.mechanicTag);
-                if (data.clues != null && data.clues.Count > 0)
+                var close = cluePanel.transform.Find("CloseClueBtn").GetComponent<Button>();
+                var paper = Modal(cluePanel,938,1310);
+                Badge(paper,Sticker.Clue,-285,523,178);
+                Text(paper,"Room clues",65,522,550,135,78,Ink);
+                Text(paper,data.levelTitle,0,388,828,86,54,Ink);
+                clueText.transform.SetParent(paper,false);
+                FitLabel(clueText,0,233,797,226,44,true);
+                clueText.text = data.chapterStory;
+                for (int i=0; i<data.clues.Count; i++)
                 {
-                    foreach (ClueEntry clue in data.clues)
-                    {
-                        sb.AppendLine($"• {clue.description}");
-                    }
+                    var clue = data.clues[i];
+                    var item = data.items.Find(x=>x.itemId==clue.targetItemId);
+                    float y = (data.clues.Count==1 ? -140 : -12-i*235);
+                    var row = Pic(paper,"round",0,y,820,215,i==0 ? Blush : Mint).transform;
+                    Pic(row,"dot",-304,0,158,158,Cream);
+                    if (item!=null) Art(row,item.sprite,-304,0,120,120);
+                    var copy = Text(row,clue.description,74,0,589,200,40,Ink);
+                    copy.alignment=TextAlignmentOptions.MidlineLeft;
                 }
-                else
-                {
-                    sb.AppendLine("Place every item in its matching furniture spot!");
-                }
-                clueText.text = sb.ToString();
+                close.transform.SetParent(paper,false);
+                Dress(close,"Got it!",0,-493,621,151,Green,61);
             }
+        }
+
+        void StyleHUD()
+        {
+            var header = titleText.transform.parent;
+            Place(header,0,-139,1020,229,1);
+            Surface(header,Cream);
+            FitLabel(titleText,0,61,684,92,53);
+            FitLabel(timerText,399,61,176,76,40);
+            FitLabel(progressText,324,2,163,53,35);
+            var progress = progressBar.transform;
+            Place(progress,-52,2,566,26);
+            progressBar.interactable=false;
+            progressBar.transition=Selectable.Transition.None;
+            progressBar.handleRect.gameObject.SetActive(false);
+            var track = Surface(progress.Find("Background"),Blush);
+            var fill = Pic(track.transform,"round",0,0,0,0,Green);
+            fill.pixelsPerUnitMultiplier=3;
+            progressBar.fillRect=fill.rectTransform;
+            var texts = new[]{itemsGoalText,stainsGoalText,dustbinGoalText};
+            var icons = new[]{ RoomSprites.Get(Sticker.Toys), RoomSprites.Get(Sticker.Clean), RoomSprites.Get(Prop.Bin) };
+            for (int i=0;i<texts.Length;i++)
+            {
+                var slot = texts[i].transform.parent;
+                Surface(slot,Blush);
+                Place(slot,(i-1)*315,-60,298,71);
+                var art=Art(slot,icons[i],-102,0,69,69);
+                if (i==2)
+                {
+                    thirdGoalIcon=art;
+                    UpdateThirdGoal(0);
+                }
+                FitLabel(texts[i],38,0,214,64,33);
+            }
+            Dress(header.Find("PauseBtn").GetComponent<Button>(),"II",-433,45,106,108,Honey,53);
+            var message=transform.Find("MessageBar");
+            Place(message,-157,-327,705,117,1);
+            Surface(message,Cream);
+            Place(statusText.transform,-157,-327,663,109,1);
+            Style(statusText,35,Ink);
+            var mascot=transform.Find("CatMascotBadge");
+            Place(mascot,364,-327,292,117,1);
+            Surface(mascot,Blush);
+            Place(mascot.Find("MascotIcon"),-99,0,119,119);
+            FitLabel(mascot.Find("MascotSpeech").GetComponent<TMP_Text>(),42,0,196,101,31);
+            undo=transform.Find("UndoBtn").GetComponent<Button>();
+            hint=transform.Find("HintBtn").GetComponent<Button>();
+            clues=transform.Find("ClueBtn").GetComponent<Button>();
+            Dress(undo,"Undo",-346,119,306,142,Lilac,45,0);
+            Dress(rotateButtonObj.GetComponent<Button>(),"Rotate",-126,119,240,142,Mint,43,0);
+            Dress(hint,"Hint  20",0,119,306,142,Honey,43,0);
+            Dress(clues,"Clues",346,119,306,142,Green,45,0);
+            clueSticker=Badge(clues.transform,Sticker.Clue,-90,4,95).transform;
+            clueLabel=clues.GetComponentInChildren<TMP_Text>().transform;
+            undoFace=undo.transform.Find("ButtonFace");
+            hintFace=hint.transform.Find("ButtonFace");
+            clueFace=clues.transform.Find("ButtonFace");
+            FitLabel(clues.GetComponentInChildren<TMP_Text>(),36,4,191,112,45);
+            clues.GetComponentInChildren<TMP_Text>().color=Color.white;
         }
 
         private void OnEnable()
@@ -99,11 +189,23 @@ namespace TidyRoom.UI
             levelManager.OnItemSelected -= HandleItemSelected;
         }
 
+        Button undo,hint,clues;
         private void HandleItemSelected(Core.DragDrop.DraggableItem2D item)
         {
             if (rotateButtonObj != null)
             {
-                rotateButtonObj.SetActive(item != null && !item.IsPlaced && item.allowRotation);
+                bool turn=item != null && !item.IsPlaced && item.allowRotation;
+                if (turn==rotateButtonObj.activeSelf) return;
+                rotateButtonObj.SetActive(turn);
+                if (!undo) return;
+                Place(undo.transform,turn?-382:-346,119,turn?243:306,142,0);
+                Place(hint.transform,turn?126:0,119,turn?240:306,142,0);
+                Place(clues.transform,turn?382:346,119,turn?243:306,142,0);
+                Place(undoFace,0,4,turn?230:293,122);
+                Place(hintFace,0,4,turn?227:293,122);
+                Place(clueFace,0,4,turn?230:293,122);
+                clueSticker.gameObject.SetActive(!turn);
+                Place(clueLabel,turn?0:36,4,191,112);
             }
         }
 
@@ -160,9 +262,19 @@ namespace TidyRoom.UI
 
         private void UpdateGoalCards(int itemsDone, int itemsTotal, int stainsDone, int stainsTotal, int binsPending)
         {
-            if (itemsGoalText != null) itemsGoalText.text = $"Items\n{itemsDone}/{itemsTotal}";
-            if (stainsGoalText != null) stainsGoalText.text = $"Stains\n{stainsDone}/{stainsTotal}";
-            if (dustbinGoalText != null) dustbinGoalText.text = binsPending > 0 ? $"Bin\nAuto-empty" : "Dustbin\nReady";
+            if (itemsGoalText != null) itemsGoalText.text = $"Items  {itemsDone}/{itemsTotal}";
+            if (stainsGoalText != null) stainsGoalText.text = $"Stains  {stainsDone}/{stainsTotal}";
+            UpdateThirdGoal(binsPending);
+        }
+
+        void UpdateThirdGoal(int binsPending)
+        {
+            if (!dustbinGoalText || !levelManager) return;
+            if (thirdGoalIcon)
+                thirdGoalIcon.sprite=levelManager.HasBin ? RoomSprites.Get(Prop.Bin) :
+                    RoomSprites.Get(levelManager.HasKeepsake ? Sticker.Star : Sticker.Clue);
+            dustbinGoalText.text=levelManager.HasBin ? (binsPending>0 ? "Auto empty" : "Bin ready")
+                : (levelManager.HasKeepsake ? "Found!" : "Keepsake");
         }
 
         private void UpdateStatus(string msg)
@@ -170,11 +282,14 @@ namespace TidyRoom.UI
             if (statusText != null) statusText.text = msg;
         }
 
+        int shownSecond = -1;
         private void UpdateTimer(float secondsRemaining)
         {
-            if (timerText == null) return;
-            int mins = Mathf.FloorToInt(secondsRemaining / 60f);
-            int secs = Mathf.FloorToInt(secondsRemaining % 60f);
+            if (timerText == null || shownSecond == Mathf.CeilToInt(secondsRemaining)) return;
+            shownSecond=Mathf.CeilToInt(secondsRemaining);
+            secondsRemaining=Mathf.Max(0,shownSecond);
+            int mins = (int)secondsRemaining / 60;
+            int secs = (int)secondsRemaining % 60;
             timerText.text = $"{mins:00}:{secs:00}";
         }
     }
