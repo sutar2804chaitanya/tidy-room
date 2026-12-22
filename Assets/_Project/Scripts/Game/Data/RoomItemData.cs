@@ -11,6 +11,7 @@ namespace TidyRoom.Data
         public string displayName;
         public ItemCategory category;
         public Sprite sprite;
+        public Sprite foldedSprite;
         public Color placeholderColor = Color.white;
         public Vector2 startPosition;
         public Vector2 itemSize = new Vector2(1.2f, 1.2f);

@@ -27,6 +27,7 @@ namespace Core.CameraTools
         private float maxOrthoSize = 5.5f;
         private Vector3 lastPanWorld;
         private bool isPanning;
+        private Rect lastSafeArea;
         private int lastScreenW;
         private int lastScreenH;
 
@@ -40,13 +41,11 @@ namespace Core.CameraTools
 
         private void Update()
         {
-            if (Screen.width != lastScreenW || Screen.height != lastScreenH)
+            if (Screen.safeArea != lastSafeArea || Screen.width != lastScreenW || Screen.height != lastScreenH)
             {
                 UpdateAspectFit();
             }
-            HandlePinchZoom();
-            HandleMouseZoom();
-            HandlePan();
+            // The tray shares world space with the room and must stay reachable.
         }
 
         private void UpdateAspectFit()
@@ -54,8 +53,12 @@ namespace Core.CameraTools
             if (Screen.width <= 0 || Screen.height <= 0) return;
             lastScreenW = Screen.width;
             lastScreenH = Screen.height;
-            float aspect = (float)Screen.width / Screen.height;
-            float neededForWidth = (targetPlayWidth * 0.5f) / Mathf.Max(aspect, 0.35f);
+            lastSafeArea = Screen.safeArea;
+            float pixelsPerUnit = Mathf.Max(1f, Mathf.Min(lastSafeArea.width / targetPlayWidth,
+                lastSafeArea.height / (targetPlayWidth * 1920f / 1080f)));
+            float neededForWidth = Screen.height / (2f * pixelsPerUnit);
+            Vector2 offset = (new Vector2(Screen.width, Screen.height) * .5f - lastSafeArea.center) / pixelsPerUnit;
+            transform.position = new Vector3(offset.x, offset.y, transform.position.z);
             float prevMax = maxOrthoSize;
             maxOrthoSize = Mathf.Max(baseOrthoSize, neededForWidth);
             if (Mathf.Approximately(cam.orthographicSize, prevMax) || cam.orthographicSize > maxOrthoSize)

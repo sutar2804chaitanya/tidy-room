@@ -1,0 +1,206 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951904de5747c6b4daf6ab287002c0ac, type: 3}
+  m_Name: Level_10
+  m_EditorClassIdentifier: Assembly-CSharp::TidyRoom.Data.LevelData
+  levelId: level_10_artstudio
+  levelTitle: Art Room
+  number: 10
+  chapterStory: Alex and Elena are making a picture book for the family. Help them set up their workspace.
+  chapterName: Creative
+  difficultyLabel: Easy
+  mechanicTag: Arrange paints
+  characterName: Elena
+  roomType: 6
+  timedModeSeconds: 150
+  coinReward: 95
+  backgroundMessy: {fileID: 21300000, guid: 6619f7134eaa12748bdf230165abea86, type: 3}
+  backgroundClean: {fileID: 21300000, guid: 6619f7134eaa12748bdf230165abea86, type: 3}
+  roomBackgroundColor: {r: 0.99, g: 0.93, b: 0.86, a: 1}
+  clues:
+  - clueId: elena_brushes
+    description: Elena hangs clean paintbrushes on the wall pegboard.
+    targetItemId: brushes
+    preferredZoneId: pegboard
+  zones:
+  - zoneId: easel
+    label: Easel
+    position: {x: -1.3, y: 0.6}
+    size: {x: 1.8, y: 1.8}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    snapRadius: 1.6
+    isDustbin: 0
+    behavior: 0
+    customSlots: []
+  - zoneId: pegboard
+    label: Pegboard
+    position: {x: 1.1, y: 1.4}
+    size: {x: 1.9, y: 1.4}
+    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
+    snapRadius: 1.6
+    isDustbin: 0
+    behavior: 1
+    customSlots: []
+  - zoneId: studio_shelf
+    label: Supply Shelf
+    position: {x: 1.6, y: -0.3}
+    size: {x: 1.7, y: 1.4}
+    placeholderColor: {r: 0, g: 1, b: 1, a: 1}
+    snapRadius: 1.6
+    isDustbin: 0
+    behavior: 1
+    customSlots: []
+  - zoneId: dustbin
+    label: Studio Bin
+    position: {x: -2, y: -1.8}
+    size: {x: 1.1, y: 1.1}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    snapRadius: 1.6
+    isDustbin: 1
+    behavior: 2
+    customSlots: []
+  stains:
+  - stainId: stain_10_0
+    position: {x: -1.2, y: -1.05}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  items:
+  - itemId: canvas
+    displayName: Canvas
+    category: 10
+    sprite: {fileID: 21300000, guid: d8cb93c8312952c4a91bb667937edc37, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0, g: 1, b: 1, a: 1}
+    startPosition: {x: -1.96, y: -1.85}
+    itemSize: {x: 1.05, y: 1}
+    startRotationZ: -22
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - easel
+  - itemId: brushes
+    displayName: Paintbrushes
+    category: 10
+    sprite: {fileID: 21300000, guid: 2568346105d1c8b448295f4706140120, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: -0.98, y: -1.85}
+    itemSize: {x: 0.8, y: 1}
+    startRotationZ: -3
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - pegboard
+    - studio_shelf
+  - itemId: palette
+    displayName: Palette
+    category: 10
+    sprite: {fileID: 21300000, guid: 18e7e6fd175d31d49a5898d022d5ac4c, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+    startPosition: {x: 0, y: -1.85}
+    itemSize: {x: 0.95, y: 0.85}
+    startRotationZ: 16
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - studio_shelf
+    - easel
+  - itemId: paint_jars
+    displayName: Paint Jars
+    category: 10
+    sprite: {fileID: 21300000, guid: 94881cbbc2057b84c98018641269c0b8, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0, b: 1, a: 1}
+    startPosition: {x: 0.98, y: -1.85}
+    itemSize: {x: 0.85, y: 0.85}
+    startRotationZ: -9
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - studio_shelf
+  - itemId: rag_trash
+    displayName: Paint Rag
+    category: 6
+    sprite: {fileID: 21300000, guid: 0fb15f1fec416f04181b882706682dbe, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    startPosition: {x: 1.96, y: -1.85}
+    itemSize: {x: 0.75, y: 0.7}
+    startRotationZ: 10
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - dustbin
+  - itemId: canvas_v1
+    displayName: Spare Canvas
+    category: 10
+    sprite: {fileID: 21300000, guid: d8cb93c8312952c4a91bb667937edc37, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0, g: 1, b: 1, a: 1}
+    startPosition: {x: -1.96, y: -2.47}
+    itemSize: {x: 0.96599996, y: 0.92}
+    startRotationZ: -15
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - easel
+  - itemId: brushes_v1
+    displayName: Spare Paintbrushes
+    category: 10
+    sprite: {fileID: 21300000, guid: 2568346105d1c8b448295f4706140120, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: -0.98, y: -2.47}
+    itemSize: {x: 0.736, y: 0.92}
+    startRotationZ: 4
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - pegboard
+    - studio_shelf
+  - itemId: palette_v1
+    displayName: Spare Palette
+    category: 10
+    sprite: {fileID: 21300000, guid: 18e7e6fd175d31d49a5898d022d5ac4c, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+    startPosition: {x: 0, y: -2.47}
+    itemSize: {x: 0.874, y: 0.78200006}
+    startRotationZ: -21
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - studio_shelf
+    - easel
+  - itemId: elena_badge_10
+    displayName: Gallery Pass
+    category: 5
+    sprite: {fileID: 21300000, guid: 179fb7752cddd1a4eaf404d9d093a1d5, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
+    startPosition: {x: 1.9, y: 2.12}
+    itemSize: {x: 0.55, y: 0.55}
+    startRotationZ: 8
+    allowRotation: 0
+    isHiddenStoryItem: 1
+    storySnippet: Elena's VIP pass from her first solo exhibition!
+    validZoneIds: []

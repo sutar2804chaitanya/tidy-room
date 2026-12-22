@@ -1,0 +1,287 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951904de5747c6b4daf6ab287002c0ac, type: 3}
+  m_Name: Level_13
+  m_EditorClassIdentifier: Assembly-CSharp::TidyRoom.Data.LevelData
+  levelId: level_13_bedroom
+  levelTitle: Luxury Bedroom
+  number: 13
+  chapterStory: Grandpa Gus is growing a welcome garden for the first guests at the new house.
+  chapterName: Dream Home
+  difficultyLabel: Medium
+  mechanicTag: Decorate
+  characterName: Maya
+  roomType: 0
+  timedModeSeconds: 150
+  coinReward: 110
+  backgroundMessy: {fileID: 21300000, guid: da45c391425565d48bbd43522acf8e58, type: 3}
+  backgroundClean: {fileID: 21300000, guid: da45c391425565d48bbd43522acf8e58, type: 3}
+  roomBackgroundColor: {r: 0.97, g: 0.94, b: 0.89, a: 1}
+  clues: []
+  zones:
+  - zoneId: wardrobe
+    label: Wardrobe
+    position: {x: -2.4, y: 0.2}
+    size: {x: 1.5, y: 2.5}
+    placeholderColor: {r: 0.65, g: 0.78, b: 0.95, a: 0.1}
+    snapRadius: 1.6
+    isDustbin: 0
+    behavior: 2
+    customSlots: []
+  - zoneId: bookshelf
+    label: Bookshelf
+    position: {x: 2.48, y: 0.5}
+    size: {x: 1.15, y: 2.2}
+    placeholderColor: {r: 0.92, g: 0.8, b: 0.6, a: 0.08}
+    snapRadius: 1.6
+    isDustbin: 0
+    behavior: 1
+    customSlots:
+    - localOffset: {x: -0.14, y: 0.42}
+      scaleMultiplier: 0.52
+      rotationZ: 0
+      sortingOrder: 4
+    - localOffset: {x: 0.18, y: 0.42}
+      scaleMultiplier: 0.52
+      rotationZ: 0
+      sortingOrder: 5
+    - localOffset: {x: -0.14, y: -0.18}
+      scaleMultiplier: 0.52
+      rotationZ: 0
+      sortingOrder: 6
+    - localOffset: {x: 0.18, y: -0.18}
+      scaleMultiplier: 0.52
+      rotationZ: 0
+      sortingOrder: 7
+    - localOffset: {x: -0.14, y: -0.78}
+      scaleMultiplier: 0.52
+      rotationZ: 0
+      sortingOrder: 8
+    - localOffset: {x: 0.18, y: -0.78}
+      scaleMultiplier: 0.52
+      rotationZ: 0
+      sortingOrder: 9
+  - zoneId: desk_left
+    label: Desk Left
+    position: {x: -0.8, y: 0.3}
+    size: {x: 1.4, y: 1.2}
+    placeholderColor: {r: 0.75, g: 0.9, b: 0.75, a: 0.1}
+    snapRadius: 1.6
+    isDustbin: 0
+    behavior: 0
+    customSlots: []
+  - zoneId: toy_box
+    label: Toy Box
+    position: {x: 1.4, y: -1.3}
+    size: {x: 1.6, y: 1.2}
+    placeholderColor: {r: 0.98, g: 0.82, b: 0.65, a: 0.1}
+    snapRadius: 1.6
+    isDustbin: 0
+    behavior: 2
+    customSlots: []
+  - zoneId: bed
+    label: Bed
+    position: {x: 1.1, y: -0.4}
+    size: {x: 2, y: 1.5}
+    placeholderColor: {r: 0.88, g: 0.78, b: 0.95, a: 0.1}
+    snapRadius: 1.6
+    isDustbin: 0
+    behavior: 0
+    customSlots: []
+  - zoneId: dustbin
+    label: Dustbin
+    position: {x: -2, y: -2}
+    size: {x: 1.1, y: 1.1}
+    placeholderColor: {r: 0.75, g: 0.75, b: 0.78, a: 0.2}
+    snapRadius: 1.6
+    isDustbin: 1
+    behavior: 2
+    customSlots: []
+  stains:
+  - stainId: stain_13_0
+    position: {x: -1.2, y: -1.05}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  - stainId: stain_13_1
+    position: {x: 0, y: -1.5}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  items:
+  - itemId: pillow_0
+    displayName: pillow
+    category: 5
+    sprite: {fileID: 21300000, guid: 6f5e7f0e72204604fb00eae635f5e15e, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: -1.96, y: -1.85}
+    itemSize: {x: 0.95, y: 0.9}
+    startRotationZ: -22
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - bed
+  - itemId: throw_blanket_1
+    displayName: throw blanket
+    category: 0
+    sprite: {fileID: 21300000, guid: 47e4e1aa6f058774ea42fbed9fd721fc, type: 3}
+    foldedSprite: {fileID: 21300000, guid: 95df26e81f8a467429201bfd2a4e3eb9, type: 3}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: -0.98, y: -1.85}
+    itemSize: {x: 0.9, y: 0.95}
+    startRotationZ: -3
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - bed
+  - itemId: shirt_blue_2
+    displayName: shirt blue
+    category: 0
+    sprite: {fileID: 21300000, guid: e8e625a9e021e794892b083809617f65, type: 3}
+    foldedSprite: {fileID: 21300000, guid: 6b7f02035dba5794aba1a8ba10cb56b1, type: 3}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    startPosition: {x: 0, y: -1.85}
+    itemSize: {x: 0.85, y: 0.95}
+    startRotationZ: 16
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - wardrobe
+  - itemId: plushie_3
+    displayName: plushie
+    category: 5
+    sprite: {fileID: 21300000, guid: 6b1f92336da98e04a8848333a5a13e2f, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
+    startPosition: {x: 0.98, y: -1.85}
+    itemSize: {x: 0.8, y: 0.9}
+    startRotationZ: -9
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - bed
+  - itemId: jeans_4
+    displayName: jeans
+    category: 0
+    sprite: {fileID: 21300000, guid: 2c5a6bf227e310e44ad55754ea85c97b, type: 3}
+    foldedSprite: {fileID: 21300000, guid: d1b59435007b2674383b5e02d2a01c90, type: 3}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: 1.96, y: -1.85}
+    itemSize: {x: 0.75, y: 0.9}
+    startRotationZ: 10
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - wardrobe
+  - itemId: pillow_5
+    displayName: pillow
+    category: 5
+    sprite: {fileID: 21300000, guid: 6f5e7f0e72204604fb00eae635f5e15e, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: -1.96, y: -2.47}
+    itemSize: {x: 0.9, y: 0.9}
+    startRotationZ: -15
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - bed
+  - itemId: throw_blanket_6
+    displayName: throw blanket
+    category: 0
+    sprite: {fileID: 21300000, guid: 47e4e1aa6f058774ea42fbed9fd721fc, type: 3}
+    foldedSprite: {fileID: 21300000, guid: 95df26e81f8a467429201bfd2a4e3eb9, type: 3}
+    placeholderColor: {r: 1, g: 0, b: 1, a: 1}
+    startPosition: {x: -0.98, y: -2.47}
+    itemSize: {x: 1, y: 0.8}
+    startRotationZ: 4
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - bed
+  - itemId: shirt_blue_7
+    displayName: shirt blue
+    category: 0
+    sprite: {fileID: 21300000, guid: e8e625a9e021e794892b083809617f65, type: 3}
+    foldedSprite: {fileID: 21300000, guid: 6b7f02035dba5794aba1a8ba10cb56b1, type: 3}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    startPosition: {x: 0, y: -2.47}
+    itemSize: {x: 0.7, y: 0.7}
+    startRotationZ: -21
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - wardrobe
+  - itemId: plushie_8
+    displayName: plushie
+    category: 5
+    sprite: {fileID: 21300000, guid: 6b1f92336da98e04a8848333a5a13e2f, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: 0.98, y: -2.47}
+    itemSize: {x: 0.874, y: 0.828}
+    startRotationZ: -2
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - bed
+  - itemId: jeans_9
+    displayName: jeans
+    category: 0
+    sprite: {fileID: 21300000, guid: 2c5a6bf227e310e44ad55754ea85c97b, type: 3}
+    foldedSprite: {fileID: 21300000, guid: d1b59435007b2674383b5e02d2a01c90, type: 3}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: 1.96, y: -2.47}
+    itemSize: {x: 0.828, y: 0.874}
+    startRotationZ: 17
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - wardrobe
+  - itemId: pillow_10
+    displayName: pillow
+    category: 5
+    sprite: {fileID: 21300000, guid: 6f5e7f0e72204604fb00eae635f5e15e, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    startPosition: {x: -1.96, y: -3.0900002}
+    itemSize: {x: 0.78200006, y: 0.874}
+    startRotationZ: -8
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - bed
+  - itemId: maya_ticket_13
+    displayName: Concert Ticket
+    category: 5
+    sprite: {fileID: 21300000, guid: eac9fdbea538e934abb2638886dc44b1, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
+    startPosition: {x: 1.45, y: 2.12}
+    itemSize: {x: 0.55, y: 0.55}
+    startRotationZ: 8
+    allowRotation: 0
+    isHiddenStoryItem: 1
+    storySnippet: Maya kept a ticket from her first art gallery opening!
+    validZoneIds: []

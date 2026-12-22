@@ -46,7 +46,17 @@ namespace TidyRoom.Gameplay
             }
         }
 
-        private void OnMouseDown()
+        private System.Collections.IEnumerator EmptyMotion()
+        {
+            for (float t = 0; t < 1; t += Time.deltaTime * 3)
+            {
+                transform.rotation = Quaternion.Euler(0, 0, Mathf.Sin(Mathf.PI * t) * 85);
+                yield return null;
+            }
+            transform.rotation = Quaternion.identity;
+        }
+
+        public void Empty()
         {
             if (!NeedsEmptying) return;
 
@@ -56,6 +66,7 @@ namespace TidyRoom.Gameplay
             {
                 dustbinZone.SetHighlight(false);
             }
+            StartCoroutine(EmptyMotion());
             OnEmptied?.Invoke(this);
         }
     }

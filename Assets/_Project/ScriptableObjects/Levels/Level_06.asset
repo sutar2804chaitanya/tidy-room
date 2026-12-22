@@ -1,0 +1,227 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951904de5747c6b4daf6ab287002c0ac, type: 3}
+  m_Name: Level_06
+  m_EditorClassIdentifier: Assembly-CSharp::TidyRoom.Data.LevelData
+  levelId: level_06_bathroom
+  levelTitle: Laundry
+  number: 6
+  chapterStory: The cousins are visiting. Timmy wants the toys and laundry ready before they arrive.
+  chapterName: Busy Family
+  difficultyLabel: Medium
+  mechanicTag: Fold laundry
+  characterName: Nora
+  roomType: 2
+  timedModeSeconds: 150
+  coinReward: 75
+  backgroundMessy: {fileID: 21300000, guid: 7dc503c87a660f3419bab9b6348229d6, type: 3}
+  backgroundClean: {fileID: 21300000, guid: 7dc503c87a660f3419bab9b6348229d6, type: 3}
+  roomBackgroundColor: {r: 0.9, g: 0.96, b: 0.98, a: 1}
+  clues: []
+  zones:
+  - zoneId: basket
+    label: Basket
+    position: {x: -2.3, y: -2}
+    size: {x: 2, y: 1.4}
+    placeholderColor: {r: 0.8, g: 0.85, b: 0.9, a: 0.45}
+    snapRadius: 1.6
+    isDustbin: 0
+    behavior: 2
+    customSlots: []
+  - zoneId: linen_shelf
+    label: Linen shelf
+    position: {x: 1.36, y: 1.15}
+    size: {x: 2, y: 1.4}
+    placeholderColor: {r: 0.8, g: 0.85, b: 0.9, a: 0.45}
+    snapRadius: 1.6
+    isDustbin: 0
+    behavior: 1
+    customSlots: []
+  stains:
+  - stainId: stain_6_0
+    position: {x: -1.2, y: -1.05}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  - stainId: stain_6_1
+    position: {x: 0, y: -1.5}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  items:
+  - itemId: shirt_blue_0
+    displayName: shirt blue
+    category: 0
+    sprite: {fileID: 21300000, guid: e8e625a9e021e794892b083809617f65, type: 3}
+    foldedSprite: {fileID: 21300000, guid: 6b7f02035dba5794aba1a8ba10cb56b1, type: 3}
+    placeholderColor: {r: 0, g: 1, b: 1, a: 1}
+    startPosition: {x: -1.96, y: -1.85}
+    itemSize: {x: 0.95, y: 0.95}
+    startRotationZ: -22
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - basket
+  - itemId: jeans_1
+    displayName: jeans
+    category: 0
+    sprite: {fileID: 21300000, guid: 2c5a6bf227e310e44ad55754ea85c97b, type: 3}
+    foldedSprite: {fileID: 21300000, guid: d1b59435007b2674383b5e02d2a01c90, type: 3}
+    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
+    startPosition: {x: -0.98, y: -1.85}
+    itemSize: {x: 0.75, y: 0.9}
+    startRotationZ: -3
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - basket
+  - itemId: bath_towel_2
+    displayName: bath towel
+    category: 0
+    sprite: {fileID: 21300000, guid: fc88a33d1f49c8b4fae523eb49576792, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0, b: 1, a: 1}
+    startPosition: {x: 0, y: -1.85}
+    itemSize: {x: 0.75, y: 0.9}
+    startRotationZ: 16
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - linen_shelf
+  - itemId: hoodie_3
+    displayName: hoodie
+    category: 0
+    sprite: {fileID: 21300000, guid: 29151743344856c48a3b81bd1776c5d3, type: 3}
+    foldedSprite: {fileID: 21300000, guid: 0c8b0b6e86ebe434c80213c22f4cb4b3, type: 3}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: 0.98, y: -1.85}
+    itemSize: {x: 0.75, y: 0.95}
+    startRotationZ: -9
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - basket
+  - itemId: shirt_blue_4
+    displayName: shirt blue
+    category: 0
+    sprite: {fileID: 21300000, guid: e8e625a9e021e794892b083809617f65, type: 3}
+    foldedSprite: {fileID: 21300000, guid: 6b7f02035dba5794aba1a8ba10cb56b1, type: 3}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: 1.96, y: -1.85}
+    itemSize: {x: 0.75, y: 0.75}
+    startRotationZ: 10
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - basket
+  - itemId: jeans_5
+    displayName: jeans
+    category: 0
+    sprite: {fileID: 21300000, guid: 2c5a6bf227e310e44ad55754ea85c97b, type: 3}
+    foldedSprite: {fileID: 21300000, guid: d1b59435007b2674383b5e02d2a01c90, type: 3}
+    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+    startPosition: {x: -1.96, y: -2.47}
+    itemSize: {x: 0.7, y: 0.7}
+    startRotationZ: -15
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - basket
+  - itemId: bath_towel_6
+    displayName: bath towel
+    category: 0
+    sprite: {fileID: 21300000, guid: fc88a33d1f49c8b4fae523eb49576792, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0, g: 1, b: 1, a: 1}
+    startPosition: {x: -0.98, y: -2.47}
+    itemSize: {x: 0.874, y: 0.874}
+    startRotationZ: 4
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - linen_shelf
+  - itemId: hoodie_7
+    displayName: hoodie
+    category: 0
+    sprite: {fileID: 21300000, guid: 29151743344856c48a3b81bd1776c5d3, type: 3}
+    foldedSprite: {fileID: 21300000, guid: 0c8b0b6e86ebe434c80213c22f4cb4b3, type: 3}
+    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
+    startPosition: {x: 0, y: -2.47}
+    itemSize: {x: 0.69, y: 0.828}
+    startRotationZ: -21
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - basket
+  - itemId: shirt_blue_8
+    displayName: shirt blue
+    category: 0
+    sprite: {fileID: 21300000, guid: e8e625a9e021e794892b083809617f65, type: 3}
+    foldedSprite: {fileID: 21300000, guid: 6b7f02035dba5794aba1a8ba10cb56b1, type: 3}
+    placeholderColor: {r: 1, g: 0, b: 1, a: 1}
+    startPosition: {x: 0.98, y: -2.47}
+    itemSize: {x: 0.69, y: 0.828}
+    startRotationZ: -2
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - basket
+  - itemId: jeans_9
+    displayName: jeans
+    category: 0
+    sprite: {fileID: 21300000, guid: 2c5a6bf227e310e44ad55754ea85c97b, type: 3}
+    foldedSprite: {fileID: 21300000, guid: d1b59435007b2674383b5e02d2a01c90, type: 3}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: 1.96, y: -2.47}
+    itemSize: {x: 0.69, y: 0.874}
+    startRotationZ: 17
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - basket
+  - itemId: bath_towel_10
+    displayName: bath towel
+    category: 0
+    sprite: {fileID: 21300000, guid: fc88a33d1f49c8b4fae523eb49576792, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: -1.96, y: -3.0900002}
+    itemSize: {x: 0.69, y: 0.69}
+    startRotationZ: -8
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - linen_shelf
+  - itemId: nora_postcard_6
+    displayName: Seaside Postcard
+    category: 5
+    sprite: {fileID: 21300000, guid: c195ccc5d495f5f4e83c336e70bc31cb, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
+    startPosition: {x: 1.45, y: 2.12}
+    itemSize: {x: 0.55, y: 0.55}
+    startRotationZ: 8
+    allowRotation: 0
+    isHiddenStoryItem: 1
+    storySnippet: Nora dreams of opening a seaside wellness retreat.
+    validZoneIds: []

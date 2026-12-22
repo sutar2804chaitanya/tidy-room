@@ -10,6 +10,7 @@ namespace TidyRoom.Data
         public bool completed;
         public int bestStars;
         public int bestScore;
+        public float bestFraction;
     }
 
     [Serializable]
@@ -34,6 +35,7 @@ namespace TidyRoom.Data
         public string lastDailyCompletedKey = "";
         public string lastPlayDateKey = "";
         public int dailyStreak = 0;
+        public string weekStart;
         public int weeklyRoomsCompleted = 0;
         public int weeklyItemsCleaned = 0;
         public bool weeklyRoomsMissionClaimed = false;

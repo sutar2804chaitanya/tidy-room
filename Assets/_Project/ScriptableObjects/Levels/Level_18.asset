@@ -1,0 +1,301 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951904de5747c6b4daf6ab287002c0ac, type: 3}
+  m_Name: Level_18
+  m_EditorClassIdentifier: Assembly-CSharp::TidyRoom.Data.LevelData
+  levelId: level_18_kidsroom
+  levelTitle: Pet Room
+  number: 18
+  chapterStory: The neighbours are planning a street party. Help each host get ready.
+  chapterName: Special
+  difficultyLabel: Hard
+  mechanicTag: Sort toys
+  characterName: Timmy
+  roomType: 5
+  timedModeSeconds: 150
+  coinReward: 135
+  backgroundMessy: {fileID: 21300000, guid: 0111e833238e7744aa110b6a300d9a37, type: 3}
+  backgroundClean: {fileID: 21300000, guid: 0111e833238e7744aa110b6a300d9a37, type: 3}
+  roomBackgroundColor: {r: 0.99, g: 0.95, b: 0.92, a: 1}
+  clues: []
+  zones:
+  - zoneId: block_cubby
+    label: Block Cubby
+    position: {x: -0.96, y: -0.56}
+    size: {x: 1.7, y: 1.4}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 2
+    customSlots: []
+  - zoneId: toy_box
+    label: Toy Box
+    position: {x: 0.74, y: -0.51}
+    size: {x: 1.7, y: 1.4}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 2
+    customSlots: []
+  - zoneId: story_shelf
+    label: Story Shelf
+    position: {x: 1.92, y: 1.28}
+    size: {x: 1.8, y: 1.3}
+    placeholderColor: {r: 1, g: 0, b: 1, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 1
+    customSlots: []
+  - zoneId: clothes_basket
+    label: Clothes Basket
+    position: {x: 1.65, y: -0.55}
+    size: {x: 1.7, y: 1.3}
+    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 2
+    customSlots: []
+  - zoneId: dustbin
+    label: Trash Bin
+    position: {x: 1.9, y: -1.8}
+    size: {x: 1.1, y: 1.1}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    snapRadius: 1.408
+    isDustbin: 1
+    behavior: 2
+    customSlots: []
+  stains:
+  - stainId: stain_18_0
+    position: {x: -1.2, y: -1.05}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  - stainId: stain_18_1
+    position: {x: 0, y: -1.5}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  - stainId: stain_18_2
+    position: {x: 1.2, y: -1.05}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  items:
+  - itemId: biscuit_0
+    displayName: biscuit
+    category: 5
+    sprite: {fileID: 21300000, guid: 8cb09d3e8ae770542a61a1174c2de1cb, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: -1.96, y: -1.85}
+    itemSize: {x: 0.9, y: 0.9}
+    startRotationZ: -22
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - block_cubby
+  - itemId: pet_brush_1
+    displayName: pet brush
+    category: 5
+    sprite: {fileID: 21300000, guid: 99e5a0727f1d5ab468db57714f0afbbc, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
+    startPosition: {x: -0.98, y: -1.85}
+    itemSize: {x: 0.95, y: 0.95}
+    startRotationZ: -3
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - toy_box
+  - itemId: yarn_2
+    displayName: yarn
+    category: 5
+    sprite: {fileID: 21300000, guid: e1ad98b6a142b1e4e809e36a6f6dacee, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    startPosition: {x: 0, y: -1.85}
+    itemSize: {x: 0.85, y: 0.95}
+    startRotationZ: 16
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - toy_box
+  - itemId: bowl_3
+    displayName: bowl
+    category: 5
+    sprite: {fileID: 21300000, guid: 043dc96a1f89bd34583b9c9bdbe13c42, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: 0.98, y: -1.85}
+    itemSize: {x: 0.95, y: 0.9}
+    startRotationZ: -9
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - block_cubby
+  - itemId: biscuit_4
+    displayName: biscuit
+    category: 5
+    sprite: {fileID: 21300000, guid: 8cb09d3e8ae770542a61a1174c2de1cb, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+    startPosition: {x: 1.96, y: -1.85}
+    itemSize: {x: 0.7, y: 0.7}
+    startRotationZ: 10
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - block_cubby
+  - itemId: pet_brush_5
+    displayName: pet brush
+    category: 5
+    sprite: {fileID: 21300000, guid: 99e5a0727f1d5ab468db57714f0afbbc, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: -1.96, y: -2.47}
+    itemSize: {x: 0.828, y: 0.828}
+    startRotationZ: -15
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - toy_box
+  - itemId: yarn_6
+    displayName: yarn
+    category: 5
+    sprite: {fileID: 21300000, guid: e1ad98b6a142b1e4e809e36a6f6dacee, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
+    startPosition: {x: -0.98, y: -2.47}
+    itemSize: {x: 0.874, y: 0.874}
+    startRotationZ: 4
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - toy_box
+  - itemId: bowl_7
+    displayName: bowl
+    category: 5
+    sprite: {fileID: 21300000, guid: 043dc96a1f89bd34583b9c9bdbe13c42, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    startPosition: {x: 0, y: -2.47}
+    itemSize: {x: 0.78200006, y: 0.874}
+    startRotationZ: -21
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - block_cubby
+  - itemId: biscuit_8
+    displayName: biscuit
+    category: 5
+    sprite: {fileID: 21300000, guid: 8cb09d3e8ae770542a61a1174c2de1cb, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: 0.98, y: -2.47}
+    itemSize: {x: 0.874, y: 0.828}
+    startRotationZ: -2
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - block_cubby
+  - itemId: pet_brush_9
+    displayName: pet brush
+    category: 5
+    sprite: {fileID: 21300000, guid: 99e5a0727f1d5ab468db57714f0afbbc, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+    startPosition: {x: 1.96, y: -2.47}
+    itemSize: {x: 0.644, y: 0.644}
+    startRotationZ: 17
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - toy_box
+  - itemId: yarn_10
+    displayName: yarn
+    category: 5
+    sprite: {fileID: 21300000, guid: e1ad98b6a142b1e4e809e36a6f6dacee, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: -1.96, y: -3.0900002}
+    itemSize: {x: 0.828, y: 0.828}
+    startRotationZ: -8
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - toy_box
+  - itemId: bowl_11
+    displayName: bowl
+    category: 5
+    sprite: {fileID: 21300000, guid: 043dc96a1f89bd34583b9c9bdbe13c42, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
+    startPosition: {x: -0.98, y: -3.0900002}
+    itemSize: {x: 0.874, y: 0.874}
+    startRotationZ: 11
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - block_cubby
+  - itemId: biscuit_12
+    displayName: biscuit
+    category: 5
+    sprite: {fileID: 21300000, guid: 8cb09d3e8ae770542a61a1174c2de1cb, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    startPosition: {x: 0, y: -3.0900002}
+    itemSize: {x: 0.78200006, y: 0.874}
+    startRotationZ: -14
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - block_cubby
+  - itemId: pet_brush_13
+    displayName: pet brush
+    category: 5
+    sprite: {fileID: 21300000, guid: 99e5a0727f1d5ab468db57714f0afbbc, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: 0.98, y: -3.0900002}
+    itemSize: {x: 0.874, y: 0.828}
+    startRotationZ: 5
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - toy_box
+  - itemId: timmy_drawing_18
+    displayName: Crayon Rocket
+    category: 5
+    sprite: {fileID: 21300000, guid: c195ccc5d495f5f4e83c336e70bc31cb, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
+    startPosition: {x: 1, y: 2.12}
+    itemSize: {x: 0.55, y: 0.55}
+    startRotationZ: 8
+    allowRotation: 0
+    isHiddenStoryItem: 1
+    storySnippet: Timmy drew a rocket ship for his whole family!
+    validZoneIds: []

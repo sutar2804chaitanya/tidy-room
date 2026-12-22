@@ -57,8 +57,41 @@ namespace TidyRoom.UI
             }
         }
 
+        Texture2D before,after;
+        void OnDestroy()
+        {
+            if(before) Destroy(before);
+            if(after) Destroy(after);
+        }
+
         private void ShowResults(LevelScoreResult result)
         {
+            if(levelManager.currentLevel && beforeAfterSlider && panelRoot)
+            {
+                int n=levelManager.currentLevel.number;
+                before=RoomPhotos.Read(n,false);
+                after=RoomPhotos.Read(n,true);
+                if(before && after)
+                {
+                    var img=new GameObject("Comparison",typeof(RectTransform),typeof(RawImage)).GetComponent<RawImage>();
+                    img.transform.SetParent(panelRoot.transform,false);
+                    img.rectTransform.sizeDelta=new Vector2(219,292);
+                    img.rectTransform.anchoredPosition=new Vector2(222,168);
+                    img.texture=before;
+                    var mask=new GameObject("Reveal",typeof(RectTransform),typeof(RectMask2D)).GetComponent<RectTransform>();
+                    mask.SetParent(img.transform,false);
+                    mask.anchorMin=Vector2.zero;
+                    mask.anchorMax=Vector2.one;
+                    mask.sizeDelta=Vector2.zero;
+                    var clean=new GameObject("After",typeof(RectTransform),typeof(RawImage)).GetComponent<RawImage>();
+                    clean.transform.SetParent(mask,false);
+                    clean.texture=after;
+                    clean.rectTransform.anchorMin=clean.rectTransform.anchorMax=clean.rectTransform.pivot=new Vector2(0,.5f);
+                    clean.rectTransform.sizeDelta=img.rectTransform.sizeDelta;
+                    clean.rectTransform.anchoredPosition=Vector2.zero;
+                    beforeAfterSlider.onValueChanged.AddListener(v=>mask.anchorMax=new Vector2(v,1));
+                }
+            }
             if (panelRoot != null)
             {
                 panelRoot.SetActive(true);
@@ -66,8 +99,8 @@ namespace TidyRoom.UI
                 if (cg != null) StartCoroutine(JuiceEffects.FadeCanvasGroup(cg, 0f, 1f, 0.25f));
             }
 
-            bool hasNext = GetNextLevel() != null;
-            if (titleText != null) titleText.text = hasNext ? "Congratulations!" : "All rooms tidy!";
+            bool hasNext = !LevelSessionContext.IsDailyChallenge && GetNextLevel() != null;
+            if (titleText != null) titleText.text = LevelSessionContext.IsDailyChallenge ? "Daily Tidy!" : hasNext ? "Congratulations!" : "All rooms tidy!";
 
             if (beforeAfterSlider != null)
             {
@@ -86,7 +119,7 @@ namespace TidyRoom.UI
                 if (lbl != null) lbl.text = "Replay";
             }
 
-            int coins = levelManager != null && levelManager.currentLevel != null ? levelManager.currentLevel.coinReward : 50;
+            int coins = levelManager != null && levelManager.currentLevel != null ? levelManager.AwardedCoins : 50;
             if (scoreBreakdownText != null)
             {
                 scoreBreakdownText.text =
@@ -148,6 +181,8 @@ namespace TidyRoom.UI
             if (coinsEarnedText != null) coinsEarnedText.text = "";
             if (nextLevelButton != null) nextLevelButton.gameObject.SetActive(false);
             if (beforeAfterSlider != null) beforeAfterSlider.gameObject.SetActive(false);
+            panelRoot.transform.Find("BeforeAfterLabel")?.gameObject.SetActive(false);
+            if(scoreBreakdownText) scoreBreakdownText.rectTransform.anchoredPosition=new Vector2(0,160);
 
             if (replayButton != null)
             {

@@ -5,7 +5,7 @@ using UnityEngine;
 namespace TidyRoom.UI
 {
     /// <summary>
-    /// Cute animated cat mascot badge that reacts to player placements,
+    /// Animated teddy badge that reacts to player placements,
     /// rejects, dustbin emptying, and level wins.
     /// </summary>
     public class CatMascotController : MonoBehaviour
@@ -15,15 +15,22 @@ namespace TidyRoom.UI
         [SerializeField] private RectTransform mascotRoot;
         [SerializeField] private TMP_Text speechText;
 
+        [SerializeField] private UnityEngine.UI.RawImage portrait;
         private Coroutine bounceRoutine;
+
+        public void Expression(int index)
+        {
+            if (portrait) portrait.uvRect = new Rect(index % 2 * .5f, index < 2 ? .5f : 0, .5f, .5f);
+        }
 
         private void Awake()
         {
             Instance = this;
         }
 
-        public void React(string message)
+        public void React(string message, int expression = 1)
         {
+            Expression(expression);
             if (speechText != null) speechText.text = message;
             if (mascotRoot == null || !gameObject.activeInHierarchy) return;
             if (bounceRoutine != null) StopCoroutine(bounceRoutine);
@@ -37,7 +44,7 @@ namespace TidyRoom.UI
             while (t < 1f)
             {
                 t += Time.unscaledDeltaTime * 5f;
-                float s = 1f + Mathf.Sin(t * Mathf.PI) * 0.25f;
+                float s = 1f + Mathf.Sin(t * Mathf.PI) * 0.09f;
                 mascotRoot.localScale = baseScale * s;
                 yield return null;
             }

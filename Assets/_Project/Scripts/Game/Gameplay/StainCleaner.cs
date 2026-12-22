@@ -92,11 +92,11 @@ namespace TidyRoom.Gameplay
                 outlineRing.localScale = Vector3.one * pulse;
             }
 
-            if (!Input.GetMouseButton(0)) return;
+            if (Core.DragDrop.DraggableItem2D.InputLocked || Core.CameraTools.CameraController2D.IsDraggingItem || (Input.touchCount==0 && !Input.GetMouseButton(0))) return;
             if (mainCamera == null) mainCamera = Camera.main;
             if (mainCamera == null || stainCollider == null) return;
 
-            Vector3 screenPos = Input.mousePosition;
+            Vector3 screenPos = Input.touchCount>0 ? (Vector3)Input.GetTouch(0).position : Input.mousePosition;
             screenPos.z = Mathf.Abs(mainCamera.transform.position.z - transform.position.z);
             Vector2 worldPos = mainCamera.ScreenToWorldPoint(screenPos);
 

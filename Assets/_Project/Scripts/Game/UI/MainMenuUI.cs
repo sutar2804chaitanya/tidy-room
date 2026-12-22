@@ -4,6 +4,7 @@ using TidyRoom.Gameplay;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using static TidyRoom.UI.RoomArt;
 
 namespace TidyRoom.UI
 {
@@ -29,9 +30,32 @@ namespace TidyRoom.UI
         [SerializeField] private Toggle hintsToggle;
         [SerializeField] private Toggle notificationsToggle;
 
+        [SerializeField] private LevelSelectUI rooms;
+        [SerializeField] private Texture2D teddy;
+        GameObject missions;
         private void Start()
         {
             RefreshUI();
+            var pm=ProgressionManager.Instance;
+            var level=rooms.Current;
+            var frame=Pic(transform,"round",0,110,678,564,Cream);
+            var inset=Pic(frame.transform,"round",0,47,626,405,Color.white);
+            inset.gameObject.AddComponent<RectMask2D>();
+            var preview=Pic(inset.transform,"photo",0,0,626,950,Color.white);
+            preview.sprite=level.backgroundClean;
+            int done=Mathf.RoundToInt(pm.BestFraction(level.levelId)*100);
+            Text(frame.transform,$"{level.levelTitle}    Best {done}%",0,-215,630,80,35,Ink);
+            var bear=new GameObject("Teddy",typeof(RectTransform),typeof(RawImage)).GetComponent<RawImage>();
+            bear.transform.SetParent(frame.transform,false);
+            bear.rectTransform.sizeDelta=new Vector2(228,228);
+            bear.rectTransform.anchoredPosition=new Vector2(-306,-115);
+            bear.texture=teddy;
+            bear.uvRect=new Rect(.5f,.5f,.5f,.5f);
+            transform.Find("PlayButton").GetComponentInChildren<TMP_Text>().text=$"PLAY    {rooms.Rooms.IndexOf(level)+1}";
+            transform.Find("BottomNavBar/NavHomeBtn").GetComponent<Button>().onClick.AddListener(OpenMissions);
+            if(LevelSessionContext.SelectedLevel!=null && !LevelSessionContext.IsDailyChallenge)
+                rooms.gameObject.SetActive(true);
+            LevelSessionContext.SetLevel(null);
 
             if (ProgressionManager.Instance != null)
             {
@@ -79,7 +103,7 @@ namespace TidyRoom.UI
 
             if (coinsText != null)
             {
-                coinsText.text = $"{ProgressionManager.Instance.Data.coins}";
+                coinsText.text = $"{ProgressionManager.Instance.Data.coins} coins";
             }
 
             if (starsText != null)
@@ -110,6 +134,45 @@ namespace TidyRoom.UI
                 {
                     bool doneToday = ProgressionManager.Instance.IsDailyCompleted(mgr.GetTodaysChallengeKey());
                     dailyStatusText.text = doneToday ? "Done for today" : $"Daily: +{mgr.BonusCoinReward} Coins";
+                }
+            }
+        }
+
+        void OpenMissions()
+        {
+            var pm=ProgressionManager.Instance;
+            pm.RefreshCalendar();
+            var d=pm.Data;
+            if(missions) Destroy(missions);
+            var bg=Pic(transform.parent,"round",0,0,3200,3200,new Color(.16f,.08f,.22f,.74f));
+            missions=bg.gameObject;
+            bg.raycastTarget=true;
+            Pic(bg.transform,"round",0,0,890,820,Cream);
+            Text(bg.transform,"Weekly Missions",0,285,820,90,52,Ink);
+            void ActionRow(string title,int y,UnityEngine.Events.UnityAction action)
+            {
+                var row=Pic(bg.transform,"round",0,y,720,118,Green);
+                row.raycastTarget=true;
+                row.gameObject.AddComponent<Button>().onClick.AddListener(action);
+                Text(row.transform,title,0,0,676,100,32,Color.white);
+            }
+            ActionRow(d.weeklyRoomsMissionClaimed?"Rooms reward claimed":$"Finish 5 rooms     {d.weeklyRoomsCompleted}/5",100,()=>{pm.ClaimWeeklyRoomsMission();RefreshUI();OpenMissions();});
+            ActionRow(d.weeklyItemsMissionClaimed?"Cleaning reward claimed":$"Clean 20 items     {d.weeklyItemsCleaned}/20",-60,()=>{pm.ClaimWeeklyItemsMission();RefreshUI();OpenMissions();});
+            ActionRow("Back",-263,()=>Destroy(missions));
+        }
+
+        void Update()
+        {
+            if(!Input.GetKeyDown(KeyCode.Escape)) return;
+            var intro=rooms.transform.Find("Intro");
+            if(intro && intro.gameObject.activeInHierarchy) { Destroy(intro.gameObject); return; }
+            for(int i=transform.parent.childCount-1;i>=0;i--)
+            {
+                var other=transform.parent.GetChild(i);
+                if(other!=transform && other.gameObject.activeSelf)
+                {
+                    other.gameObject.SetActive(false);
+                    return;
                 }
             }
         }

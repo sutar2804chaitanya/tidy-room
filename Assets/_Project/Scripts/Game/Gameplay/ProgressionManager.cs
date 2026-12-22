@@ -29,11 +29,20 @@ namespace TidyRoom.Gameplay
             DontDestroyOnLoad(gameObject);
             Application.targetFrameRate = 60;
             LoadProgress();
-            CheckAndUpdateDailyStreak();
+            RefreshCalendar();
         }
 
-        private void CheckAndUpdateDailyStreak()
+        public void RefreshCalendar()
         {
+            var date = System.DateTime.Today;
+            string monday = date.AddDays(-(((int)date.DayOfWeek + 6) % 7)).ToString("yyyyMMdd");
+            if (Data.weekStart != monday)
+            {
+                Data.weekStart = monday;
+                Data.weeklyRoomsCompleted = Data.weeklyItemsCleaned = 0;
+                Data.weeklyItemsMissionClaimed = Data.weeklyRoomsMissionClaimed = false;
+                SaveProgress();
+            }
             string today = System.DateTime.Today.ToString("yyyyMMdd");
             if (Data.lastPlayDateKey == today) return;
 
@@ -55,6 +64,7 @@ namespace TidyRoom.Gameplay
 
         public void IncrementWeeklyItemsCleaned(int amount = 1)
         {
+            RefreshCalendar();
             Data.weeklyItemsCleaned += amount;
             SaveProgress();
         }
@@ -79,6 +89,9 @@ namespace TidyRoom.Gameplay
 
         public void LoadProgress()
         {
+            #if UNITY_EDITOR
+            if (Application.isBatchMode) { Data = new PlayerSaveData(); return; }
+#endif
             Data = SaveManager.Load<PlayerSaveData>(SaveFileName);
             SyncAudioSettings();
         }
@@ -99,7 +112,29 @@ namespace TidyRoom.Gameplay
 
         public void SaveProgress()
         {
+            #if UNITY_EDITOR
+            if (Application.isBatchMode) return;
+#endif
             SaveManager.Save(Data, SaveFileName);
+        }
+
+        public void RecordAttempt(string id, float fraction)
+        {
+            var entry=Data.levelProgress.Find(p=>p.levelId==id);
+            if(entry==null)
+            {
+                entry=new LevelProgressEntry{levelId=id};
+                Data.levelProgress.Add(entry);
+            }
+            if(entry.completed || fraction<=entry.bestFraction) return;
+            entry.bestFraction=fraction;
+            SaveProgress();
+        }
+
+        public float BestFraction(string id)
+        {
+            var entry=Data.levelProgress.Find(p=>p.levelId==id);
+            return entry==null?0:entry.completed?1:entry.bestFraction;
         }
 
         public void RecordLevelComplete(string levelId, int stars, int score, int coinReward)
@@ -116,6 +151,7 @@ namespace TidyRoom.Gameplay
             if (score > entry.bestScore) entry.bestScore = score;
 
             Data.coins += coinReward;
+            RefreshCalendar();
             Data.weeklyRoomsCompleted++;
             SaveProgress();
         }

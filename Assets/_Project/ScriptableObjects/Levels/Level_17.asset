@@ -1,0 +1,301 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951904de5747c6b4daf6ab287002c0ac, type: 3}
+  m_Name: Level_17
+  m_EditorClassIdentifier: Assembly-CSharp::TidyRoom.Data.LevelData
+  levelId: level_17_kitchen
+  levelTitle: "Caf\xE9"
+  number: 17
+  chapterStory: The neighbours are planning a street party. Help each host get ready.
+  chapterName: Special
+  difficultyLabel: Hard
+  mechanicTag: Serve in order
+  characterName: Chef Leo
+  roomType: 1
+  timedModeSeconds: 150
+  coinReward: 130
+  backgroundMessy: {fileID: 21300000, guid: 0796ed603d6eb6140bdc8b4ebdf72fab, type: 3}
+  backgroundClean: {fileID: 21300000, guid: 0796ed603d6eb6140bdc8b4ebdf72fab, type: 3}
+  roomBackgroundColor: {r: 0.95, g: 0.97, b: 0.92, a: 1}
+  clues: []
+  zones:
+  - zoneId: dish_rack
+    label: Dish Rack
+    position: {x: -1.26, y: -0.42}
+    size: {x: 1.8, y: 1.4}
+    placeholderColor: {r: 0, g: 1, b: 1, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 1
+    customSlots: []
+  - zoneId: pantry
+    label: Pantry
+    position: {x: 0.08, y: 1.28}
+    size: {x: 1.8, y: 1.5}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 1
+    customSlots: []
+  - zoneId: stove_counter
+    label: Stove
+    position: {x: -1.42, y: -0.25}
+    size: {x: 1.8, y: 1.3}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 0
+    customSlots: []
+  - zoneId: fridge
+    label: Fridge
+    position: {x: 2.32, y: -0.5}
+    size: {x: 1.6, y: 1.8}
+    placeholderColor: {r: 0, g: 1, b: 1, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 2
+    customSlots: []
+  - zoneId: dustbin
+    label: Compost
+    position: {x: -2, y: -1.9}
+    size: {x: 1.1, y: 1.1}
+    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
+    snapRadius: 1.408
+    isDustbin: 1
+    behavior: 2
+    customSlots: []
+  stains:
+  - stainId: stain_17_0
+    position: {x: -1.2, y: -1.05}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  - stainId: stain_17_1
+    position: {x: 0, y: -1.5}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  - stainId: stain_17_2
+    position: {x: 1.2, y: -1.05}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  items:
+  - itemId: cupcake_0
+    displayName: cupcake
+    category: 5
+    sprite: {fileID: 21300000, guid: 1198584954d495b4a82dff3727ffbc6d, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+    startPosition: {x: -1.96, y: -1.85}
+    itemSize: {x: 0.95, y: 0.95}
+    startRotationZ: -22
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - dish_rack
+  - itemId: coffee_1
+    displayName: coffee
+    category: 5
+    sprite: {fileID: 21300000, guid: 931973b8f82966d4e8a3d53519293883, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    startPosition: {x: -0.98, y: -1.85}
+    itemSize: {x: 0.8, y: 0.95}
+    startRotationZ: -3
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - stove_counter
+  - itemId: tongs_2
+    displayName: tongs
+    category: 5
+    sprite: {fileID: 21300000, guid: e02f651e1c5384849ba53ea8ddb2ef69, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    startPosition: {x: 0, y: -1.85}
+    itemSize: {x: 0.75, y: 0.85}
+    startRotationZ: 16
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - pantry
+  - itemId: teapot_3
+    displayName: teapot
+    category: 5
+    sprite: {fileID: 21300000, guid: 5d6ea8c80d46d1d4d9ae1c2bae7988c5, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: 0.98, y: -1.85}
+    itemSize: {x: 0.85, y: 0.95}
+    startRotationZ: -9
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - pantry
+  - itemId: cupcake_4
+    displayName: cupcake
+    category: 5
+    sprite: {fileID: 21300000, guid: 1198584954d495b4a82dff3727ffbc6d, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+    startPosition: {x: 1.96, y: -1.85}
+    itemSize: {x: 0.8, y: 1}
+    startRotationZ: 10
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - dish_rack
+  - itemId: coffee_5
+    displayName: coffee
+    category: 5
+    sprite: {fileID: 21300000, guid: 931973b8f82966d4e8a3d53519293883, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: -1.96, y: -2.47}
+    itemSize: {x: 0.75, y: 0.75}
+    startRotationZ: -15
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - stove_counter
+  - itemId: tongs_6
+    displayName: tongs
+    category: 5
+    sprite: {fileID: 21300000, guid: e02f651e1c5384849ba53ea8ddb2ef69, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+    startPosition: {x: -0.98, y: -2.47}
+    itemSize: {x: 0.874, y: 0.874}
+    startRotationZ: 4
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - pantry
+  - itemId: teapot_7
+    displayName: teapot
+    category: 5
+    sprite: {fileID: 21300000, guid: 5d6ea8c80d46d1d4d9ae1c2bae7988c5, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    startPosition: {x: 0, y: -2.47}
+    itemSize: {x: 0.736, y: 0.874}
+    startRotationZ: -21
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - pantry
+  - itemId: cupcake_8
+    displayName: cupcake
+    category: 5
+    sprite: {fileID: 21300000, guid: 1198584954d495b4a82dff3727ffbc6d, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    startPosition: {x: 0.98, y: -2.47}
+    itemSize: {x: 0.69, y: 0.78200006}
+    startRotationZ: -2
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - dish_rack
+  - itemId: coffee_9
+    displayName: coffee
+    category: 5
+    sprite: {fileID: 21300000, guid: 931973b8f82966d4e8a3d53519293883, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: 1.96, y: -2.47}
+    itemSize: {x: 0.78200006, y: 0.874}
+    startRotationZ: 17
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - stove_counter
+  - itemId: tongs_10
+    displayName: tongs
+    category: 5
+    sprite: {fileID: 21300000, guid: e02f651e1c5384849ba53ea8ddb2ef69, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+    startPosition: {x: -1.96, y: -3.0900002}
+    itemSize: {x: 0.736, y: 0.92}
+    startRotationZ: -8
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - pantry
+  - itemId: teapot_11
+    displayName: teapot
+    category: 5
+    sprite: {fileID: 21300000, guid: 5d6ea8c80d46d1d4d9ae1c2bae7988c5, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: -0.98, y: -3.0900002}
+    itemSize: {x: 0.69, y: 0.69}
+    startRotationZ: 11
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - pantry
+  - itemId: cupcake_12
+    displayName: cupcake
+    category: 5
+    sprite: {fileID: 21300000, guid: 1198584954d495b4a82dff3727ffbc6d, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
+    startPosition: {x: 0, y: -3.0900002}
+    itemSize: {x: 0.874, y: 0.874}
+    startRotationZ: -14
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - dish_rack
+  - itemId: coffee_13
+    displayName: coffee
+    category: 5
+    sprite: {fileID: 21300000, guid: 931973b8f82966d4e8a3d53519293883, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    startPosition: {x: 0.98, y: -3.0900002}
+    itemSize: {x: 0.736, y: 0.874}
+    startRotationZ: 5
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - stove_counter
+  - itemId: leo_recipe_17
+    displayName: Grandma's Recipe
+    category: 5
+    sprite: {fileID: 21300000, guid: 2f931fc2bf3b7984c9031ddf119832ec, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
+    startPosition: {x: 1, y: 2.12}
+    itemSize: {x: 0.55, y: 0.55}
+    startRotationZ: 8
+    allowRotation: 0
+    isHiddenStoryItem: 1
+    storySnippet: Leo's secret soup recipe has a handwritten note from his grandma.
+    validZoneIds: []

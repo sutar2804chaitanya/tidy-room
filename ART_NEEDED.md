@@ -1,29 +1,29 @@
-# Art Assets Status & Optional Upgrades
+﻿# V2 art production notes
 
-## Already Included in `Assets/_Project/Art/`
-- **Splash / Home Illustration:** `Assets/_Project/Art/UI/splash_bg.jpg` (1080×1920-ready 9:16 cartoon art)
-- **8 Room Backgrounds:** `Assets/_Project/Art/Rooms/room_*.jpg` (Bedroom, Kitchen, Bathroom, Living Room, Office, Kids' Room, Art Studio, Greenhouse)
-- **48 Sliced Transparent Item Sprites:** `Assets/_Project/Art/Items/*.png` (household objects, dustbin, hand pointer)
-- **Procedural Sprites:** Organic stain splats (`GetStainSprite`) and 4-point sparkles (`GetSparkleSprite`) in `PlaceholderSpriteFactory.cs`
+The icon master is in Assets/_Project/Art/UI/TidyIcon.png. The 16 new backgrounds are frames of Assets/_Project/Art/Sheets/rooms_v2.png. The individual chapter PNGs are small and show softness on phones. Replace each at 1080 by 1920 before final art approval. Keep the same filenames and composition so room targets stay aligned. The bathroom and Dream Room have dedicated new paintings. TeddyFaces.png holds the four mascot expressions. The props_v2 atlas contains folded clothing and new café, pet and mystery props. Photos in the album are captured during gameplay.
 
----
+## Background prompts
 
-## Optional Production Art Upgrades (For Store Polish)
-If you want even richer variety beyond the included art, here are the recommended replacement/extra assets:
+Use this prefix with each line below. Original portrait mobile game room illustration, 1080 by 1920, warm afternoon light, pastel painted wood, fine cocoa outlines, gently rounded furniture, perspective facing the corner, empty shelves for interactive props, clear upper and lower fifths for UI, no people, lettering, interface or loose items. Match the existing chapter frame.
 
-| Filename | Size (px) | Prompt / Description |
-|---|---|---|
-| `Assets/_Project/Art/Rooms/room_bedroom_messy.png` | `1080x1920` | 2D cartoon bedroom matching `room_bedroom.jpg` with extra scuffed floor marks and wrinkled sheets for Before/After contrast. |
-| `Assets/_Project/Art/Rooms/room_kitchen_messy.png` | `1080x1920` | 2D cartoon kitchen matching `room_kitchen.jpg` with cabinet doors slightly ajar and flour dust on counter. |
-| `Assets/_Project/Art/UI/btn_glossy_green.png` | `512x160` (9-slice) | Bright glossy rounded cartoon button in emerald green with white top highlight and dark green bottom bevel, transparent background. |
-| `Assets/_Project/Art/UI/panel_wood_frame.png` | `512x512` (9-slice) | Cozy rounded cartoon UI card frame in warm cream with thick golden-brown border, transparent background. |
-| `Assets/_Project/Art/UI/icon_star_gold.png` | `256x256` | Glossy 2D cartoon golden 5-point star with thick brown outline and sparkle highlight, transparent background. |
-| `Assets/_Project/Art/UI/icon_coin_gold.png` | `256x256` | Glossy 2D cartoon gold coin with embossed star, thick outline, transparent background. |
-| `Assets/_Project/Art/Items/stain_coffee.png` | `256x256` | 2D cartoon brown coffee spill puddle with thick outline and glossy shine, transparent background. |
-| `Assets/_Project/Art/UI/cat_mascot.png` | `512x512` | Cute 2D cartoon calico cat mascot head icon, thick warm-brown outline, big sparkling eyes, happy smile, pastel cozy style, transparent background. *(HTTP 429 quota exhausted; currently using `plushie.png`.)* |
-| `Assets/_Project/Art/UI/cat_mascot_happy.png` | `512x512` | Same calico cat mascot cheering with paws up and sparkles, transparent background. |
-| `Assets/_Project/Art/UI/cat_mascot_puzzled.png` | `512x512` | Same calico cat mascot tilting head curiously with a small question mark, transparent background. |
-| `Assets/_Project/Art/UI/cat_mascot_sad.png` | `512x512` | Same calico cat mascot with drooping ears and gentle sad face for Time's Up, transparent background. |
-| `Assets/_Project/Art/Containers/wardrobe_open.png` | `512x768` | 2D cartoon wooden wardrobe with doors open showing hanging rod inside, thick warm-brown outline, transparent background. |
-| `Assets/_Project/Art/Containers/fridge_open.png` | `512x768` | 2D cartoon cream retro fridge with door open showing shelves inside, transparent background. |
-| `Assets/_Project/Art/Fonts/Fredoka-Bold.ttf` | TTF (OFL) | Free rounded Google Font (`Fredoka` or `Baloo 2`, OFL license) imported as TMP Font Asset for outlined white-on-purple casual headings. |
+- 06 Mint laundry room, washer and wicker hamper left, two open shelves right.
+- 07 Family kitchen after breakfast, tall refrigerator right, stove centre, pantry left.
+- 08 Playroom with pastel cubbies, a toy basket to the right and a rainbow rug.
+- 11 High oak library, empty shelves on left and brass reading lamp at right.
+- 12 Craft room with easel left, pegboard right, pale wood workbench.
+- 13 Rose bedroom, wardrobe left, canopied double bed right.
+- 14 Walled flower garden with green potting bench right and terracotta pots below.
+- 15 Balcony above town with a striped deck chair and hanging planters.
+- 16 Guest suite with cream wardrobe left and sage quilt on the right.
+- 17 Pink neighbourhood café with pastry counter left and rounded fridge right.
+- 18 Pet corner, paw-print cubbies, scratching post and peach pet bed.
+- 19 Beach house with ocean window, blue sofa and low coffee table.
+- 20 Classroom, chalkboard, teacher desk left and student cubbies right.
+- 21 Twilight mystery attic with a telescope, old chests, easel and wall shelves.
+- 22 Old washroom, vanity in centre, towel rail right. Supply a restored counterpart with intact walls in identical framing.
+- 23 Family lounge, timber shelving left, sofa right, coffee table below.
+
+## Other art still needed
+
+- Hidden keepsakes reuse existing sprites. Draw 24 distinct family mementos including a concert stub, ribbon, seashell, locket and dried flower, transparent PNGs, bold silhouettes.
+- Draw matching open and closed views of wardrobes, baskets, fridge and bin with identical pivots, no background.

@@ -50,6 +50,9 @@ namespace TidyRoom.Data
         [Header("Level Info")]
         public string levelId;
         public string levelTitle;
+        public int number;
+        public string chapterStory;
+        public bool Ordered => number == 9 || number == 11 || number == 14 || number == 17 || number == 21;
         public string chapterName = "Cozy Home";
         public string difficultyLabel = "Easy";
         public string mechanicTag = "Placement";

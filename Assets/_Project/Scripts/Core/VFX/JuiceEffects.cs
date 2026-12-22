@@ -15,6 +15,7 @@ namespace Core.VFX
             go.transform.position = new Vector3(worldPos.x, worldPos.y, -1f);
 
             ParticleSystem ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = ps.main;
             main.duration = 0.5f;
             main.loop = false;
@@ -52,6 +53,7 @@ namespace Core.VFX
             go.transform.position = new Vector3(worldPos.x, worldPos.y, -1.5f);
 
             ParticleSystem ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = ps.main;
             main.duration = 1.2f;
             main.loop = false;

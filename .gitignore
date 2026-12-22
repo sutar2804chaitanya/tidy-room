@@ -35,3 +35,6 @@ unity_setup.log
 *.apk
 *.aab
 *.unitypackage
+
+# Unity Android intermediate build files
+/.utmp/

@@ -25,7 +25,7 @@ namespace TidyRoom.Gameplay
 
         private void OnMouseDown()
         {
-            if (IsFound) return;
+            if (IsFound || Core.DragDrop.DraggableItem2D.InputLocked) return;
             IsFound = true;
             OnFound?.Invoke(this);
             gameObject.SetActive(false);

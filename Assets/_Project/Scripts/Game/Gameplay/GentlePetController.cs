@@ -13,7 +13,6 @@ namespace TidyRoom.Gameplay
     {
         [SerializeField] private float minNudgeDelaySeconds = 25f;
         [SerializeField] private float maxNudgeDelaySeconds = 45f;
-        [SerializeField] private float nudgeDistance = 0.45f;
         [SerializeField] private bool petEnabled = true;
 
         private float nextNudgeTime;
@@ -55,9 +54,9 @@ namespace TidyRoom.Gameplay
             if (unplaced.Count == 0) return;
 
             DraggableItem2D target = unplaced[Random.Range(0, unplaced.Count)];
-            Vector2 dir = Random.insideUnitCircle.normalized * nudgeDistance;
-            target.transform.position += new Vector3(dir.x, dir.y, 0f);
-            target.transform.Rotate(0f, 0f, Random.Range(-15f, 15f));
+
+            if (!target.isActiveAndEnabled || Core.DragDrop.DraggableItem2D.InputLocked) return;
+            target.WiggleHint();
 
             Debug.Log($"[Pet] Gently nudged '{target.displayName}'!");
         }

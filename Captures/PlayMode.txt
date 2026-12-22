@@ -1,0 +1,29 @@
+﻿[Validator] SUCCESS: All 24 levels and both scenes are valid and completable!
+[FlowCheck] PASS level_01_bedroom
+[FlowCheck] PASS level_02_kitchen
+[FlowCheck] PASS level_03_bathroom
+[FlowCheck] PASS level_04_livingroom
+[FlowCheck] PASS level_05_kidsroom
+[FlowCheck] PASS level_06_bathroom
+[FlowCheck] PASS level_07_kitchen
+[FlowCheck] PASS level_08_kidsroom
+[FlowCheck] PASS level_09_office
+[FlowCheck] PASS level_10_artstudio
+[FlowCheck] PASS level_11_office
+[FlowCheck] PASS level_12_artstudio
+[FlowCheck] PASS level_13_bedroom
+[FlowCheck] PASS level_14_greenhouse
+[FlowCheck] PASS level_15_greenhouse
+[FlowCheck] PASS level_16_bedroom
+[FlowCheck] PASS level_17_kitchen
+[FlowCheck] PASS level_18_kidsroom
+[FlowCheck] PASS level_19_livingroom
+[FlowCheck] PASS level_20_office
+[FlowCheck] PASS level_21_artstudio
+[FlowCheck] PASS level_22_bathroom
+[FlowCheck] PASS level_23_livingroom
+[FlowCheck] PASS level_24_greenhouse
+[FlowCheck] PASS timed loss
+[FlowCheck] PASS daily and replay
+[FlowCheck] PASS album
+[FlowCheck] PASS return, crown, check, unlock, pulse and finale scroll

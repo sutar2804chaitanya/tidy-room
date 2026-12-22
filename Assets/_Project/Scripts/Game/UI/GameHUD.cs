@@ -31,6 +31,16 @@ namespace TidyRoom.UI
         private void Start()
         {
             if (rotateButtonObj != null) rotateButtonObj.SetActive(false);
+            var pm = ProgressionManager.Instance;
+            if (pm && pausePanel && pausePanel.transform.Find("PauseSound"))
+            {
+                var sound = pausePanel.transform.Find("PauseSound").GetComponent<Toggle>();
+                sound.SetIsOnWithoutNotify(pm.Data.soundEnabled);
+                sound.onValueChanged.AddListener(pm.SetSoundEnabled);
+                var music = pausePanel.transform.Find("PauseMusic").GetComponent<Toggle>();
+                music.SetIsOnWithoutNotify(pm.Data.musicEnabled);
+                music.onValueChanged.AddListener(pm.SetMusicEnabled);
+            }
             RefreshCluesAndTimer();
         }
 
@@ -45,14 +55,15 @@ namespace TidyRoom.UI
 
             if (titleText != null && levelManager.currentLevel != null)
             {
-                titleText.text = $"{levelManager.currentLevel.characterName}'s {levelManager.currentLevel.levelTitle}";
+                titleText.text = $"{levelManager.currentLevel.number}   {levelManager.currentLevel.levelTitle}";
             }
 
             if (clueText != null && levelManager.currentLevel != null)
             {
                 LevelData data = levelManager.currentLevel;
                 StringBuilder sb = new StringBuilder();
-                sb.AppendLine($"{data.characterName}'s {data.levelTitle}");
+                sb.AppendLine(data.chapterStory);
+                sb.AppendLine(data.mechanicTag);
                 if (data.clues != null && data.clues.Count > 0)
                 {
                     foreach (ClueEntry clue in data.clues)
@@ -112,9 +123,18 @@ namespace TidyRoom.UI
             levelManager?.SetPaused(false);
         }
 
+        public void HandleBack()
+        {
+            if (cluePanel != null && cluePanel.activeSelf) OnToggleCluePanel();
+            else if (pausePanel != null && pausePanel.activeSelf) OnResumeClicked();
+            else OnPauseClicked();
+        }
+
         public void OnToggleCluePanel()
         {
-            if (cluePanel != null) cluePanel.SetActive(!cluePanel.activeSelf);
+            if (cluePanel == null) return;
+            cluePanel.SetActive(!cluePanel.activeSelf);
+            levelManager?.SetPaused(cluePanel.activeSelf);
         }
 
         public void OnRestartClicked()
@@ -142,7 +162,7 @@ namespace TidyRoom.UI
         {
             if (itemsGoalText != null) itemsGoalText.text = $"Items\n{itemsDone}/{itemsTotal}";
             if (stainsGoalText != null) stainsGoalText.text = $"Stains\n{stainsDone}/{stainsTotal}";
-            if (dustbinGoalText != null) dustbinGoalText.text = binsPending > 0 ? $"Dustbin\nTap ({binsPending})" : "Dustbin\nReady";
+            if (dustbinGoalText != null) dustbinGoalText.text = binsPending > 0 ? $"Bin\nAuto-empty" : "Dustbin\nReady";
         }
 
         private void UpdateStatus(string msg)

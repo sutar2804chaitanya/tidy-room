@@ -37,6 +37,14 @@ namespace Core.UI
             lastSafeArea = safeArea;
             lastScreenSize = new Vector2Int(Screen.width, Screen.height);
 
+            // Keep HUD and orthographic room in the same centered design frame.
+            var canvas = GetComponentInParent<Canvas>();
+            var scaler = canvas.GetComponent<UnityEngine.UI.CanvasScaler>();
+            scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ConstantPixelSize;
+            float scale = Mathf.Min(safeArea.width / 1080f, safeArea.height / 1920f);
+            scaler.scaleFactor = Mathf.Max(.01f, scale);
+            canvas.scaleFactor = scaler.scaleFactor;
+
             Vector2 anchorMin = safeArea.position;
             Vector2 anchorMax = safeArea.position + safeArea.size;
 

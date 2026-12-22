@@ -8,7 +8,7 @@ namespace TidyRoom.Gameplay
 {
     /// <summary>
     /// Provides gentle hints by highlighting one unplaced item and its valid zone.
-    /// First hint is free; extra hints use IAdsService (rewarded ad).
+    /// The caller checks and charges the coin cost before requesting a hint.
     /// </summary>
     public class HintSystem : MonoBehaviour
     {
@@ -28,33 +28,15 @@ namespace TidyRoom.Gameplay
 
         public void RequestHint(List<DraggableItem2D> items, Action<string> onHintText)
         {
-            if (FreeHintsRemaining > 0)
-            {
-                FreeHintsRemaining--;
-                TriggerHint(items, onHintText);
-                return;
-            }
-
-            if (adsService != null && adsService.IsRewardedAdReady())
-            {
-                adsService.ShowRewardedAd(
-                    onRewardEarned: () => TriggerHint(items, onHintText),
-                    onFailedOrSkipped: () => onHintText?.Invoke("Ad not completed. No hint used.")
-                );
-            }
-            else
-            {
-                onHintText?.Invoke("Hints are resting right now. Try again shortly!");
-            }
+            TriggerHint(items,onHintText);
         }
-
         private void TriggerHint(List<DraggableItem2D> items, Action<string> onHintText)
         {
             analyticsService?.LogHintUsed(currentLevelId);
 
             foreach (DraggableItem2D item in items)
             {
-                if (item == null || item.IsPlaced || item.validZoneIds.Count == 0) continue;
+                if (item == null || !item.isActiveAndEnabled || item.IsPlaced || item.validZoneIds.Count == 0) continue;
 
                 string targetZoneId = item.validZoneIds[0];
                 HighlightZone(targetZoneId);

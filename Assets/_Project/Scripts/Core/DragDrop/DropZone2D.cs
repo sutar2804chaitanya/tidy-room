@@ -66,7 +66,8 @@ namespace Core.DragDrop
             idleColor = new Color(baseColor.r, baseColor.g, baseColor.b, idleAlpha);
             highlightColor = new Color(0.35f, 0.92f, 0.48f, 0.45f);
             zoneRenderer = rendererRef;
-            transform.localScale = new Vector3(size.x, size.y, 1f);
+            var bounds = rendererRef.sprite.bounds.size;
+            transform.localScale = new Vector3(size.x / bounds.x, size.y / bounds.y, 1f);
             baseScale = transform.localScale;
             SetHighlight(false);
 

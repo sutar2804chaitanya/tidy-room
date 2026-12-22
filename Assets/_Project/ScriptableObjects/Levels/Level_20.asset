@@ -1,0 +1,292 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951904de5747c6b4daf6ab287002c0ac, type: 3}
+  m_Name: Level_20
+  m_EditorClassIdentifier: Assembly-CSharp::TidyRoom.Data.LevelData
+  levelId: level_20_office
+  levelTitle: Classroom
+  number: 20
+  chapterStory: The neighbours are planning a street party. Help each host get ready.
+  chapterName: Special
+  difficultyLabel: Hard
+  mechanicTag: School supplies
+  characterName: Alex
+  roomType: 4
+  timedModeSeconds: 150
+  coinReward: 145
+  backgroundMessy: {fileID: 21300000, guid: 30ad1ebeca642454288522b1ad9994f0, type: 3}
+  backgroundClean: {fileID: 21300000, guid: 30ad1ebeca642454288522b1ad9994f0, type: 3}
+  roomBackgroundColor: {r: 0.93, g: 0.94, b: 0.96, a: 1}
+  clues: []
+  zones:
+  - zoneId: desk_center
+    label: Main Desk
+    position: {x: -1.66, y: -0.76}
+    size: {x: 2.2, y: 1.5}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 0
+    customSlots: []
+  - zoneId: file_cabinet
+    label: Cabinet
+    position: {x: 1.8, y: 0.2}
+    size: {x: 1.5, y: 1.6}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 2
+    customSlots: []
+  - zoneId: book_rack
+    label: Shelf
+    position: {x: 0.98, y: -1.25}
+    size: {x: 1.7, y: 1.4}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    snapRadius: 1.408
+    isDustbin: 0
+    behavior: 1
+    customSlots: []
+  - zoneId: dustbin
+    label: Paper Bin
+    position: {x: 1.9, y: -1.8}
+    size: {x: 1.1, y: 1.1}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    snapRadius: 1.408
+    isDustbin: 1
+    behavior: 2
+    customSlots: []
+  stains:
+  - stainId: stain_20_0
+    position: {x: -1.2, y: -1.05}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  - stainId: stain_20_1
+    position: {x: 0, y: -1.5}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  - stainId: stain_20_2
+    position: {x: 1.2, y: -1.05}
+    size: {x: 0.95, y: 0.78}
+    placeholderColor: {r: 0.45, g: 0.32, b: 0.22, a: 0.8}
+    sprite: {fileID: 0}
+  items:
+  - itemId: pens_0
+    displayName: pens
+    category: 5
+    sprite: {fileID: 21300000, guid: 83a324a72fda19645a3681b92ec3062a, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    startPosition: {x: -1.96, y: -1.85}
+    itemSize: {x: 1.05, y: 0.9}
+    startRotationZ: -22
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - desk_center
+  - itemId: notebook_1
+    displayName: notebook
+    category: 5
+    sprite: {fileID: 21300000, guid: 2ef38fbcec3d36344a34a22f2ffc1d0f, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: -0.98, y: -1.85}
+    itemSize: {x: 0.85, y: 0.95}
+    startRotationZ: -3
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - book_rack
+  - itemId: laptop_2
+    displayName: laptop
+    category: 5
+    sprite: {fileID: 21300000, guid: 67833adf6292684469bc3f205c800fd7, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: 0, y: -1.85}
+    itemSize: {x: 0.85, y: 0.95}
+    startRotationZ: 16
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - desk_center
+  - itemId: novel_3
+    displayName: novel
+    category: 5
+    sprite: {fileID: 21300000, guid: d3c42cc8c1f672047a33cca43f2e9f33, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    startPosition: {x: 0.98, y: -1.85}
+    itemSize: {x: 0.8, y: 0.65}
+    startRotationZ: -9
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - book_rack
+  - itemId: pens_4
+    displayName: pens
+    category: 5
+    sprite: {fileID: 21300000, guid: 83a324a72fda19645a3681b92ec3062a, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: 1.96, y: -1.85}
+    itemSize: {x: 0.75, y: 0.75}
+    startRotationZ: 10
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - desk_center
+  - itemId: notebook_5
+    displayName: notebook
+    category: 5
+    sprite: {fileID: 21300000, guid: 2ef38fbcec3d36344a34a22f2ffc1d0f, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    startPosition: {x: -1.96, y: -2.47}
+    itemSize: {x: 0.96599996, y: 0.828}
+    startRotationZ: -15
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - book_rack
+  - itemId: laptop_6
+    displayName: laptop
+    category: 5
+    sprite: {fileID: 21300000, guid: 67833adf6292684469bc3f205c800fd7, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: -0.98, y: -2.47}
+    itemSize: {x: 0.78200006, y: 0.874}
+    startRotationZ: 4
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - desk_center
+  - itemId: novel_7
+    displayName: novel
+    category: 5
+    sprite: {fileID: 21300000, guid: d3c42cc8c1f672047a33cca43f2e9f33, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: 0, y: -2.47}
+    itemSize: {x: 0.78200006, y: 0.874}
+    startRotationZ: -21
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - book_rack
+  - itemId: pens_8
+    displayName: pens
+    category: 5
+    sprite: {fileID: 21300000, guid: 83a324a72fda19645a3681b92ec3062a, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    startPosition: {x: 0.98, y: -2.47}
+    itemSize: {x: 0.736, y: 0.598}
+    startRotationZ: -2
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - desk_center
+  - itemId: notebook_9
+    displayName: notebook
+    category: 5
+    sprite: {fileID: 21300000, guid: 2ef38fbcec3d36344a34a22f2ffc1d0f, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: 1.96, y: -2.47}
+    itemSize: {x: 0.69, y: 0.69}
+    startRotationZ: 17
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - book_rack
+  - itemId: laptop_10
+    displayName: laptop
+    category: 5
+    sprite: {fileID: 21300000, guid: 67833adf6292684469bc3f205c800fd7, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    startPosition: {x: -1.96, y: -3.0900002}
+    itemSize: {x: 0.96599996, y: 0.828}
+    startRotationZ: -8
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - desk_center
+  - itemId: novel_11
+    displayName: novel
+    category: 5
+    sprite: {fileID: 21300000, guid: d3c42cc8c1f672047a33cca43f2e9f33, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    startPosition: {x: -0.98, y: -3.0900002}
+    itemSize: {x: 0.78200006, y: 0.874}
+    startRotationZ: 11
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - book_rack
+  - itemId: pens_12
+    displayName: pens
+    category: 5
+    sprite: {fileID: 21300000, guid: 83a324a72fda19645a3681b92ec3062a, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
+    startPosition: {x: 0, y: -3.0900002}
+    itemSize: {x: 0.78200006, y: 0.874}
+    startRotationZ: -14
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - desk_center
+  - itemId: notebook_13
+    displayName: notebook
+    category: 5
+    sprite: {fileID: 21300000, guid: 2ef38fbcec3d36344a34a22f2ffc1d0f, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
+    startPosition: {x: 0.98, y: -3.0900002}
+    itemSize: {x: 0.736, y: 0.598}
+    startRotationZ: 5
+    allowRotation: 0
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - book_rack
+  - itemId: alex_letter_20
+    displayName: Acceptance Letter
+    category: 5
+    sprite: {fileID: 21300000, guid: e10f037c5c97a004497d6be466a55763, type: 3}
+    foldedSprite: {fileID: 0}
+    placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
+    startPosition: {x: 1, y: 2.12}
+    itemSize: {x: 0.55, y: 0.55}
+    startRotationZ: 8
+    allowRotation: 0
+    isHiddenStoryItem: 1
+    storySnippet: Alex finally got approved for the design fellowship!
+    validZoneIds: []
