@@ -29,6 +29,52 @@ namespace TidyRoom.Gameplay
             DontDestroyOnLoad(gameObject);
             Application.targetFrameRate = 60;
             LoadProgress();
+            CheckAndUpdateDailyStreak();
+        }
+
+        private void CheckAndUpdateDailyStreak()
+        {
+            string today = System.DateTime.Today.ToString("yyyyMMdd");
+            if (Data.lastPlayDateKey == today) return;
+
+            string yesterday = System.DateTime.Today.AddDays(-1).ToString("yyyyMMdd");
+            if (Data.lastPlayDateKey == yesterday)
+            {
+                Data.dailyStreak = Mathf.Max(1, Data.dailyStreak + 1);
+            }
+            else
+            {
+                Data.dailyStreak = 1;
+            }
+
+            Data.lastPlayDateKey = today;
+            int bonus = Mathf.Min(75, 10 + Data.dailyStreak * 5);
+            Data.coins += bonus;
+            SaveProgress();
+        }
+
+        public void IncrementWeeklyItemsCleaned(int amount = 1)
+        {
+            Data.weeklyItemsCleaned += amount;
+            SaveProgress();
+        }
+
+        public bool ClaimWeeklyRoomsMission()
+        {
+            if (Data.weeklyRoomsMissionClaimed || Data.weeklyRoomsCompleted < 5) return false;
+            Data.weeklyRoomsMissionClaimed = true;
+            Data.coins += 100;
+            SaveProgress();
+            return true;
+        }
+
+        public bool ClaimWeeklyItemsMission()
+        {
+            if (Data.weeklyItemsMissionClaimed || Data.weeklyItemsCleaned < 20) return false;
+            Data.weeklyItemsMissionClaimed = true;
+            Data.coins += 75;
+            SaveProgress();
+            return true;
         }
 
         public void LoadProgress()
@@ -70,6 +116,7 @@ namespace TidyRoom.Gameplay
             if (score > entry.bestScore) entry.bestScore = score;
 
             Data.coins += coinReward;
+            Data.weeklyRoomsCompleted++;
             SaveProgress();
         }
 

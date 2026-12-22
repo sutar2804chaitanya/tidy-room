@@ -26,21 +26,33 @@ namespace TidyRoom.UI
 
         public void RefreshLevelMap()
         {
+            int currentIdx = GetCurrentUnlockedIndex();
             for (int i = 0; i < levelButtons.Count && i < levels.Count; i++)
             {
                 Button btn = levelButtons[i];
                 if (btn == null) continue;
 
                 bool unlocked = IsLevelUnlocked(i);
+                bool isCurrent = unlocked && i == currentIdx;
                 int stars = GetBestStarsForLevel(i);
+                bool completed = stars > 0;
                 btn.interactable = unlocked;
+
+                // Polaroid card tint: yellow (current), cream (unlocked/done), muted (locked)
+                Image cardBg = btn.GetComponent<Image>();
+                if (cardBg != null)
+                {
+                    if (isCurrent) cardBg.color = new Color(1.0f, 0.90f, 0.42f);
+                    else if (unlocked) cardBg.color = new Color(1.0f, 0.97f, 0.92f);
+                    else cardBg.color = new Color(0.86f, 0.84f, 0.82f);
+                }
 
                 TMP_Text label = btn.GetComponentInChildren<TMP_Text>();
                 if (label != null)
                 {
-                    string starStr = stars > 0 ? $" [{stars}/3]" : "";
-                    string lockStr = unlocked ? "" : " (Locked)";
-                    label.text = $"{i + 1}. {levels[i].levelTitle}{starStr}{lockStr}";
+                    string badge = stars >= 3 ? " [CROWN 3/3]" : (completed ? $" [DONE {stars}/3]" : (isCurrent ? " [PLAY]" : " [LOCKED]"));
+                    label.text = $"{i + 1}. {levels[i].levelTitle}\n{levels[i].chapterName} • {levels[i].difficultyLabel}{badge}";
+                    label.color = new Color(0.29f, 0.17f, 0.37f);
                 }
 
                 Transform thumbT = btn.transform.Find("RoomThumb");
@@ -50,10 +62,22 @@ namespace TidyRoom.UI
                     if (thumb != null && levels[i].backgroundClean != null)
                     {
                         thumb.sprite = levels[i].backgroundClean;
-                        thumb.color = unlocked ? Color.white : new Color(0.55f, 0.55f, 0.55f, 0.8f);
+                        thumb.color = unlocked ? Color.white : new Color(0.45f, 0.45f, 0.45f, 0.78f);
                     }
                 }
             }
+        }
+
+        private int GetCurrentUnlockedIndex()
+        {
+            for (int i = 0; i < levels.Count; i++)
+            {
+                if (IsLevelUnlocked(i) && GetBestStarsForLevel(i) == 0)
+                {
+                    return i;
+                }
+            }
+            return 0;
         }
 
         public void SetTimedMode(bool enabled)

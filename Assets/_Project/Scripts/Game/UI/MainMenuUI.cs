@@ -20,6 +20,7 @@ namespace TidyRoom.UI
         [SerializeField] private TMP_Text coinsText;
         [SerializeField] private TMP_Text starsText;
         [SerializeField] private TMP_Text livesText;
+        [SerializeField] private TMP_Text streakText;
         [SerializeField] private TMP_Text dailyStatusText;
         [SerializeField] private Toggle petToggle;
         [SerializeField] private Toggle soundToggle;
@@ -94,6 +95,12 @@ namespace TidyRoom.UI
             if (livesText != null)
             {
                 livesText.text = $"{ProgressionManager.Instance.Data.lives} Full";
+            }
+
+            if (streakText != null)
+            {
+                int s = ProgressionManager.Instance.Data.dailyStreak;
+                streakText.text = $"Day {Mathf.Max(1, s)} Streak";
             }
 
             if (dailyStatusText != null)

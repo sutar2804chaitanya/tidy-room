@@ -166,20 +166,28 @@ namespace TidyRoom.Editor
             SetField(mainMenuUI, "hintsToggle", hintsToggle);
             SetField(mainMenuUI, "notificationsToggle", notifToggle);
 
-            // Level Select Panel (Scrollable 24-Level Map)
-            GameObject levelPanel = CreatePanel("LevelSelectPanel", safeArea, new Color(0.96f, 0.95f, 0.98f, 1f));
+            // Level Select Panel ("MY ROOMS" Warm Peach Polaroid Collection)
+            GameObject levelPanel = CreatePanel("LevelSelectPanel", safeArea, new Color(0.97f, 0.79f, 0.63f, 1f));
             LevelSelectUI levelSelectUI = levelPanel.AddComponent<LevelSelectUI>();
             SetObjectList(levelSelectUI, "levels", levels);
 
-            CreateLabel("LevelSelectTitle", levelPanel.transform, "Choose a Room (1-24)", 44, new Vector2(0, 780), new Vector2(850, 90));
-            Toggle timedToggle = CreateToggle("TimedModeToggle", levelPanel.transform, "Timed Mode", new Vector2(0, 670));
+            CreateLabel("LevelSelectTitle", levelPanel.transform, "MY ROOMS", 52, new Vector2(0, 785), new Vector2(850, 90), new Color(0.29f, 0.17f, 0.37f));
+            Toggle timedToggle = CreateToggle("TimedModeToggle", levelPanel.transform, "Timed Mode", new Vector2(0, 675), new Color(0.29f, 0.17f, 0.37f));
             UnityEventTools.AddPersistentListener(timedToggle.onValueChanged, levelSelectUI.SetTimedMode);
 
-            RectTransform contentRoot = CreateScrollGrid("LevelScroll", levelPanel.transform, new Vector2(0, -20), new Vector2(960, 1200));
+            RectTransform contentRoot = CreateScrollGrid("LevelScroll", levelPanel.transform, new Vector2(0, -25), new Vector2(980, 1200));
             List<Button> levelButtons = new List<Button>();
             for (int i = 0; i < levels.Count; i++)
             {
-                Button lvlBtn = CreateButton($"LevelBtn_{i + 1}", contentRoot, $"{i + 1}. {levels[i].levelTitle}", Vector2.zero, new Vector2(440, 150), new Color(0.28f, 0.62f, 0.88f));
+                Button lvlBtn = CreateButton($"LevelBtn_{i + 1}", contentRoot, $"{i + 1}. {levels[i].levelTitle}", Vector2.zero, new Vector2(455, 165), new Color(1f, 0.97f, 0.92f));
+                Image cardImg = lvlBtn.GetComponent<Image>();
+                Sprite creamCard = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/UI/panel_cream.png");
+                if (creamCard != null)
+                {
+                    cardImg.sprite = creamCard;
+                    cardImg.type = Image.Type.Sliced;
+                    cardImg.color = Color.white;
+                }
                 GameObject thumbGo = new GameObject("RoomThumb", typeof(RectTransform), typeof(Image));
                 thumbGo.transform.SetParent(lvlBtn.transform, false);
                 thumbGo.transform.SetAsFirstSibling();

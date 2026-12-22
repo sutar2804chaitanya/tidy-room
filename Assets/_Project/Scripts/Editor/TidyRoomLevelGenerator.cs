@@ -76,6 +76,9 @@ namespace TidyRoom.Editor
 
                 level.levelId = $"level_{num:00}_{roomType.ToString().ToLowerInvariant()}";
                 level.levelTitle = $"{tierNames[t]} {roomTitle}";
+                level.chapterName = GetChapterName(num);
+                level.difficultyLabel = t == 0 ? "Easy" : (t == 1 ? "Medium" : "Hard");
+                level.mechanicTag = GetMechanicTag(roomType, t);
                 level.characterName = owner;
                 level.roomType = roomType;
                 level.timedModeSeconds = 150f;
@@ -138,6 +141,32 @@ namespace TidyRoom.Editor
             }
         }
 
+        private static string GetChapterName(int levelNum)
+        {
+            if (levelNum <= 4) return "Cozy Home";
+            if (levelNum <= 8) return "Busy Family";
+            if (levelNum <= 12) return "Creative";
+            if (levelNum <= 16) return "Dream Home";
+            if (levelNum <= 20) return "Special";
+            return "Finale";
+        }
+
+        private static string GetMechanicTag(RoomType room, int tier)
+        {
+            switch (room)
+            {
+                case RoomType.Bedroom: return tier == 0 ? "Placement" : "Organize";
+                case RoomType.Kitchen: return "Sort & Stack";
+                case RoomType.Bathroom: return "Scrub";
+                case RoomType.LivingRoom: return "Rotate";
+                case RoomType.KidsRoom: return "Toys & Hidden";
+                case RoomType.Office: return "Stationery";
+                case RoomType.ArtStudio: return "Art Supplies";
+                case RoomType.Greenhouse: return "Plant & Water";
+                default: return "Tidy";
+            }
+        }
+
         private static List<DropZoneData> CloneZones(List<DropZoneData> src, float snapScale = 1f)
         {
             var list = new List<DropZoneData>();
@@ -152,7 +181,8 @@ namespace TidyRoom.Editor
                     placeholderColor = z.placeholderColor,
                     snapRadius = z.snapRadius * snapScale,
                     isDustbin = z.isDustbin,
-                    behavior = z.behavior
+                    behavior = z.behavior,
+                    customSlots = z.customSlots != null ? new List<ZoneSlotData>(z.customSlots) : new List<ZoneSlotData>()
                 });
             }
             return list;
@@ -194,16 +224,33 @@ namespace TidyRoom.Editor
             AssetDatabase.Refresh();
         }
 
-        // --- ROOM DEFINITIONS (Zones with realistic Container/Shelf/Surface behaviors) ---
-        private static List<DropZoneData> BedroomZones() => new List<DropZoneData>
+        // --- ROOM DEFINITIONS (Zones with exact per-level shelf slots & behaviors) ---
+        private static List<DropZoneData> BedroomZones()
         {
-            Zone("wardrobe", "Wardrobe", -1.9f, 0.2f, 1.5f, 2.5f, new Color(0.65f, 0.78f, 0.95f, 0.1f), false, ZoneBehavior.Container),
-            Zone("bookshelf", "Bookshelf", 2.0f, 0.4f, 1.4f, 2.4f, new Color(0.92f, 0.80f, 0.60f, 0.1f), false, ZoneBehavior.Shelf),
-            Zone("desk_left", "Desk Left", -0.8f, 0.3f, 1.4f, 1.2f, new Color(0.75f, 0.90f, 0.75f, 0.1f), false, ZoneBehavior.Surface),
-            Zone("toy_box", "Toy Box", 1.4f, -1.3f, 1.6f, 1.2f, new Color(0.98f, 0.82f, 0.65f, 0.1f), false, ZoneBehavior.Container),
-            Zone("bed", "Bed", 0.5f, 0.4f, 2.0f, 1.5f, new Color(0.88f, 0.78f, 0.95f, 0.1f), false, ZoneBehavior.Surface),
-            Zone("dustbin", "Dustbin", -2.0f, -2.0f, 1.1f, 1.1f, new Color(0.75f, 0.75f, 0.78f, 0.2f), true, ZoneBehavior.Container)
-        };
+            DropZoneData shelf = Zone("bookshelf", "Bookshelf", 2.48f, 0.50f, 1.15f, 2.2f, new Color(0.92f, 0.80f, 0.60f, 0.08f), false, ZoneBehavior.Shelf);
+            shelf.customSlots = new List<ZoneSlotData>
+            {
+                // Top board inside bookshelf bay
+                new ZoneSlotData { localOffset = new Vector2(-0.14f, 0.42f), scaleMultiplier = 0.52f, rotationZ = 0f, sortingOrder = 4 },
+                new ZoneSlotData { localOffset = new Vector2(0.18f, 0.42f), scaleMultiplier = 0.52f, rotationZ = 0f, sortingOrder = 5 },
+                // Middle board inside bookshelf bay
+                new ZoneSlotData { localOffset = new Vector2(-0.14f, -0.18f), scaleMultiplier = 0.52f, rotationZ = 0f, sortingOrder = 6 },
+                new ZoneSlotData { localOffset = new Vector2(0.18f, -0.18f), scaleMultiplier = 0.52f, rotationZ = 0f, sortingOrder = 7 },
+                // Lower board inside bookshelf bay
+                new ZoneSlotData { localOffset = new Vector2(-0.14f, -0.78f), scaleMultiplier = 0.52f, rotationZ = 0f, sortingOrder = 8 },
+                new ZoneSlotData { localOffset = new Vector2(0.18f, -0.78f), scaleMultiplier = 0.52f, rotationZ = 0f, sortingOrder = 9 }
+            };
+
+            return new List<DropZoneData>
+            {
+                Zone("wardrobe", "Wardrobe", -1.9f, 0.2f, 1.5f, 2.5f, new Color(0.65f, 0.78f, 0.95f, 0.1f), false, ZoneBehavior.Container),
+                shelf,
+                Zone("desk_left", "Desk Left", -0.8f, 0.3f, 1.4f, 1.2f, new Color(0.75f, 0.90f, 0.75f, 0.1f), false, ZoneBehavior.Surface),
+                Zone("toy_box", "Toy Box", 1.4f, -1.3f, 1.6f, 1.2f, new Color(0.98f, 0.82f, 0.65f, 0.1f), false, ZoneBehavior.Container),
+                Zone("bed", "Bed", 0.5f, 0.4f, 2.0f, 1.5f, new Color(0.88f, 0.78f, 0.95f, 0.1f), false, ZoneBehavior.Surface),
+                Zone("dustbin", "Dustbin", -2.0f, -2.0f, 1.1f, 1.1f, new Color(0.75f, 0.75f, 0.78f, 0.2f), true, ZoneBehavior.Container)
+            };
+        }
         private static List<ClueEntry> BedroomClues() => new List<ClueEntry>
         {
             new ClueEntry { clueId = "maya_left", description = "Maya is left-handed, so she keeps pens on the left side of her desk.", targetItemId = "pens", preferredZoneId = "desk_left" },

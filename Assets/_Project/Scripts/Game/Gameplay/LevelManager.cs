@@ -39,6 +39,8 @@ namespace TidyRoom.Gameplay
         public event Action<float> OnTimerUpdated;
 
         private readonly List<DraggableItem2D> items = new List<DraggableItem2D>();
+        private readonly Queue<DraggableItem2D> trayQueue = new Queue<DraggableItem2D>();
+        private const int MaxVisibleTrayItems = 6;
         private readonly List<StainCleaner> stains = new List<StainCleaner>();
         private readonly List<HiddenStoryItem> hiddenItems = new List<HiddenStoryItem>();
         private readonly List<DustbinController> dustbins = new List<DustbinController>();
@@ -105,6 +107,8 @@ namespace TidyRoom.Gameplay
                 item.OnPlaced += HandleItemPlaced;
                 item.OnRejected += HandleItemRejected;
             }
+
+            InitializeItemTrayQueue();
 
             foreach (StainCleaner stain in stains)
             {
@@ -367,7 +371,7 @@ namespace TidyRoom.Gameplay
                 zone.snapRadius = zoneData.snapRadius;
                 float idleAlpha = zoneData.isDustbin && dustbinSprite != null ? 0.95f : 0.02f;
                 Color zoneColor = zoneData.isDustbin && dustbinSprite != null ? Color.white : zoneData.placeholderColor;
-                zone.Configure(zoneData.zoneId, zoneData.label, zoneData.size, zoneColor, sr, idleAlpha, zoneData.behavior);
+                zone.Configure(zoneData.zoneId, zoneData.label, zoneData.size, zoneColor, sr, idleAlpha, zoneData.behavior, zoneData.customSlots);
 
                 if (zoneData.isDustbin)
                 {
@@ -455,10 +459,48 @@ namespace TidyRoom.Gameplay
             CheckCompletion();
         }
 
+        private void InitializeItemTrayQueue()
+        {
+            trayQueue.Clear();
+            int visible = 0;
+            foreach (DraggableItem2D item in items)
+            {
+                if (item == null || item.IsPlaced) continue;
+                if (visible < MaxVisibleTrayItems)
+                {
+                    item.gameObject.SetActive(true);
+                    visible++;
+                }
+                else
+                {
+                    item.gameObject.SetActive(false);
+                    trayQueue.Enqueue(item);
+                }
+            }
+        }
+
+        private void RevealNextQueuedItem()
+        {
+            while (trayQueue.Count > 0)
+            {
+                DraggableItem2D next = trayQueue.Dequeue();
+                if (next != null && !next.IsPlaced)
+                {
+                    next.gameObject.SetActive(true);
+                    JuiceEffects.SpawnSparkles(next.transform.position, PlaceholderSpriteFactory.GetSparkleSprite(), Color.white);
+                    return;
+                }
+            }
+        }
+
         private void HandleItemSelected(DraggableItem2D item)
         {
             selectedItem = item;
             OnItemSelected?.Invoke(item);
+            if (item != null && item.validZoneIds.Count > 0)
+            {
+                OnStatusMessage?.Invoke($"{item.displayName} → {item.validZoneIds[0].Replace('_', ' ')}");
+            }
         }
 
         private void HandleItemPlaced(DraggableItem2D item, DropZone2D zone)
@@ -487,6 +529,8 @@ namespace TidyRoom.Gameplay
             }
 
             TidyRoom.UI.CatMascotController.Instance?.React(streakCount % 3 == 0 ? "Great!" : "Purrfect!");
+            ProgressionManager.Instance?.IncrementWeeklyItemsCleaned(1);
+            RevealNextQueuedItem();
             NotifyProgress();
             CheckCompletion();
         }
@@ -508,6 +552,7 @@ namespace TidyRoom.Gameplay
             JuiceEffects.SpawnSparkles(stain.transform.position, PlaceholderSpriteFactory.GetSparkleSprite(), new Color(0.55f, 0.92f, 1f));
             OnStatusMessage?.Invoke("Sparkling clean!");
             TidyRoom.UI.CatMascotController.Instance?.React("So shiny!");
+            ProgressionManager.Instance?.IncrementWeeklyItemsCleaned(1);
             NotifyProgress();
             CheckCompletion();
         }
@@ -532,6 +577,23 @@ namespace TidyRoom.Gameplay
             int total = items.Count + stains.Count + pendingBins;
             OnProgressChanged?.Invoke(done, total);
             OnGoalsUpdated?.Invoke(placedItemsCount, items.Count, cleanedStainsCount, stains.Count, pendingBins);
+        }
+
+        private void ShowStainScrubPrompt()
+        {
+            if (handPointer == null)
+            {
+                handPointer = new GameObject("TutorialHandPointer").AddComponent<TutorialHandPointer>();
+            }
+            foreach (StainCleaner st in stains)
+            {
+                if (st != null && !st.IsCleaned)
+                {
+                    Vector3 p = st.transform.position;
+                    handPointer.ShowGlide(p + new Vector3(-0.5f, 0f, 0f), p + new Vector3(0.5f, 0f, 0f), 4);
+                    return;
+                }
+            }
         }
 
         private void ShowDustbinEmptyPrompt()
@@ -559,6 +621,28 @@ namespace TidyRoom.Gameplay
 
             int done = placedItemsCount + cleanedStainsCount;
             int total = items.Count + stains.Count;
+
+            List<string> remainingItems = new List<string>();
+            foreach (DraggableItem2D it in items)
+            {
+                if (it != null && !it.IsPlaced) remainingItems.Add(it.itemId);
+            }
+            List<string> remainingStains = new List<string>();
+            foreach (StainCleaner st in stains)
+            {
+                if (st != null && !st.IsCleaned) remainingStains.Add(st.gameObject.name);
+            }
+            Debug.Log($"[LevelManager] Progress {done}/{total} | Remaining items: [{string.Join(", ", remainingItems)}] | Remaining stains: [{string.Join(", ", remainingStains)}]");
+
+            // If all items are placed and only stains remain, guide player with "Scrub!" hand!
+            if (remainingItems.Count == 0 && remainingStains.Count > 0)
+            {
+                OnStatusMessage?.Invoke("Scrub the stain!");
+                TidyRoom.UI.CatMascotController.Instance?.React("Scrub scrub!");
+                ShowStainScrubPrompt();
+                return;
+            }
+
             if (total == 0 || done < total) return;
 
             // Per GAME_SPEC.md: win = all items placed AND all stains cleaned.

@@ -144,21 +144,23 @@ namespace Core.DragDrop
                 IsPlaced = true;
                 PlacedZone = matchedZone;
                 PlacedZoneId = matchedZone.zoneId;
-                PlacedPosition = matchedZone.GetSnapPosition(transform.position.z);
+                SlotPlacement slot = matchedZone.GetSlotPlacement(transform.position.z);
+                PlacedPosition = slot.worldPosition;
                 HapticManager.LightImpact();
+
+                if (spriteRenderer != null)
+                {
+                    spriteRenderer.sortingOrder = slot.sortingOrder;
+                }
 
                 if (matchedZone.behavior == ZoneBehavior.Container)
                 {
                     StartCoroutine(AnimateShrinkIntoContainer(PlacedPosition));
                 }
-                else if (matchedZone.behavior == ZoneBehavior.Shelf)
-                {
-                    transform.rotation = Quaternion.identity; // Snap upright into shelf
-                    StartCoroutine(AnimateSnap(PlacedPosition, 0.78f));
-                }
                 else
                 {
-                    StartCoroutine(AnimateSnap(PlacedPosition, 0.94f));
+                    transform.rotation = Quaternion.Euler(0f, 0f, slot.rotationZ);
+                    StartCoroutine(AnimateSnap(PlacedPosition, slot.scaleMultiplier));
                 }
 
                 OnPlaced?.Invoke(this, matchedZone);

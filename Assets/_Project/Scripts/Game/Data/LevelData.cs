@@ -12,6 +12,15 @@ namespace TidyRoom.Data
     }
 
     [Serializable]
+    public class ZoneSlotData
+    {
+        public Vector2 localOffset;
+        public float scaleMultiplier = 0.72f;
+        public float rotationZ = 0f;
+        public int sortingOrder = 4;
+    }
+
+    [Serializable]
     public class DropZoneData
     {
         public string zoneId;
@@ -22,6 +31,7 @@ namespace TidyRoom.Data
         public float snapRadius = 1.6f;
         public bool isDustbin;
         public ZoneBehavior behavior = ZoneBehavior.Surface;
+        public List<ZoneSlotData> customSlots = new List<ZoneSlotData>();
     }
 
     [Serializable]
@@ -40,9 +50,12 @@ namespace TidyRoom.Data
         [Header("Level Info")]
         public string levelId;
         public string levelTitle;
+        public string chapterName = "Cozy Home";
+        public string difficultyLabel = "Easy";
+        public string mechanicTag = "Placement";
         public string characterName;
         public RoomType roomType;
-        public float timedModeSeconds = 120f;
+        public float timedModeSeconds = 150f;
         public int coinReward = 50;
 
         [Header("Visuals")]

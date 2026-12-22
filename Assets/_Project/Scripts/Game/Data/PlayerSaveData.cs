@@ -32,6 +32,12 @@ namespace TidyRoom.Data
         public bool hintsEnabled = true;
         public bool notificationsEnabled = false;
         public string lastDailyCompletedKey = "";
+        public string lastPlayDateKey = "";
+        public int dailyStreak = 0;
+        public int weeklyRoomsCompleted = 0;
+        public int weeklyItemsCleaned = 0;
+        public bool weeklyRoomsMissionClaimed = false;
+        public bool weeklyItemsMissionClaimed = false;
         public List<string> unlockedDecorIds = new List<string>();
         public List<string> equippedDecorIds = new List<string>();
         public List<string> foundStoryIds = new List<string>();

@@ -4,11 +4,17 @@ using UnityEngine;
 
 namespace Core.DragDrop
 {
+    public struct SlotPlacement
+    {
+        public Vector3 worldPosition;
+        public float scaleMultiplier;
+        public float rotationZ;
+        public int sortingOrder;
+    }
+
     /// <summary>
-    /// Reusable 2D target zone supporting three realistic behaviors:
-    /// - Surface (bed, desk, table, sofa): items rest visibly on top
-    /// - Shelf (bookshelf, racks): items snap upright into neat grid slots
-    /// - Container (wardrobe, fridge, toy box, dustbin, cabinet): door pulses, item shrinks inside, counter updates
+    /// Reusable 2D target zone supporting exact per-level shelf slots (ZoneSlotData)
+    /// plus Container (shrink inside, counter) and Surface behaviors.
     /// </summary>
     [RequireComponent(typeof(Collider2D))]
     public class DropZone2D : MonoBehaviour
@@ -18,6 +24,7 @@ namespace Core.DragDrop
         public string label;
         public float snapRadius = 1.6f;
         public ZoneBehavior behavior = ZoneBehavior.Surface;
+        public List<ZoneSlotData> customSlots = new List<ZoneSlotData>();
 
         [Header("Visual Feedback")]
         [SerializeField] private SpriteRenderer zoneRenderer;
@@ -41,12 +48,21 @@ namespace Core.DragDrop
             SetHighlight(false);
         }
 
-        public void Configure(string id, string displayLabel, Vector2 size, Color baseColor, SpriteRenderer rendererRef, float idleAlpha = 0.02f, ZoneBehavior zoneBehavior = ZoneBehavior.Surface)
+        public void Configure(
+            string id,
+            string displayLabel,
+            Vector2 size,
+            Color baseColor,
+            SpriteRenderer rendererRef,
+            float idleAlpha = 0.02f,
+            ZoneBehavior zoneBehavior = ZoneBehavior.Surface,
+            List<ZoneSlotData> slots = null)
         {
             zoneId = id;
             label = displayLabel;
             zoneSize = size;
             behavior = zoneBehavior;
+            customSlots = slots != null ? new List<ZoneSlotData>(slots) : new List<ZoneSlotData>();
             idleColor = new Color(baseColor.r, baseColor.g, baseColor.b, idleAlpha);
             highlightColor = new Color(0.35f, 0.92f, 0.48f, 0.45f);
             zoneRenderer = rendererRef;
@@ -88,21 +104,52 @@ namespace Core.DragDrop
             transform.localScale = baseScale;
         }
 
-        public Vector3 GetSnapPosition(float targetZ)
+        public SlotPlacement GetSlotPlacement(float targetZ)
         {
             if (behavior == ZoneBehavior.Container)
             {
                 StoredCount++;
                 UpdateCounterLabel();
                 PulseOpenClose();
-                return new Vector3(transform.position.x, transform.position.y, targetZ);
+                return new SlotPlacement
+                {
+                    worldPosition = new Vector3(transform.position.x, transform.position.y, targetZ),
+                    scaleMultiplier = 0.0f,
+                    rotationZ = 0f,
+                    sortingOrder = 1
+                };
             }
 
             int idx = occupiedSlots.Count;
+            if (customSlots != null && customSlots.Count > 0)
+            {
+                ZoneSlotData s = customSlots[idx % customSlots.Count];
+                Vector3 wp = new Vector3(transform.position.x + s.localOffset.x, transform.position.y + s.localOffset.y, targetZ);
+                occupiedSlots.Add(wp);
+                return new SlotPlacement
+                {
+                    worldPosition = wp,
+                    scaleMultiplier = s.scaleMultiplier,
+                    rotationZ = s.rotationZ,
+                    sortingOrder = s.sortingOrder
+                };
+            }
+
             Vector2 offset = behavior == ZoneBehavior.Shelf ? ComputeShelfSlotOffset(idx) : ComputeSurfaceSlotOffset(idx);
             Vector3 pos = new Vector3(transform.position.x + offset.x, transform.position.y + offset.y, targetZ);
             occupiedSlots.Add(pos);
-            return pos;
+            return new SlotPlacement
+            {
+                worldPosition = pos,
+                scaleMultiplier = behavior == ZoneBehavior.Shelf ? 0.58f : 0.90f,
+                rotationZ = 0f,
+                sortingOrder = behavior == ZoneBehavior.Shelf ? 4 + idx : 10 + idx
+            };
+        }
+
+        public Vector3 GetSnapPosition(float targetZ)
+        {
+            return GetSlotPlacement(targetZ).worldPosition;
         }
 
         public void ReleaseSlot(Vector3 worldPos)
@@ -126,22 +173,22 @@ namespace Core.DragDrop
 
         private Vector2 ComputeShelfSlotOffset(int index)
         {
-            // Neat upright grid inside the bookshelf/rack
-            int cols = 3;
+            // Keep strictly inside the shelf bounds (never negative past the frame edge)
+            int cols = 2;
             int col = index % cols;
             int row = index / cols;
-            float spacingX = Mathf.Max(0.28f, zoneSize.x * 0.28f);
-            float spacingY = Mathf.Max(0.32f, zoneSize.y * 0.26f);
-            float x = (col - 1) * spacingX;
-            float y = (1 - row) * spacingY * 0.7f;
+            float dx = zoneSize.x * 0.22f;
+            float dy = zoneSize.y * 0.22f;
+            float x = (col == 0 ? -dx : dx) * 0.65f;
+            float y = dy - row * dy * 0.9f;
             return new Vector2(x, y);
         }
 
         private Vector2 ComputeSurfaceSlotOffset(int index)
         {
             if (index == 0) return Vector2.zero;
-            float halfX = Mathf.Max(0.25f, zoneSize.x * 0.24f);
-            float halfY = Mathf.Max(0.20f, zoneSize.y * 0.22f);
+            float halfX = Mathf.Max(0.25f, zoneSize.x * 0.22f);
+            float halfY = Mathf.Max(0.20f, zoneSize.y * 0.20f);
 
             Vector2[] pattern =
             {
@@ -150,13 +197,13 @@ namespace Core.DragDrop
                 new Vector2(halfX, halfY * 0.35f),
                 new Vector2(-halfX, -halfY * 0.5f),
                 new Vector2(halfX, -halfY * 0.5f),
-                new Vector2(0f, halfY * 0.75f),
-                new Vector2(0f, -halfY * 0.75f)
+                new Vector2(0f, halfY * 0.7f),
+                new Vector2(0f, -halfY * 0.7f)
             };
 
             if (index < pattern.Length) return pattern[index];
             float angle = index * 2.39996f;
-            float r = 0.22f * Mathf.Sqrt(index);
+            float r = 0.20f * Mathf.Sqrt(index);
             return new Vector2(Mathf.Cos(angle) * r, Mathf.Sin(angle) * r);
         }
 
