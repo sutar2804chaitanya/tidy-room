@@ -1,0 +1,164 @@
+using Core.Audio;
+using Core.Save;
+using Core.Services;
+using TidyRoom.Data;
+using UnityEngine;
+
+namespace TidyRoom.Gameplay
+{
+    /// <summary>
+    /// Handles coins, level completion records, story unlocks, decoration unlocks,
+    /// and player preferences (including the gentle pet toggle).
+    /// </summary>
+    public class ProgressionManager : MonoBehaviour
+    {
+        private const string SaveFileName = "tidy_room_save.json";
+
+        public static ProgressionManager Instance { get; private set; }
+        public PlayerSaveData Data { get; private set; }
+
+        private void Awake()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+            LoadProgress();
+        }
+
+        public void LoadProgress()
+        {
+            Data = SaveManager.Load<PlayerSaveData>(SaveFileName);
+            SyncAudioSettings();
+        }
+
+        private void Start()
+        {
+            SyncAudioSettings();
+        }
+
+        public void SyncAudioSettings()
+        {
+            if (Data == null) return;
+            HapticManager.Enabled = Data.hapticEnabled;
+            if (AudioManager.Instance == null) return;
+            AudioManager.Instance.SetSoundEnabled(Data.soundEnabled);
+            AudioManager.Instance.SetMusicEnabled(Data.musicEnabled);
+        }
+
+        public void SaveProgress()
+        {
+            SaveManager.Save(Data, SaveFileName);
+        }
+
+        public void RecordLevelComplete(string levelId, int stars, int score, int coinReward)
+        {
+            LevelProgressEntry entry = Data.levelProgress.Find(p => p.levelId == levelId);
+            if (entry == null)
+            {
+                entry = new LevelProgressEntry { levelId = levelId };
+                Data.levelProgress.Add(entry);
+            }
+
+            entry.completed = true;
+            if (stars > entry.bestStars) entry.bestStars = stars;
+            if (score > entry.bestScore) entry.bestScore = score;
+
+            Data.coins += coinReward;
+            SaveProgress();
+        }
+
+        public bool IsLevelCompleted(string levelId)
+        {
+            LevelProgressEntry entry = Data.levelProgress.Find(p => p.levelId == levelId);
+            return entry != null && entry.completed;
+        }
+
+        public bool TryUnlockDecor(string decorId, int cost)
+        {
+            if (Data.unlockedDecorIds.Contains(decorId)) return true;
+            if (Data.coins < cost) return false;
+
+            Data.coins -= cost;
+            Data.unlockedDecorIds.Add(decorId);
+            SaveProgress();
+            return true;
+        }
+
+        public void UnlockStory(string storyId, string levelTitle = "", string snippet = "")
+        {
+            if (string.IsNullOrEmpty(storyId)) return;
+
+            if (!Data.foundStoryIds.Contains(storyId))
+            {
+                Data.foundStoryIds.Add(storyId);
+            }
+
+            if (Data.foundStories.Find(s => s.storyId == storyId) == null)
+            {
+                Data.foundStories.Add(new StoryUnlockEntry
+                {
+                    storyId = storyId,
+                    levelTitle = levelTitle,
+                    snippet = string.IsNullOrEmpty(snippet) ? storyId : snippet
+                });
+            }
+
+            SaveProgress();
+        }
+
+        public void SetPetEnabled(bool enabled)
+        {
+            Data.petEnabled = enabled;
+            SaveProgress();
+        }
+
+        public void SetSoundEnabled(bool enabled)
+        {
+            Data.soundEnabled = enabled;
+            SyncAudioSettings();
+            SaveProgress();
+        }
+
+        public void SetMusicEnabled(bool enabled)
+        {
+            Data.musicEnabled = enabled;
+            SyncAudioSettings();
+            SaveProgress();
+        }
+
+        public void SetHapticEnabled(bool enabled)
+        {
+            Data.hapticEnabled = enabled;
+            HapticManager.Enabled = enabled;
+            SaveProgress();
+        }
+
+        public void SetHintsEnabled(bool enabled)
+        {
+            Data.hintsEnabled = enabled;
+            SaveProgress();
+        }
+
+        public void SetNotificationsEnabled(bool enabled)
+        {
+            Data.notificationsEnabled = enabled;
+            SaveProgress();
+        }
+
+        public void MarkDailyCompleted(string dailyKey)
+        {
+            Data.lastDailyCompletedKey = dailyKey;
+            SaveProgress();
+        }
+
+        public bool IsDailyCompleted(string dailyKey)
+        {
+            return Data.lastDailyCompletedKey == dailyKey;
+        }
+    }
+}

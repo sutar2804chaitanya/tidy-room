@@ -1,0 +1,132 @@
+using TidyRoom.Data;
+using TidyRoom.Gameplay;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace TidyRoom.UI
+{
+    /// <summary>
+    /// Connects the Main Menu buttons (Play, Daily Challenge, Pet/Audio Toggles, Coins).
+    /// </summary>
+    public class MainMenuUI : MonoBehaviour
+    {
+        [Header("Scene Names")]
+        [SerializeField] private string gameplaySceneName = "01_Gameplay";
+
+        [Header("Optional References")]
+        [SerializeField] private DailyChallengeManager dailyChallengeManager;
+        [SerializeField] private Text coinsText;
+        [SerializeField] private Text livesText;
+        [SerializeField] private Text dailyStatusText;
+        [SerializeField] private Toggle petToggle;
+        [SerializeField] private Toggle soundToggle;
+        [SerializeField] private Toggle musicToggle;
+        [SerializeField] private Toggle hapticToggle;
+        [SerializeField] private Toggle hintsToggle;
+        [SerializeField] private Toggle notificationsToggle;
+
+        private void Start()
+        {
+            RefreshUI();
+
+            if (ProgressionManager.Instance != null)
+            {
+                if (petToggle != null)
+                {
+                    petToggle.SetIsOnWithoutNotify(ProgressionManager.Instance.Data.petEnabled);
+                    petToggle.onValueChanged.AddListener(OnPetToggleChanged);
+                }
+
+                if (soundToggle != null)
+                {
+                    soundToggle.SetIsOnWithoutNotify(ProgressionManager.Instance.Data.soundEnabled);
+                    soundToggle.onValueChanged.AddListener(OnSoundToggleChanged);
+                }
+
+                if (musicToggle != null)
+                {
+                    musicToggle.SetIsOnWithoutNotify(ProgressionManager.Instance.Data.musicEnabled);
+                    musicToggle.onValueChanged.AddListener(OnMusicToggleChanged);
+                }
+
+                if (hapticToggle != null)
+                {
+                    hapticToggle.SetIsOnWithoutNotify(ProgressionManager.Instance.Data.hapticEnabled);
+                    hapticToggle.onValueChanged.AddListener(v => ProgressionManager.Instance?.SetHapticEnabled(v));
+                }
+
+                if (hintsToggle != null)
+                {
+                    hintsToggle.SetIsOnWithoutNotify(ProgressionManager.Instance.Data.hintsEnabled);
+                    hintsToggle.onValueChanged.AddListener(v => ProgressionManager.Instance?.SetHintsEnabled(v));
+                }
+
+                if (notificationsToggle != null)
+                {
+                    notificationsToggle.SetIsOnWithoutNotify(ProgressionManager.Instance.Data.notificationsEnabled);
+                    notificationsToggle.onValueChanged.AddListener(v => ProgressionManager.Instance?.SetNotificationsEnabled(v));
+                }
+            }
+        }
+
+        public void RefreshUI()
+        {
+            if (ProgressionManager.Instance == null) return;
+
+            if (coinsText != null)
+            {
+                coinsText.text = $"{ProgressionManager.Instance.Data.coins}";
+            }
+
+            if (livesText != null)
+            {
+                livesText.text = $"{ProgressionManager.Instance.Data.lives} Full";
+            }
+
+            if (dailyStatusText != null)
+            {
+                DailyChallengeManager mgr = dailyChallengeManager != null ? dailyChallengeManager : DailyChallengeManager.Instance;
+                if (mgr != null)
+                {
+                    bool doneToday = ProgressionManager.Instance.IsDailyCompleted(mgr.GetTodaysChallengeKey());
+                    dailyStatusText.text = doneToday ? "Daily: Completed!" : $"Daily: +{mgr.BonusCoinReward} Coins";
+                }
+            }
+        }
+
+        public void OnPlayPressed()
+        {
+            SceneManager.LoadScene(gameplaySceneName);
+        }
+
+        public void OnDailyChallengePressed()
+        {
+            DailyChallengeManager mgr = dailyChallengeManager != null ? dailyChallengeManager : DailyChallengeManager.Instance;
+            if (mgr != null)
+            {
+                LevelData dailyLevel = mgr.GetTodaysChallenge();
+                if (dailyLevel != null)
+                {
+                    LevelSessionContext.SetLevel(dailyLevel, timedMode: false, isDaily: true);
+                }
+            }
+            SceneManager.LoadScene(gameplaySceneName);
+        }
+
+        private void OnPetToggleChanged(bool isOn)
+        {
+            ProgressionManager.Instance?.SetPetEnabled(isOn);
+        }
+
+        private void OnSoundToggleChanged(bool isOn)
+        {
+            ProgressionManager.Instance?.SetSoundEnabled(isOn);
+        }
+
+        private void OnMusicToggleChanged(bool isOn)
+        {
+            ProgressionManager.Instance?.SetMusicEnabled(isOn);
+        }
+    }
+}

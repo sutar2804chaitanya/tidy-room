@@ -1,0 +1,40 @@
+using System;
+using System.Collections.Generic;
+
+namespace TidyRoom.Data
+{
+    [Serializable]
+    public class LevelProgressEntry
+    {
+        public string levelId;
+        public bool completed;
+        public int bestStars;
+        public int bestScore;
+    }
+
+    [Serializable]
+    public class StoryUnlockEntry
+    {
+        public string storyId;
+        public string levelTitle;
+        public string snippet;
+    }
+
+    [Serializable]
+    public class PlayerSaveData
+    {
+        public int coins = 100;
+        public int lives = 5;
+        public bool petEnabled = true;
+        public bool soundEnabled = true;
+        public bool musicEnabled = true;
+        public bool hapticEnabled = true;
+        public bool hintsEnabled = true;
+        public bool notificationsEnabled = false;
+        public string lastDailyCompletedKey = "";
+        public List<string> unlockedDecorIds = new List<string>();
+        public List<string> foundStoryIds = new List<string>();
+        public List<StoryUnlockEntry> foundStories = new List<StoryUnlockEntry>();
+        public List<LevelProgressEntry> levelProgress = new List<LevelProgressEntry>();
+    }
+}

@@ -1,0 +1,200 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951904de5747c6b4daf6ab287002c0ac, type: 3}
+  m_Name: Level_01_Bedroom
+  m_EditorClassIdentifier: Assembly-CSharp::TidyRoom.Data.LevelData
+  levelId: level_01_bedroom
+  levelTitle: Cozy Bedroom
+  characterName: Maya
+  roomType: 0
+  timedModeSeconds: 120
+  coinReward: 50
+  backgroundMessy: {fileID: 21300000, guid: 5af02e190f5b75f449f3c6f7e26b0b41, type: 3}
+  backgroundClean: {fileID: 21300000, guid: 5af02e190f5b75f449f3c6f7e26b0b41, type: 3}
+  roomBackgroundColor: {r: 0.97, g: 0.94, b: 0.89, a: 1}
+  clues:
+  - clueId: maya_left_handed
+    description: Maya is left-handed, so she keeps her pens on the left side of her desk.
+    targetItemId: pens
+    preferredZoneId: desk_left
+  - clueId: maya_reading_bed
+    description: Maya likes keeping her sketchbook on the bookshelf when she is done drawing.
+    targetItemId: sketchbook
+    preferredZoneId: bookshelf
+  zones:
+  - zoneId: wardrobe
+    label: Wardrobe
+    position: {x: -1.9, y: 0.2}
+    size: {x: 1.5, y: 2.5}
+    placeholderColor: {r: 0.65, g: 0.78, b: 0.95, a: 0.1}
+    snapRadius: 1.6
+    isDustbin: 0
+  - zoneId: bookshelf
+    label: Bookshelf
+    position: {x: 2, y: 0.4}
+    size: {x: 1.4, y: 2.4}
+    placeholderColor: {r: 0.92, g: 0.8, b: 0.6, a: 0.1}
+    snapRadius: 1.6
+    isDustbin: 0
+  - zoneId: desk_left
+    label: Desk Left
+    position: {x: -0.8, y: 0.3}
+    size: {x: 1.4, y: 1.2}
+    placeholderColor: {r: 0.75, g: 0.9, b: 0.75, a: 0.1}
+    snapRadius: 1.6
+    isDustbin: 0
+  - zoneId: toy_box
+    label: Toy Box
+    position: {x: 1.4, y: -1.3}
+    size: {x: 1.6, y: 1.2}
+    placeholderColor: {r: 0.98, g: 0.82, b: 0.65, a: 0.1}
+    snapRadius: 1.6
+    isDustbin: 0
+  - zoneId: bed
+    label: Bed
+    position: {x: 0.5, y: 0.4}
+    size: {x: 2, y: 1.5}
+    placeholderColor: {r: 0.88, g: 0.78, b: 0.95, a: 0.1}
+    snapRadius: 1.6
+    isDustbin: 0
+  - zoneId: dustbin
+    label: Dustbin
+    position: {x: -2, y: -2}
+    size: {x: 1.2, y: 1.2}
+    placeholderColor: {r: 0.75, g: 0.75, b: 0.78, a: 0.25}
+    snapRadius: 1.6
+    isDustbin: 1
+  stains:
+  - stainId: paint_drip
+    position: {x: -0.3, y: -2.6}
+    size: {x: 1.1, y: 0.8}
+    placeholderColor: {r: 0.45, g: 0.6, b: 0.82, a: 0.78}
+    sprite: {fileID: 0}
+  items:
+  - itemId: shirt_blue
+    displayName: Shirt
+    category: 0
+    sprite: {fileID: 21300000, guid: e8e625a9e021e794892b083809617f65, type: 3}
+    placeholderColor: {r: 0.28, g: 0.55, b: 0.9, a: 1}
+    startPosition: {x: -2, y: -3.5}
+    itemSize: {x: 1, y: 0.85}
+    startRotationZ: 15
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - wardrobe
+  - itemId: jeans
+    displayName: Jeans
+    category: 0
+    sprite: {fileID: 21300000, guid: 2c5a6bf227e310e44ad55754ea85c97b, type: 3}
+    placeholderColor: {r: 0.2, g: 0.35, b: 0.65, a: 1}
+    startPosition: {x: -0.9, y: -3.8}
+    itemSize: {x: 0.85, y: 1.05}
+    startRotationZ: -20
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - wardrobe
+  - itemId: sketchbook
+    displayName: Sketchbook
+    category: 1
+    sprite: {fileID: 21300000, guid: 9d9629db5a7e2fa4794a4d6892d8a17c, type: 3}
+    placeholderColor: {r: 0.88, g: 0.32, b: 0.32, a: 1}
+    startPosition: {x: 0.2, y: -3.4}
+    itemSize: {x: 0.85, y: 1}
+    startRotationZ: 25
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - bookshelf
+    - bed
+  - itemId: novel
+    displayName: Novel
+    category: 1
+    sprite: {fileID: 21300000, guid: d3c42cc8c1f672047a33cca43f2e9f33, type: 3}
+    placeholderColor: {r: 0.3, g: 0.7, b: 0.45, a: 1}
+    startPosition: {x: 1.2, y: -3.9}
+    itemSize: {x: 0.75, y: 0.95}
+    startRotationZ: -12
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - bookshelf
+  - itemId: pens
+    displayName: Pens
+    category: 4
+    sprite: {fileID: 21300000, guid: 83a324a72fda19645a3681b92ec3062a, type: 3}
+    placeholderColor: {r: 0.95, g: 0.78, b: 0.2, a: 1}
+    startPosition: {x: 2.1, y: -3.4}
+    itemSize: {x: 0.65, y: 0.9}
+    startRotationZ: 30
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - desk_left
+  - itemId: plushie
+    displayName: Teddy
+    category: 2
+    sprite: {fileID: 21300000, guid: 6b1f92336da98e04a8848333a5a13e2f, type: 3}
+    placeholderColor: {r: 0.82, g: 0.52, b: 0.32, a: 1}
+    startPosition: {x: -1.7, y: -4.5}
+    itemSize: {x: 0.9, y: 0.9}
+    startRotationZ: -15
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - toy_box
+    - bed
+  - itemId: pillow
+    displayName: Pillow
+    category: 3
+    sprite: {fileID: 21300000, guid: 6f5e7f0e72204604fb00eae635f5e15e, type: 3}
+    placeholderColor: {r: 0.78, g: 0.58, b: 0.92, a: 1}
+    startPosition: {x: -0.2, y: -4.5}
+    itemSize: {x: 1.1, y: 0.75}
+    startRotationZ: 10
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - bed
+  - itemId: paper_ball
+    displayName: Paper Trash
+    category: 6
+    sprite: {fileID: 21300000, guid: dece3b023144d5341872593e209f491e, type: 3}
+    placeholderColor: {r: 0.85, g: 0.85, b: 0.82, a: 1}
+    startPosition: {x: 1.5, y: -4.5}
+    itemSize: {x: 0.65, y: 0.65}
+    startRotationZ: 40
+    allowRotation: 1
+    isHiddenStoryItem: 0
+    storySnippet: 
+    validZoneIds:
+    - dustbin
+  - itemId: maya_ticket
+    displayName: Concert Ticket
+    category: 5
+    sprite: {fileID: 21300000, guid: eac9fdbea538e934abb2638886dc44b1, type: 3}
+    placeholderColor: {r: 0.98, g: 0.88, b: 0.35, a: 1}
+    startPosition: {x: -1.1, y: -1.7}
+    itemSize: {x: 0.75, y: 0.75}
+    startRotationZ: 8
+    allowRotation: 0
+    isHiddenStoryItem: 1
+    storySnippet: Maya kept a ticket from her first art gallery opening!
+    validZoneIds: []

@@ -1,0 +1,471 @@
+using System;
+using System.Collections.Generic;
+using Core.Audio;
+using Core.DragDrop;
+using Core.Services;
+using TidyRoom.Data;
+using UnityEngine;
+
+namespace TidyRoom.Gameplay
+{
+    /// <summary>
+    /// Connects all gameplay systems for a single level:
+    /// - Spawns items from LevelData
+    /// - Tracks progress & stains
+    /// - Runs hints, scoring, optional pet, analytics, and saving
+    /// </summary>
+    public class LevelManager : MonoBehaviour
+    {
+        [Header("Level Config")]
+        public LevelData currentLevel;
+        public bool timedModeEnabled;
+
+        [Header("Optional References")]
+        [SerializeField] private HintSystem hintSystem;
+        [SerializeField] private GentlePetController petController;
+        [SerializeField] private BeforeAfterController beforeAfterController;
+        [SerializeField] private AudioClip placeSfx;
+        [SerializeField] private AudioClip rejectSfx;
+        [SerializeField] private AudioClip winSfx;
+
+        public event Action<int, int> OnProgressChanged;
+        public event Action<string> OnStatusMessage;
+        public event Action<LevelScoreResult> OnLevelFinished;
+        public event Action OnLevelFailed;
+        public event Action<DraggableItem2D> OnItemSelected;
+        public event Action<float> OnTimerUpdated;
+
+        private readonly List<DraggableItem2D> items = new List<DraggableItem2D>();
+        private readonly List<StainCleaner> stains = new List<StainCleaner>();
+        private readonly List<HiddenStoryItem> hiddenItems = new List<HiddenStoryItem>();
+        private readonly List<DustbinController> dustbins = new List<DustbinController>();
+        private readonly ScoringSystem scoringSystem = new ScoringSystem();
+
+        private IAdsService adsService;
+        private IAnalyticsService analyticsService;
+        private DraggableItem2D selectedItem;
+        private TutorialHandPointer handPointer;
+
+        private int placedItemsCount;
+        private int cleanedStainsCount;
+        private bool hiddenStoryFound;
+        private bool levelFinished;
+        private float remainingTime;
+
+        private void Start()
+        {
+            adsService = new MockAdsService();
+            analyticsService = new MockAnalyticsService();
+
+            if (LevelSessionContext.SelectedLevel != null)
+            {
+                currentLevel = LevelSessionContext.SelectedLevel;
+                timedModeEnabled = LevelSessionContext.TimedMode;
+            }
+
+            if (currentLevel != null)
+            {
+                SpawnBackgroundsFromLevelData(currentLevel);
+
+                if (FindObjectsByType<DropZone2D>(FindObjectsSortMode.None).Length == 0)
+                {
+                    SpawnZonesFromLevelData(currentLevel);
+                }
+
+                if (FindObjectsByType<StainCleaner>(FindObjectsSortMode.None).Length == 0)
+                {
+                    SpawnStainsFromLevelData(currentLevel);
+                }
+
+                if (FindObjectsByType<DraggableItem2D>(FindObjectsSortMode.None).Length == 0)
+                {
+                    SpawnItemsFromLevelData(currentLevel);
+                }
+            }
+
+            // Gather items, stains, hidden story items, and dustbins in the scene
+            items.AddRange(FindObjectsByType<DraggableItem2D>(FindObjectsSortMode.None));
+            stains.AddRange(FindObjectsByType<StainCleaner>(FindObjectsSortMode.None));
+            hiddenItems.AddRange(FindObjectsByType<HiddenStoryItem>(FindObjectsSortMode.None));
+            dustbins.AddRange(FindObjectsByType<DustbinController>(FindObjectsSortMode.None));
+
+            foreach (DraggableItem2D item in items)
+            {
+                item.OnSelected += HandleItemSelected;
+                item.OnPlaced += HandleItemPlaced;
+                item.OnRejected += HandleItemRejected;
+            }
+
+            foreach (StainCleaner stain in stains)
+            {
+                stain.OnCleaned += HandleStainCleaned;
+            }
+
+            foreach (HiddenStoryItem hidden in hiddenItems)
+            {
+                hidden.OnFound += HandleHiddenStoryItemFound;
+            }
+
+            foreach (DustbinController bin in dustbins)
+            {
+                bin.OnEmptied += HandleDustbinEmptied;
+            }
+
+            string levelId = currentLevel != null ? currentLevel.levelId : "level_custom";
+            analyticsService.LogLevelStart(levelId);
+
+            if (hintSystem != null)
+            {
+                hintSystem.Initialize(levelId, adsService, analyticsService);
+            }
+
+            if (petController != null)
+            {
+                petController.Initialize(items);
+            }
+
+            if (timedModeEnabled && currentLevel != null)
+            {
+                remainingTime = currentLevel.timedModeSeconds;
+            }
+
+            if (levelId == "level_01_bedroom")
+            {
+                ShowGuidedHandHint();
+            }
+
+            NotifyProgress();
+        }
+
+        private void Update()
+        {
+            if (!timedModeEnabled || levelFinished) return;
+
+            remainingTime = Mathf.Max(0f, remainingTime - Time.deltaTime);
+            OnTimerUpdated?.Invoke(remainingTime);
+
+            if (remainingTime <= 0f)
+            {
+                levelFinished = true;
+                AudioManager.Instance?.PlaySFX(rejectSfx);
+                OnStatusMessage?.Invoke("Time's up! Want to try again?");
+                OnLevelFailed?.Invoke();
+            }
+        }
+
+        public void RotateSelectedItem()
+        {
+            if (selectedItem != null && !selectedItem.IsPlaced)
+            {
+                selectedItem.Rotate90();
+            }
+        }
+
+        public void RequestHint()
+        {
+            if (hintSystem == null || levelFinished) return;
+            hintSystem.RequestHint(items, msg =>
+            {
+                OnStatusMessage?.Invoke(msg);
+                ShowGuidedHandHint();
+            });
+        }
+
+        private void ShowGuidedHandHint()
+        {
+            if (handPointer == null)
+            {
+                handPointer = new GameObject("TutorialHandPointer").AddComponent<TutorialHandPointer>();
+            }
+
+            foreach (DraggableItem2D item in items)
+            {
+                if (item == null || item.IsPlaced || item.validZoneIds.Count == 0) continue;
+                string targetId = item.validZoneIds[0];
+                foreach (DropZone2D zone in FindObjectsByType<DropZone2D>(FindObjectsSortMode.None))
+                {
+                    if (zone.zoneId == targetId)
+                    {
+                        handPointer.ShowGlide(item.transform.position, zone.transform.position, 2);
+                        return;
+                    }
+                }
+            }
+        }
+
+        public void MarkHiddenStoryFound(string storyId, string snippet = "")
+        {
+            hiddenStoryFound = true;
+            if (ProgressionManager.Instance != null)
+            {
+                string title = currentLevel != null ? currentLevel.levelTitle : "Room";
+                ProgressionManager.Instance.UnlockStory(storyId, title, snippet);
+            }
+            OnStatusMessage?.Invoke("Hidden memory found!");
+        }
+
+        private void SpawnBackgroundsFromLevelData(LevelData data)
+        {
+            if (Camera.main != null)
+            {
+                Camera.main.backgroundColor = data.roomBackgroundColor;
+            }
+
+            if (beforeAfterController == null)
+            {
+                beforeAfterController = FindFirstObjectByType<BeforeAfterController>();
+                if (beforeAfterController == null)
+                {
+                    GameObject ctrlGo = new GameObject("BeforeAfterController");
+                    beforeAfterController = ctrlGo.AddComponent<BeforeAfterController>();
+                }
+            }
+
+            SpriteRenderer messyRenderer = CreateBackgroundRenderer("RoomBackground_Messy", data.backgroundMessy, data.roomBackgroundColor, -20);
+            Color cleanTint = data.backgroundClean != null
+                ? Color.white
+                : Color.Lerp(data.roomBackgroundColor, Color.white, 0.35f);
+            SpriteRenderer cleanRenderer = CreateBackgroundRenderer("RoomBackground_Clean", data.backgroundClean, cleanTint, -19);
+
+            beforeAfterController.SetRenderers(messyRenderer, cleanRenderer);
+            beforeAfterController.SetReveal(0f);
+        }
+
+        private SpriteRenderer CreateBackgroundRenderer(string objName, Sprite sprite, Color tint, int sortingOrder)
+        {
+            GameObject go = new GameObject(objName);
+            go.transform.position = new Vector3(0f, 0f, 5f);
+
+            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite != null ? sprite : PlaceholderSpriteFactory.GetSquareSprite();
+            sr.color = sprite != null ? Color.white : tint;
+            sr.sortingOrder = sortingOrder;
+
+            if (sprite == null)
+            {
+                go.transform.localScale = new Vector3(7f, 12f, 1f);
+            }
+            else
+            {
+                float targetHeight = 11.2f;
+                float targetWidth = 6.5f;
+                Vector2 spriteSize = sprite.bounds.size;
+                if (spriteSize.x > 0.01f && spriteSize.y > 0.01f)
+                {
+                    float scale = Mathf.Max(targetWidth / spriteSize.x, targetHeight / spriteSize.y);
+                    go.transform.localScale = new Vector3(scale, scale, 1f);
+                }
+            }
+
+            return sr;
+        }
+
+        private void SpawnZonesFromLevelData(LevelData data)
+        {
+            foreach (DropZoneData zoneData in data.zones)
+            {
+                GameObject go = new GameObject($"Zone_{zoneData.zoneId}");
+                go.transform.position = new Vector3(zoneData.position.x, zoneData.position.y, 1f);
+
+                SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = PlaceholderSpriteFactory.GetSquareSprite();
+                sr.sortingOrder = 0;
+
+                BoxCollider2D col = go.AddComponent<BoxCollider2D>();
+                col.isTrigger = true;
+
+                DropZone2D zone = go.AddComponent<DropZone2D>();
+                zone.snapRadius = zoneData.snapRadius;
+                zone.Configure(zoneData.zoneId, zoneData.label, zoneData.size, zoneData.placeholderColor, sr);
+
+                if (zoneData.isDustbin)
+                {
+                    go.AddComponent<DustbinController>();
+                }
+            }
+        }
+
+        private void SpawnStainsFromLevelData(LevelData data)
+        {
+            foreach (StainData stainData in data.stains)
+            {
+                GameObject go = new GameObject($"Stain_{stainData.stainId}");
+                go.transform.position = new Vector3(stainData.position.x, stainData.position.y, 0.2f);
+                go.transform.localScale = new Vector3(stainData.size.x, stainData.size.y, 1f);
+
+                SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = stainData.sprite != null ? stainData.sprite : PlaceholderSpriteFactory.GetSquareSprite();
+                sr.color = stainData.sprite != null ? Color.white : stainData.placeholderColor;
+                sr.sortingOrder = 5;
+
+                go.AddComponent<BoxCollider2D>();
+                StainCleaner cleaner = go.AddComponent<StainCleaner>();
+                cleaner.SetBaseColor(sr.color);
+            }
+        }
+
+        private void SpawnItemsFromLevelData(LevelData data)
+        {
+            if (Camera.main != null)
+            {
+                Camera.main.backgroundColor = data.roomBackgroundColor;
+            }
+
+            foreach (RoomItemData itemData in data.items)
+            {
+                GameObject go = new GameObject($"Item_{itemData.itemId}");
+                go.transform.position = new Vector3(itemData.startPosition.x, itemData.startPosition.y, 0f);
+                go.transform.localScale = new Vector3(itemData.itemSize.x, itemData.itemSize.y, 1f);
+                go.transform.rotation = Quaternion.Euler(0f, 0f, itemData.startRotationZ);
+
+                SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = itemData.sprite != null ? itemData.sprite : PlaceholderSpriteFactory.GetSquareSprite();
+                sr.color = itemData.sprite != null ? Color.white : itemData.placeholderColor;
+                sr.sortingOrder = itemData.isHiddenStoryItem ? 8 : 10;
+
+                if (itemData.sprite != null && sr.sprite.bounds.size.x > 0.01f && sr.sprite.bounds.size.y > 0.01f)
+                {
+                    float maxDim = Mathf.Max(itemData.itemSize.x, itemData.itemSize.y);
+                    float spriteMax = Mathf.Max(sr.sprite.bounds.size.x, sr.sprite.bounds.size.y);
+                    float s = maxDim / spriteMax;
+                    go.transform.localScale = new Vector3(s, s, 1f);
+                }
+
+                go.AddComponent<BoxCollider2D>();
+
+                if (itemData.isHiddenStoryItem)
+                {
+                    HiddenStoryItem hidden = go.AddComponent<HiddenStoryItem>();
+                    hidden.Configure(itemData.itemId, itemData.storySnippet);
+                }
+                else
+                {
+                    DraggableItem2D draggable = go.AddComponent<DraggableItem2D>();
+                    draggable.Initialize(itemData.itemId, itemData.displayName, itemData.validZoneIds, itemData.allowRotation);
+                }
+            }
+        }
+
+        private void HandleHiddenStoryItemFound(HiddenStoryItem hidden)
+        {
+            AudioManager.Instance?.PlaySFX(placeSfx);
+            MarkHiddenStoryFound(hidden.storyId, hidden.storySnippet);
+            if (!string.IsNullOrEmpty(hidden.storySnippet))
+            {
+                OnStatusMessage?.Invoke($"Memory: {hidden.storySnippet}");
+            }
+        }
+
+        private void HandleDustbinEmptied(DustbinController bin)
+        {
+            AudioManager.Instance?.PlaySFX(placeSfx);
+            OnStatusMessage?.Invoke("Dustbin emptied!");
+            NotifyProgress();
+            CheckCompletion();
+        }
+
+        private void HandleItemSelected(DraggableItem2D item)
+        {
+            selectedItem = item;
+            OnItemSelected?.Invoke(item);
+        }
+
+        private void HandleItemPlaced(DraggableItem2D item, DropZone2D zone)
+        {
+            placedItemsCount++;
+            AudioManager.Instance?.PlaySFX(placeSfx);
+
+            DustbinController bin = zone.GetComponent<DustbinController>();
+            if (bin != null)
+            {
+                bin.RegisterTrashAdded();
+                OnStatusMessage?.Invoke($"Tossed {item.displayName}! Tap dustbin to empty it when ready.");
+            }
+            else
+            {
+                OnStatusMessage?.Invoke($"Placed {item.displayName}!");
+            }
+
+            NotifyProgress();
+            CheckCompletion();
+        }
+
+        private void HandleItemRejected(DraggableItem2D item)
+        {
+            AudioManager.Instance?.PlaySFX(rejectSfx);
+            OnStatusMessage?.Invoke($"Try another spot for {item.displayName}.");
+        }
+
+        private void HandleStainCleaned(StainCleaner stain)
+        {
+            cleanedStainsCount++;
+            AudioManager.Instance?.PlaySFX(placeSfx);
+            OnStatusMessage?.Invoke("Sparkling clean!");
+            NotifyProgress();
+            CheckCompletion();
+        }
+
+        private int CountPendingDustbins()
+        {
+            int pending = 0;
+            foreach (DustbinController bin in dustbins)
+            {
+                if (bin != null && bin.NeedsEmptying)
+                {
+                    pending++;
+                }
+            }
+            return pending;
+        }
+
+        private void NotifyProgress()
+        {
+            int pendingBins = CountPendingDustbins();
+            int done = placedItemsCount + cleanedStainsCount;
+            int total = items.Count + stains.Count + pendingBins;
+            OnProgressChanged?.Invoke(done, total);
+        }
+
+        private void CheckCompletion()
+        {
+            if (levelFinished) return;
+
+            int pendingBins = CountPendingDustbins();
+            int done = placedItemsCount + cleanedStainsCount;
+            int total = items.Count + stains.Count;
+            if (total == 0 || done < total || pendingBins > 0) return;
+
+            levelFinished = true;
+            AudioManager.Instance?.PlaySFX(winSfx);
+
+            List<ClueEntry> clues = currentLevel != null ? currentLevel.clues : new List<ClueEntry>();
+            LevelScoreResult result = scoringSystem.Evaluate(items, clues, hiddenStoryFound);
+
+            string levelId = currentLevel != null ? currentLevel.levelId : "level_custom";
+            int coinReward = currentLevel != null ? currentLevel.coinReward : 50;
+
+            if (LevelSessionContext.IsDailyChallenge)
+            {
+                int dailyBonus = DailyChallengeManager.Instance != null ? DailyChallengeManager.Instance.BonusCoinReward : 75;
+                coinReward += dailyBonus;
+                if (ProgressionManager.Instance != null && DailyChallengeManager.Instance != null)
+                {
+                    ProgressionManager.Instance.MarkDailyCompleted(DailyChallengeManager.Instance.GetTodaysChallengeKey());
+                }
+            }
+
+            analyticsService.LogLevelComplete(levelId, result.stars, result.totalScore);
+            if (ProgressionManager.Instance != null)
+            {
+                ProgressionManager.Instance.RecordLevelComplete(levelId, result.stars, result.totalScore, coinReward);
+            }
+
+            if (beforeAfterController != null)
+            {
+                beforeAfterController.SetReveal(1f);
+            }
+
+            OnLevelFinished?.Invoke(result);
+        }
+    }
+}
