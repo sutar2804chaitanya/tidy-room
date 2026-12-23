@@ -6,6 +6,7 @@ using UnityEngine.UI;
 namespace TidyRoom.UI
 {
     // Small, shared UI silhouettes drawn in normalized coordinates.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     internal static partial class RoomArt
     {
         public static readonly Color Ink = new Color32(94,52,42,255);
@@ -13,6 +14,15 @@ namespace TidyRoom.UI
         public static readonly Color Gold = new Color32(255,192,43,255);
         public static readonly Color Green = new Color32(32,133,95,255);
         static readonly Dictionary<string,Sprite> icons = new Dictionary<string,Sprite>();
+
+        // Reset references only. The palette and vector definitions are immutable.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetViewCache()
+        {
+            icons.Clear();
+            bold=regular=null;
+            pattern=null;
+        }
 
         static bool Shape(string id, float x, float y)
         {

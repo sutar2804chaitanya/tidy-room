@@ -1,0 +1,3 @@
+[FlowCheck] PASS social join, friend code, duplicate, saved coins and separate world and friend ranks
+[FlowCheck] 7 raycast-checked control presses, 0 tray colliders checked at three points
+[FlowCheck] 109 label checks, 0 distinct text overflows

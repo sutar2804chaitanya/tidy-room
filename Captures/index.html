@@ -1,51 +1,162 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tidy Room • Play Mode captures</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidy Room · Play Mode gallery</title>
 <style>
-body{font:16px/1.5 system-ui;background:#fff6e9;color:#58342e;margin:4% auto;padding:0 4%;max-width:1150px}
-h1,h2{line-height:1.1}main{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}h2{grid-column:1/-1}a{color:inherit;font-weight:bold;text-decoration-color:#d78a70;text-underline-offset:4px}
-main a{display:block;text-decoration:none}img{display:block;width:100%;border-radius:14px;margin-bottom:9px;box-shadow:0 4px 13px #58342e22}
-@media(max-width:680px){main{grid-template-columns:repeat(2,1fr)}}
+@font-face{font-family:Baloo;src:url('../Assets/_Project/Resources/Tidy/Baloo2-ExtraBold.ttf');font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#5e342a;background:linear-gradient(#ffcfab,#fff4de 520px);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1110px;padding:36px 22px 0;margin:auto}
+header{display:flex;align-items:center;gap:23px;margin:0 0 20px}
+header img{width:108px;height:auto;border-radius:25%;box-shadow:0 5px 0 #9e502c25}
+h1,h2,h3,.grid span,.mode label{font-family:Baloo,system-ui,sans-serif;font-weight:800;line-height:1.12}
+h1{font-size:clamp(35px,5.5vw,64px);margin:0 0 8px}
+h2{font-size:clamp(28px,4.1vw,43px);margin:0 0 16px}
+h3{font-size:25px;margin:30px 0 12px}
+p{max-width:760px;margin:0 0 12px}
+a{color:inherit;text-underline-offset:4px;font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a,.mode label{padding:8px 16px;border:2px solid #67392c;background:#fff8dc;border-radius:16px;text-decoration:none;font-size:16px;box-shadow:0 3px #67392c}
+.mode label{cursor:pointer;font-size:19px;display:inline-block}
+nav a:hover,.mode label:hover{background:#ffdf85}
+a:focus-visible,#start:focus-visible~.mode label[for=start],#finish:focus-visible~.mode label[for=finish]{outline:4px solid #178579;outline-offset:4px}
+section{padding-top:32px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:21px 17px;align-items:start}
+.grid a{display:block;text-align:center;padding:8px 8px 11px;background:#fffbeb;border:2px solid #67392c;border-radius:18px;box-shadow:0 4px #67392c33;text-decoration:none}
+.grid a:hover{background:#ffe599}
+.grid img{border-radius:10px;width:100%;height:auto;display:block;background:#ffe2be}
+.grid span{display:block;margin:12px 0 0;font-size:21px}
+small{font-size:14px;font-weight:600}
+input{position:absolute;opacity:0;pointer-events:none}
+.mode{display:flex;gap:10px;position:sticky;top:0;padding:9px 0 13px;background:#fff4defa;z-index:1}
+#start:checked~.mode label[for=start],#finish:checked~.mode label[for=finish]{background:#207857;color:white}
+#start:checked~.grid .tidy,#finish:checked~.grid .puzzle{display:none}
+footer{text-align:center;margin:40px 0;padding:20px 0;border-top:1px solid #eac5a3}
+@media(max-width:790px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 10px}.grid span{font-size:17px}
+main{padding:21px 12px 0}.grid a{padding:5px 5px 9px;border-radius:15px}header{gap:12px}header img{width:70px}header p,nav a{font-size:14px}.mode label{font-size:17px;padding:9px 13px}}
 </style>
-<h1>Tidy Room</h1>
-<p>Unity Play Mode renders • <a href="PlayMode.txt">Test log</a> • <a href="../TASKS.md">Coverage and gaps</a></p>
-<p>Open any capture for full resolution. These are offscreen renders from the editor. Device tests are pending.</p>
-<main>
-<a href="Room00-1920.png"><img src="Room00-1920.png">Home</a>
-<a href="Room99-1920.png"><img src="Room99-1920.png">My Rooms</a>
-<a href="Room28-1920.png"><img src="Room28-1920.png">Album</a>
-<a href="Room30-1920.png"><img src="Room30-1920.png">After a three-star win</a><h2>Portrait checks</h2>
-<a href="Room01-1920.png"><img src="Room01-1920.png">1080 × 1920</a>
-<a href="Room01-2340.png"><img src="Room01-2340.png">1080 × 2340</a>
-<a href="Room01-2400.png"><img src="Room01-2400.png">1080 × 2400</a>
-<h2>Cozy Home</h2>
-<a href='Room01-1920.png'><img loading='lazy' alt='01' src='Room01-1920.png'>01 &nbsp; Bedroom</a>
-<a href='Room02-1920.png'><img loading='lazy' alt='02' src='Room02-1920.png'>02 &nbsp; Kitchen</a>
-<a href='Room03-1920.png'><img loading='lazy' alt='03' src='Room03-1920.png'>03 &nbsp; Bathroom</a>
-<a href='Room04-1920.png'><img loading='lazy' alt='04' src='Room04-1920.png'>04 &nbsp; Living Room</a>
-<h2>Busy Family</h2>
-<a href='Room05-1920.png'><img loading='lazy' alt='05' src='Room05-1920.png'>05 &nbsp; Kids' Room</a>
-<a href='Room06-1920.png'><img loading='lazy' alt='06' src='Room06-1920.png'>06 &nbsp; Laundry</a>
-<a href='Room07-1920.png'><img loading='lazy' alt='07' src='Room07-1920.png'>07 &nbsp; Messy Kitchen</a>
-<a href='Room08-1920.png'><img loading='lazy' alt='08' src='Room08-1920.png'>08 &nbsp; Playroom</a>
-<h2>Creative</h2>
-<a href='Room09-1920.png'><img loading='lazy' alt='09' src='Room09-1920.png'>09 &nbsp; Office</a>
-<a href='Room10-1920.png'><img loading='lazy' alt='10' src='Room10-1920.png'>10 &nbsp; Art Room</a>
-<a href='Room11-1920.png'><img loading='lazy' alt='11' src='Room11-1920.png'>11 &nbsp; Library</a>
-<a href='Room12-1920.png'><img loading='lazy' alt='12' src='Room12-1920.png'>12 &nbsp; Craft Room</a>
-<h2>Dream Home</h2>
-<a href='Room13-1920.png'><img loading='lazy' alt='13' src='Room13-1920.png'>13 &nbsp; Luxury Bedroom</a>
-<a href='Room14-1920.png'><img loading='lazy' alt='14' src='Room14-1920.png'>14 &nbsp; Garden</a>
-<a href='Room15-1920.png'><img loading='lazy' alt='15' src='Room15-1920.png'>15 &nbsp; Balcony</a>
-<a href='Room16-1920.png'><img loading='lazy' alt='16' src='Room16-1920.png'>16 &nbsp; Guest Room</a>
-<h2>Special</h2>
-<a href='Room17-1920.png'><img loading='lazy' alt='17' src='Room17-1920.png'>17 &nbsp; Café</a>
-<a href='Room18-1920.png'><img loading='lazy' alt='18' src='Room18-1920.png'>18 &nbsp; Pet Room</a>
-<a href='Room19-1920.png'><img loading='lazy' alt='19' src='Room19-1920.png'>19 &nbsp; Beach House</a>
-<a href='Room20-1920.png'><img loading='lazy' alt='20' src='Room20-1920.png'>20 &nbsp; Classroom</a>
-<h2>Finale</h2>
-<a href='Room21-1920.png'><img loading='lazy' alt='21' src='Room21-1920.png'>21 &nbsp; Mystery Room</a>
-<a href='Room22-1920.png'><img loading='lazy' alt='22' src='Room22-1920.png'>22 &nbsp; Old House</a>
-<a href='Room23-1920.png'><img loading='lazy' alt='23' src='Room23-1920.png'>23 &nbsp; Family Home</a>
-<a href='Room24-1920.png'><img loading='lazy' alt='24' src='Room24-1920.png'>24 &nbsp; Dream Room</a>
-<a href="Room31-1920.png"><img src="Room31-1920.png">Finale collection</a></main></html>
+</head>
+<body><main id="top">
+<header><img src="../Store/Icon.png" width="512" height="512" alt=""><div><h1>Tidy Room</h1>
+<p>Unity Play Mode gallery · 24 rooms in six chapters</p></div></header>
+<nav aria-label="Gallery"><a href="#rooms">Compare rooms</a><a href="#home">My Rooms</a><a href="#play">Play and results</a><a href="#progress">Shop and album</a><a href="#layout">Screen sizes</a><a href="PlayMode.txt">Test results</a></nav>
+<p style="margin-top:22px">Open any image at full size. The screenshots come from the existing scenes in the Unity Editor. Screen sizes and cutouts were simulated.</p>
+<section id="home"><h2>Home and My Rooms</h2><div class="grid">
+<a href="Room00-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room00-1920.png" alt="Home"><span>Home</span></a>
+<a href="Partial-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Partial-1920.png" alt="Progress at 42%"><span>Progress at 42%</span></a>
+<a href="Room30-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room30-1920.png" alt="Kitchen unlocked"><span>Kitchen unlocked</span></a>
+<a href="Story-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Story-1920.png" alt="Room intro"><span>Room intro</span></a>
+<a href="Room99-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room99-1920.png" alt="First visit"><span>First visit</span></a>
+<a href="Room31-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room31-1920.png" alt="Final chapter"><span>Final chapter</span></a>
+<a href="Settings-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Settings-1920.png" alt="Settings"><span>Settings</span></a>
+<a href="Reset-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Reset-1920.png" alt="Reset confirmation"><span>Reset confirmation</span></a>
+</div></section>
+<section id="play"><h2>Drag, clues and results</h2><div class="grid">
+<a href="Hint-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Hint-1920.png" alt="Guided hint"><span>Guided hint</span></a>
+<a href="Drag-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Drag-1920.png" alt="Lift and target glow"><span>Lift and target glow</span></a>
+<a href="Clues1-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Clues1-1920.png" alt="Bedroom clues"><span>Bedroom clues</span></a>
+<a href="Clues3-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Clues3-1920.png" alt="Bathroom clues"><span>Bathroom clues</span></a>
+<a href="Pause-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Pause-1920.png" alt="Pause"><span>Pause</span></a>
+<a href="Timed-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Timed-1920.png" alt="Timed mode"><span>Timed mode</span></a>
+<a href="TimeUp-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="TimeUp-1920.png" alt="Time’s up"><span>Time’s up</span></a>
+<a href="FirstWin-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="FirstWin-1920.png" alt="First three-star win"><span>First three-star win</span></a>
+<a href="FirstVisit-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="FirstVisit-1920.png" alt="Room without purchases"><span>Room without purchases</span></a>
+<a href="Win-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Win-1920.png" alt="Room tidy"><span>Room tidy</span></a>
+<a href="WinAfter-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="WinAfter-1920.png" alt="Full after photo"><span>Full after photo</span></a>
+<a href="Visit-2400.png"><img loading="lazy" decoding="async" width="1080" height="2400" src="Visit-2400.png" alt="Room Comes Alive"><span>Room Comes Alive</span><small>1080 × 2400</small></a>
+<a href="Peek-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Peek-1920.png" alt="Stored shirt"><span>Stored shirt</span></a>
+<a href="Moved-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Moved-1920.png" alt="Chair moved"><span>Chair moved</span></a>
+</div></section>
+<section id="rooms"><h2>All 24 rooms</h2><p>Switch between the puzzle and the finished room. The finished views use a test profile with all six decorations equipped.</p>
+<input type="radio" name="state" id="start" checked><input type="radio" name="state" id="finish"><div class="mode"><label for="start">Gameplay</label><label for="finish">Room Comes Alive</label></div>
+<h3>Chapter 1 · Cozy Home</h3>
+<div class="grid">
+<a class="puzzle" href="Room01-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room01-1920.png" alt="01 · Bedroom"><span>01 · Bedroom</span></a>
+<a class="tidy" href="After01-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After01-1920.png" alt="01 · Bedroom"><span>01 · Bedroom</span></a>
+<a class="puzzle" href="Room02-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room02-1920.png" alt="02 · Kitchen"><span>02 · Kitchen</span></a>
+<a class="tidy" href="After02-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After02-1920.png" alt="02 · Kitchen"><span>02 · Kitchen</span></a>
+<a class="puzzle" href="Room03-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room03-1920.png" alt="03 · Bathroom"><span>03 · Bathroom</span></a>
+<a class="tidy" href="After03-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After03-1920.png" alt="03 · Bathroom"><span>03 · Bathroom</span></a>
+<a class="puzzle" href="Room04-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room04-1920.png" alt="04 · Living Room"><span>04 · Living Room</span></a>
+<a class="tidy" href="After04-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After04-1920.png" alt="04 · Living Room"><span>04 · Living Room</span></a>
+</div>
+<h3>Chapter 2 · Busy Family</h3>
+<div class="grid">
+<a class="puzzle" href="Room05-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room05-1920.png" alt="05 · Kids’ Room"><span>05 · Kids’ Room</span></a>
+<a class="tidy" href="After05-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After05-1920.png" alt="05 · Kids’ Room"><span>05 · Kids’ Room</span></a>
+<a class="puzzle" href="Room06-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room06-1920.png" alt="06 · Laundry"><span>06 · Laundry</span></a>
+<a class="tidy" href="After06-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After06-1920.png" alt="06 · Laundry"><span>06 · Laundry</span></a>
+<a class="puzzle" href="Room07-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room07-1920.png" alt="07 · Messy Kitchen"><span>07 · Messy Kitchen</span></a>
+<a class="tidy" href="After07-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After07-1920.png" alt="07 · Messy Kitchen"><span>07 · Messy Kitchen</span></a>
+<a class="puzzle" href="Room08-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room08-1920.png" alt="08 · Playroom"><span>08 · Playroom</span></a>
+<a class="tidy" href="After08-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After08-1920.png" alt="08 · Playroom"><span>08 · Playroom</span></a>
+</div>
+<h3>Chapter 3 · Creative</h3>
+<div class="grid">
+<a class="puzzle" href="Room09-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room09-1920.png" alt="09 · Office"><span>09 · Office</span></a>
+<a class="tidy" href="After09-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After09-1920.png" alt="09 · Office"><span>09 · Office</span></a>
+<a class="puzzle" href="Room10-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room10-1920.png" alt="10 · Art Room"><span>10 · Art Room</span></a>
+<a class="tidy" href="After10-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After10-1920.png" alt="10 · Art Room"><span>10 · Art Room</span></a>
+<a class="puzzle" href="Room11-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room11-1920.png" alt="11 · Library"><span>11 · Library</span></a>
+<a class="tidy" href="After11-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After11-1920.png" alt="11 · Library"><span>11 · Library</span></a>
+<a class="puzzle" href="Room12-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room12-1920.png" alt="12 · Craft Room"><span>12 · Craft Room</span></a>
+<a class="tidy" href="After12-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After12-1920.png" alt="12 · Craft Room"><span>12 · Craft Room</span></a>
+</div>
+<h3>Chapter 4 · Dream Home</h3>
+<div class="grid">
+<a class="puzzle" href="Room13-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room13-1920.png" alt="13 · Luxury Bedroom"><span>13 · Luxury Bedroom</span></a>
+<a class="tidy" href="After13-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After13-1920.png" alt="13 · Luxury Bedroom"><span>13 · Luxury Bedroom</span></a>
+<a class="puzzle" href="Room14-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room14-1920.png" alt="14 · Garden"><span>14 · Garden</span></a>
+<a class="tidy" href="After14-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After14-1920.png" alt="14 · Garden"><span>14 · Garden</span></a>
+<a class="puzzle" href="Room15-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room15-1920.png" alt="15 · Balcony"><span>15 · Balcony</span></a>
+<a class="tidy" href="After15-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After15-1920.png" alt="15 · Balcony"><span>15 · Balcony</span></a>
+<a class="puzzle" href="Room16-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room16-1920.png" alt="16 · Guest Room"><span>16 · Guest Room</span></a>
+<a class="tidy" href="After16-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After16-1920.png" alt="16 · Guest Room"><span>16 · Guest Room</span></a>
+</div>
+<h3>Chapter 5 · Special</h3>
+<div class="grid">
+<a class="puzzle" href="Room17-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room17-1920.png" alt="17 · Café"><span>17 · Café</span></a>
+<a class="tidy" href="After17-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After17-1920.png" alt="17 · Café"><span>17 · Café</span></a>
+<a class="puzzle" href="Room18-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room18-1920.png" alt="18 · Pet Room"><span>18 · Pet Room</span></a>
+<a class="tidy" href="After18-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After18-1920.png" alt="18 · Pet Room"><span>18 · Pet Room</span></a>
+<a class="puzzle" href="Room19-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room19-1920.png" alt="19 · Beach House"><span>19 · Beach House</span></a>
+<a class="tidy" href="After19-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After19-1920.png" alt="19 · Beach House"><span>19 · Beach House</span></a>
+<a class="puzzle" href="Room20-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room20-1920.png" alt="20 · Classroom"><span>20 · Classroom</span></a>
+<a class="tidy" href="After20-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After20-1920.png" alt="20 · Classroom"><span>20 · Classroom</span></a>
+</div>
+<h3>Chapter 6 · Finale</h3>
+<div class="grid">
+<a class="puzzle" href="Room21-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room21-1920.png" alt="21 · Mystery Room"><span>21 · Mystery Room</span></a>
+<a class="tidy" href="After21-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After21-1920.png" alt="21 · Mystery Room"><span>21 · Mystery Room</span></a>
+<a class="puzzle" href="Room22-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room22-1920.png" alt="22 · Old House"><span>22 · Old House</span></a>
+<a class="tidy" href="After22-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After22-1920.png" alt="22 · Old House"><span>22 · Old House</span></a>
+<a class="puzzle" href="Room23-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room23-1920.png" alt="23 · Family Home"><span>23 · Family Home</span></a>
+<a class="tidy" href="After23-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After23-1920.png" alt="23 · Family Home"><span>23 · Family Home</span></a>
+<a class="puzzle" href="Room24-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room24-1920.png" alt="24 · Dream Room"><span>24 · Dream Room</span></a>
+<a class="tidy" href="After24-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="After24-1920.png" alt="24 · Dream Room"><span>24 · Dream Room</span></a>
+</div>
+</section>
+<section id="progress"><h2>Shop, missions and album</h2><div class="grid">
+<a href="Shop-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Shop-1920.png" alt="Fairy lights"><span>Fairy lights</span></a>
+<a href="ShopOwned-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="ShopOwned-1920.png" alt="Reading chair"><span>Reading chair</span></a>
+<a href="ShopAll-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="ShopAll-1920.png" alt="Six decorations"><span>Six decorations</span></a>
+<a href="Missions-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Missions-1920.png" alt="Weekly goals"><span>Weekly goals</span></a>
+<a href="Ready-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Ready-1920.png" alt="Rewards ready"><span>Rewards ready</span></a>
+<a href="Claimed-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Claimed-1920.png" alt="Both rewards claimed"><span>Both rewards claimed</span></a>
+<a href="LockedAlbum-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="LockedAlbum-1920.png" alt="Empty album"><span>Empty album</span></a>
+<a href="Room28-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room28-1920.png" alt="Dream Room album"><span>Dream Room album</span></a>
+<a href="AlbumAfter-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="AlbumAfter-1920.png" alt="Full photo"><span>Full photo</span></a>
+<a href="Album-2340.png"><img loading="lazy" decoding="async" width="1080" height="2340" src="Album-2340.png" alt="Bathroom keepsake"><span>Bathroom keepsake</span><small>1080 × 2340</small></a>
+</div></section>
+<section id="layout"><h2>Portrait layouts</h2><div class="grid">
+<a href="Room01-1920.png"><img loading="lazy" decoding="async" width="1080" height="1920" src="Room01-1920.png" alt="9:16"><span>9:16</span><small>1080 × 1920</small></a>
+<a href="Room01-2340.png"><img loading="lazy" decoding="async" width="1080" height="2340" src="Room01-2340.png" alt="9:19.5"><span>9:19.5</span><small>1080 × 2340</small></a>
+<a href="Room01-2400.png"><img loading="lazy" decoding="async" width="1080" height="2400" src="Room01-2400.png" alt="9:20"><span>9:20</span><small>1080 × 2400</small></a>
+<a href="Tall-2520.png"><img loading="lazy" decoding="async" width="1080" height="2520" src="Tall-2520.png" alt="9:21"><span>9:21</span><small>1080 × 2520</small></a>
+<a href="Small-1280.png"><img loading="lazy" decoding="async" width="720" height="1280" src="Small-1280.png" alt="Smaller phone"><span>Smaller phone</span><small>720 × 1280</small></a>
+<a href="Safe-2400.png"><img loading="lazy" decoding="async" width="1080" height="2400" src="Safe-2400.png" alt="Simulated cutout"><span>Simulated cutout</span><small>1080 × 2400</small></a>
+<a href="Tablet-1600.png"><img loading="lazy" decoding="async" width="1200" height="1600" src="Tablet-1600.png" alt="Portrait tablet"><span>Portrait tablet</span><small>1200 × 1600</small></a>
+</div></section>
+<footer><a href="#top">Back to the top</a> · <a href="PlayMode.txt">Play Mode results</a> · <a href="../TASKS.md">Test notes</a></footer></main></body></html>

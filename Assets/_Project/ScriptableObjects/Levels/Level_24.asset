@@ -41,6 +41,7 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: potting_bench
     label: Potting Bench
@@ -50,6 +51,7 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: wicker_chair
     label: Wicker Chair
@@ -59,6 +61,7 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: dustbin
     label: Compost Bin
@@ -68,7 +71,9 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 1
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
+  roomGrid: {x: 0, y: 0}
   stains:
   - stainId: stain_24_0
     position: {x: -1.34, y: -1.94}
@@ -96,6 +101,7 @@ MonoBehaviour:
     itemSize: {x: 0.85, y: 0.95}
     startRotationZ: -22
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -110,6 +116,7 @@ MonoBehaviour:
     itemSize: {x: 0.95, y: 0.9}
     startRotationZ: -3
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -124,6 +131,7 @@ MonoBehaviour:
     itemSize: {x: 0.8, y: 0.9}
     startRotationZ: 16
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -138,6 +146,7 @@ MonoBehaviour:
     itemSize: {x: 1, y: 0.85}
     startRotationZ: -9
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -152,6 +161,7 @@ MonoBehaviour:
     itemSize: {x: 0.8, y: 0.75}
     startRotationZ: 10
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -166,6 +176,7 @@ MonoBehaviour:
     itemSize: {x: 0.78200006, y: 0.874}
     startRotationZ: -15
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -180,6 +191,7 @@ MonoBehaviour:
     itemSize: {x: 0.874, y: 0.828}
     startRotationZ: 4
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -194,6 +206,7 @@ MonoBehaviour:
     itemSize: {x: 0.736, y: 0.828}
     startRotationZ: -21
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -208,6 +221,7 @@ MonoBehaviour:
     itemSize: {x: 0.92, y: 0.78200006}
     startRotationZ: -2
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -222,6 +236,7 @@ MonoBehaviour:
     itemSize: {x: 0.736, y: 0.69}
     startRotationZ: 17
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -236,6 +251,7 @@ MonoBehaviour:
     itemSize: {x: 0.78200006, y: 0.874}
     startRotationZ: -8
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -250,6 +266,7 @@ MonoBehaviour:
     itemSize: {x: 0.874, y: 0.828}
     startRotationZ: 11
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -264,6 +281,7 @@ MonoBehaviour:
     itemSize: {x: 0.736, y: 0.828}
     startRotationZ: -14
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -278,6 +296,7 @@ MonoBehaviour:
     itemSize: {x: 0.92, y: 0.78200006}
     startRotationZ: 5
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -292,6 +311,7 @@ MonoBehaviour:
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 1
     storySnippet: A letter from Gus says, 'This room is yours now.'
     validZoneIds: []

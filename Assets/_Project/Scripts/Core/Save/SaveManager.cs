@@ -7,7 +7,8 @@ namespace Core.Save
     /// Reusable offline JSON save/load helper.
     /// Saves safely to Application.persistentDataPath on Android and Windows.
     /// </summary>
-    public static class SaveManager
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+    public static partial class SaveManager
     {
         public static void Save<T>(T data, string fileName = "save.json")
         {

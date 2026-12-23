@@ -23,12 +23,36 @@ namespace TidyRoom.Gameplay
             storySnippet = snippet;
         }
 
-        private void OnMouseDown()
+        private Camera view;
+        private Collider2D hitBox;
+
+        private void Awake()
         {
-            if (IsFound || Core.DragDrop.DraggableItem2D.InputLocked) return;
+            view=Camera.main;
+            hitBox=GetComponent<Collider2D>();
+        }
+
+        private void Update()
+        {
+            if (Input.touchCount>0)
+            {
+                var touch=Input.GetTouch(0);
+                if (touch.phase==TouchPhase.Began) TryFindAt(touch.position);
+            }
+            else if (Input.GetMouseButtonDown(0)) TryFindAt(Input.mousePosition);
+        }
+
+        public bool TryFindAt(Vector2 point)
+        {
+            if (IsFound || !isActiveAndEnabled || !view || !hitBox || !hitBox.enabled ||
+                Core.DragDrop.DraggableItem2D.InputLocked || Core.CameraTools.CameraController2D.IsDraggingItem)
+                return false;
+            var screen=new Vector3(point.x,point.y,transform.position.z-view.transform.position.z);
+            if (!hitBox.OverlapPoint(view.ScreenToWorldPoint(screen))) return false;
             IsFound = true;
             OnFound?.Invoke(this);
             gameObject.SetActive(false);
+            return true;
         }
     }
 }

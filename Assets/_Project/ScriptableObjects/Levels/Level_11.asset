@@ -41,6 +41,7 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: file_cabinet
     label: Cabinet
@@ -50,6 +51,7 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: book_rack
     label: Bookcase
@@ -59,51 +61,24 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -1.60, y: 0.64}
-      scaleMultiplier: 0.42
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: -1.15, y: 0.65}
-      scaleMultiplier: 0.5
+    - bottomCenter: {x: -0.07890999, y: 1.74727}
+      maxSize: {x: 0.84546006, y: 0.59745}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: -0.67, y: 0.68}
-      scaleMultiplier: 0.58
+    - bottomCenter: {x: 1.7360001, y: 1.79236}
+      maxSize: {x: 0.84546006, y: 0.60873}
       rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: 0.26, y: 0.72}
-      scaleMultiplier: 0.42
+      sortingOrder: 6
+    - bottomCenter: {x: 0.15781999, y: 1.13855}
+      maxSize: {x: 0.83418, y: 0.57491}
       rotationZ: 0
-      sortingOrder: 8
-    - localOffset: {x: 0.70, y: 0.72}
-      scaleMultiplier: 0.5
+      sortingOrder: 6
+    - bottomCenter: {x: 2.2319999, y: 1.18364}
+      maxSize: {x: 0.81164, y: 0.57491}
       rotationZ: 0
-      sortingOrder: 9
-    - localOffset: {x: 1.21, y: 0.75}
-      scaleMultiplier: 0.58
-      rotationZ: 0
-      sortingOrder: 10
-    - localOffset: {x: -1.59, y: 0.01}
-      scaleMultiplier: 0.42
-      rotationZ: 0
-      sortingOrder: 11
-    - localOffset: {x: -1.15, y: 0.02}
-      scaleMultiplier: 0.5
-      rotationZ: 0
-      sortingOrder: 12
-    - localOffset: {x: -0.67, y: 0.06}
-      scaleMultiplier: 0.58
-      rotationZ: 0
-      sortingOrder: 13
-    - localOffset: {x: 0.26, y: 0.08}
-      scaleMultiplier: 0.42
-      rotationZ: 0
-      sortingOrder: 14
-    - localOffset: {x: 0.73, y: 0.09}
-      scaleMultiplier: 0.5
-      rotationZ: 0
-      sortingOrder: 15
+      sortingOrder: 6
   - zoneId: dustbin
     label: Paper Bin
     position: {x: 1.9, y: -1.8}
@@ -112,7 +87,9 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 1
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
+  roomGrid: {x: 0, y: 0}
   stains:
   - stainId: stain_11_0
     position: {x: -0.84, y: -1.9}
@@ -135,6 +112,7 @@ MonoBehaviour:
     itemSize: {x: 0.47, y: 0.47}
     startRotationZ: -22
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -149,6 +127,7 @@ MonoBehaviour:
     itemSize: {x: 0.62, y: 0.62}
     startRotationZ: -3
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -163,6 +142,7 @@ MonoBehaviour:
     itemSize: {x: 0.77, y: 0.77}
     startRotationZ: 16
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -177,104 +157,7 @@ MonoBehaviour:
     itemSize: {x: 0.47, y: 0.47}
     startRotationZ: -9
     allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - book_rack
-  - itemId: notebook_4
-    displayName: notebook
-    category: 1
-    sprite: {fileID: 21300000, guid: 2ef38fbcec3d36344a34a22f2ffc1d0f, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: 1.96, y: -1.85}
-    itemSize: {x: 0.62, y: 0.62}
-    startRotationZ: 10
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - book_rack
-  - itemId: sketchbook_5
-    displayName: sketchbook
-    category: 1
-    sprite: {fileID: 21300000, guid: 9d9629db5a7e2fa4794a4d6892d8a17c, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-    startPosition: {x: -1.96, y: -2.47}
-    itemSize: {x: 0.77, y: 0.77}
-    startRotationZ: -15
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - book_rack
-  - itemId: novel_6
-    displayName: novel
-    category: 1
-    sprite: {fileID: 21300000, guid: d3c42cc8c1f672047a33cca43f2e9f33, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: -0.98, y: -2.47}
-    itemSize: {x: 0.47, y: 0.47}
-    startRotationZ: 4
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - book_rack
-  - itemId: notebook_7
-    displayName: notebook
-    category: 1
-    sprite: {fileID: 21300000, guid: 2ef38fbcec3d36344a34a22f2ffc1d0f, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
-    startPosition: {x: 0, y: -2.47}
-    itemSize: {x: 0.62, y: 0.62}
-    startRotationZ: -21
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - book_rack
-  - itemId: sketchbook_8
-    displayName: sketchbook
-    category: 1
-    sprite: {fileID: 21300000, guid: 9d9629db5a7e2fa4794a4d6892d8a17c, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
-    startPosition: {x: 0.98, y: -2.47}
-    itemSize: {x: 0.77, y: 0.77}
-    startRotationZ: -2
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - book_rack
-  - itemId: novel_9
-    displayName: novel
-    category: 1
-    sprite: {fileID: 21300000, guid: d3c42cc8c1f672047a33cca43f2e9f33, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: 1.96, y: -2.47}
-    itemSize: {x: 0.47, y: 0.47}
-    startRotationZ: 17
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - book_rack
-  - itemId: notebook_10
-    displayName: notebook
-    category: 1
-    sprite: {fileID: 21300000, guid: 2ef38fbcec3d36344a34a22f2ffc1d0f, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-    startPosition: {x: -1.96, y: -3.0900002}
-    itemSize: {x: 0.62, y: 0.62}
-    startRotationZ: -8
-    allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -289,6 +172,7 @@ MonoBehaviour:
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 1
     storySnippet: The brass key opens the library's rare book cabinet.
     validZoneIds: []

@@ -13,7 +13,8 @@ namespace TidyRoom.UI
     /// Lets the player pick from Levels 1-24 (with lock states & star counts)
     /// and optional Timed Mode, passing the chosen LevelData into LevelSessionContext.
     /// </summary>
-    public class LevelSelectUI : MonoBehaviour
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+    public partial class LevelSelectUI : MonoBehaviour
     {
         [SerializeField] private List<LevelData> levels = new List<LevelData>();
         [SerializeField] private List<Button> levelButtons = new List<Button>();
@@ -28,6 +29,7 @@ namespace TidyRoom.UI
         public LevelData Current => levels[GetCurrentUnlockedIndex()];
         public List<LevelData> Rooms => levels;
         RectTransform pulse;
+        GameObject introPanel;
         Material lockedPhoto;
         bool styled;
 
@@ -121,9 +123,16 @@ namespace TidyRoom.UI
                 if(now)
                 {
                     pulse=badge.rectTransform;
-                    Pic(rect,"round",0,-48,330,20,Ink).name="CardProgress";
-                    float w=320*ProgressionManager.Instance.BestFraction(data.levelId);
-                    if(w>0) Pic(rect,"round",-160+w*.5f,-48,w,12,Green);
+                    var track=Pic(rect,"round",0,-48,330,20,Ink);
+                    track.name="CardProgress";
+                    track.pixelsPerUnitMultiplier=3.5f;
+                    float w=320*Mathf.Clamp01(ProgressionManager.Instance.BestFraction(data.levelId));
+                    if(w>0)
+                    {
+                        var fill=Pic(rect,"round",-160+w*.5f,-48,w,12,Green);
+                        fill.name="CardProgressFill";
+                        fill.pixelsPerUnitMultiplier=6;
+                    }
                     if(lastWin!=null) StartCoroutine(Reveal(rect));
                 }
             }
@@ -174,10 +183,11 @@ namespace TidyRoom.UI
             if (levels == null || index < 0 || index >= levels.Count) return;
             if (!IsLevelUnlocked(index)) return;
 
-            if (transform.Find("Intro")) return;
+            if (introPanel) return;
             var data=levels[index];
             var intro=Pic(transform,"round",0,0,2800,3200,new Color(.17f,.08f,.22f,.68f));
             intro.name="Intro";
+            introPanel=intro.gameObject;
             intro.raycastTarget=true;
             var root=Modal(intro.gameObject,913,1350);
             Text(root,data.levelTitle,0,541,778,125,68,Ink);
@@ -191,7 +201,16 @@ namespace TidyRoom.UI
                 LevelSessionContext.SetLevel(data,timedMode,false);
                 SceneManager.LoadScene(gameplaySceneName);
             },58);
-            ActionButton(root,"BackToRooms","Back",0,-547,413,119,Honey,()=>Destroy(intro.gameObject),45);
+            ActionButton(root,"BackToRooms","Back",0,-547,413,119,Honey,()=>CloseIntro(),45);
+        }
+
+        public bool CloseIntro()
+        {
+            if (!introPanel || !introPanel.activeInHierarchy) return false;
+            introPanel.SetActive(false);
+            Destroy(introPanel);
+            introPanel=null;
+            return true;
         }
 
         public int GetBestStarsForLevel(int index)

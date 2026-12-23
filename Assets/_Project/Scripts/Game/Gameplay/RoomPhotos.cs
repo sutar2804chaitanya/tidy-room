@@ -65,6 +65,23 @@ namespace TidyRoom.Gameplay
             File.WriteAllBytes(path,photo);
         }
 
+        // Called only from the player's second, explicit reset confirmation.
+        public static void Clear(int count)
+        {
+            for(int number=1;number<=count;number++)
+            {
+                try
+                {
+                    File.Delete(PathFor(number,false));
+                    File.Delete(PathFor(number,true));
+                }
+                catch(System.Exception e) when (e is IOException || e is System.UnauthorizedAccessException)
+                {
+                    Debug.LogWarning("Unable to remove room photo. "+e.Message);
+                }
+            }
+        }
+
         public static Texture2D Read(int number,bool after)
         {
             string path=PathFor(number,after);

@@ -1,0 +1,133 @@
+﻿RoomFlowCheck.Run
+[Validator] SUCCESS: All 24 level definitions and both saved scene references passed.
+[FlowCheck] PASS looping music, independent effects, all settings and disk persistence
+[FlowCheck] PASS eight friends, 24 locked notes
+[FlowCheck] Enter level_01_bedroom
+[FlowCheck] PASS packing bounds, adjacent cells, L hole, collision, rotated bar, offset pivot, invalid return, undo and reposition at three sizes
+[FlowCheck] 1000 steady drag updates allocated 0 managed bytes on the editor thread
+[FlowCheck] PASS multi-frame drag, lift, glow, snap, landing bounce, pooled sparkles and undo
+[FlowCheck] PASS storage tap 1 without modifying save photo or rewards
+[FlowCheck] PASS moving all equipped decor and returning each piece to its default
+[FlowCheck] PASS wall and floor rejection with original decor positions preserved
+[FlowCheck] PASS star thresholds for mistakes and paid hints
+[FlowCheck] PASS level_01_bedroom
+[FlowCheck] Enter level_02_kitchen
+[FlowCheck] PASS level_02_kitchen
+[FlowCheck] Enter level_03_bathroom
+[FlowCheck] PASS level_03_bathroom
+[FlowCheck] Enter level_04_livingroom
+[FlowCheck] PASS level_04_livingroom
+[FlowCheck] Enter level_05_kidsroom
+[FlowCheck] PASS level_05_kidsroom
+[FlowCheck] Enter level_06_bathroom
+[FlowCheck] PASS level_06_bathroom
+[FlowCheck] Enter level_07_kitchen
+[FlowCheck] PASS level_07_kitchen
+[FlowCheck] Enter level_08_kidsroom
+[FlowCheck] PASS storage tap 8 without modifying save photo or rewards
+[FlowCheck] PASS level_08_kidsroom
+[FlowCheck] Enter level_09_office
+[FlowCheck] PASS level_09_office
+[FlowCheck] Enter level_10_artstudio
+[SurfaceCheck] 10 palette studio_shelf visible=(x:1.334, y:-1.017, width:0.940, height:0.808) depth=9 mounted=False
+[SurfaceCheck] 10 brushes_v1 pegboard visible=(x:-2.500, y:0.701, width:0.631, height:0.960) depth=5 mounted=True
+[SurfaceCheck] 10 paint_jars studio_shelf visible=(x:1.423, y:0.913, width:0.774, height:0.612) depth=6 mounted=False
+[SurfaceCheck] 10 palette_v1 studio_shelf visible=(x:0.229, y:-0.910, width:0.940, height:0.808) depth=9 mounted=False
+[SurfaceCheck] 10 canvas_v1 easel visible=(x:-1.743, y:-1.680, width:0.860, height:0.767) depth=7 mounted=True
+[SurfaceCheck] 10 brushes pegboard visible=(x:-1.434, y:0.673, width:0.631, height:0.960) depth=5 mounted=True
+[SurfaceCheck] 10 canvas easel visible=(x:-1.888, y:-0.857, width:0.834, height:0.744) depth=6 mounted=True
+[FlowCheck] PASS level_10_artstudio
+[FlowCheck] Enter level_11_office
+[FlowCheck] PASS level_11_office
+[FlowCheck] Enter level_12_artstudio
+[SurfaceCheck] 12 paint_jars studio_shelf visible=(x:2.012, y:0.147, width:0.514, height:0.406) depth=8 mounted=False
+[SurfaceCheck] 12 brushes pegboard visible=(x:1.254, y:1.095, width:0.631, height:0.960) depth=5 mounted=True
+[SurfaceCheck] 12 paint_jars_v1 studio_shelf visible=(x:2.558, y:0.147, width:0.514, height:0.406) depth=8 mounted=False
+[SurfaceCheck] 12 canvas_v1 easel visible=(x:-2.166, y:0.638, width:0.472, height:0.420) depth=6 mounted=True
+[SurfaceCheck] 12 canvas_v2 easel visible=(x:-2.668, y:0.666, width:0.472, height:0.420) depth=6 mounted=True
+[SurfaceCheck] 12 palette_v1 studio_shelf visible=(x:0.918, y:0.147, width:0.509, height:0.437) depth=8 mounted=False
+[SurfaceCheck] 12 palette studio_shelf visible=(x:1.459, y:0.147, width:0.509, height:0.437) depth=8 mounted=False
+[SurfaceCheck] 12 brushes_v1 pegboard visible=(x:2.207, y:1.112, width:0.631, height:0.960) depth=5 mounted=True
+[SurfaceCheck] 12 canvas easel visible=(x:-2.448, y:-0.056, width:0.759, height:0.676) depth=7 mounted=True
+[FlowCheck] PASS level_12_artstudio
+[FlowCheck] Enter level_13_bedroom
+[SurfaceCheck] 13 pillow_10 bed visible=(x:2.461, y:-0.280, width:0.586, height:0.465) depth=5 mounted=False
+[SurfaceCheck] 13 throw_blanket_1 bed visible=(x:1.336, y:-0.657, width:0.540, height:0.438) depth=9 mounted=False
+[SurfaceCheck] 13 pillow_5 bed visible=(x:1.837, y:-0.276, width:0.586, height:0.465) depth=5 mounted=False
+[SurfaceCheck] 13 plushie_8 bed visible=(x:2.532, y:-0.645, width:0.447, height:0.575) depth=9 mounted=False
+[SurfaceCheck] 13 throw_blanket_6 bed visible=(x:0.761, y:-0.662, width:0.540, height:0.438) depth=9 mounted=False
+[SurfaceCheck] 13 pillow_0 bed visible=(x:1.214, y:-0.272, width:0.586, height:0.465) depth=5 mounted=False
+[SurfaceCheck] 13 plushie_3 bed visible=(x:1.958, y:-0.651, width:0.447, height:0.575) depth=9 mounted=False
+[FlowCheck] PASS level_13_bedroom
+[FlowCheck] Enter level_14_greenhouse
+[FlowCheck] PASS level_14_greenhouse
+[FlowCheck] Enter level_15_greenhouse
+[FlowCheck] PASS level_15_greenhouse
+[FlowCheck] Enter level_16_bedroom
+[SurfaceCheck] 16 plushie_8 bed visible=(x:2.058, y:-0.550, width:0.421, height:0.541) depth=9 mounted=False
+[SurfaceCheck] 16 pillow_0 bed visible=(x:1.477, y:-0.254, width:0.721, height:0.572) depth=5 mounted=False
+[SurfaceCheck] 16 throw_blanket_11 bed visible=(x:0.094, y:-0.542, width:0.457, height:0.371) depth=9 mounted=False
+[SurfaceCheck] 16 pillow_10 bed visible=(x:2.244, y:-0.257, width:0.721, height:0.572) depth=5 mounted=False
+[SurfaceCheck] 16 pillow_5 bed visible=(x:0.711, y:-0.250, width:0.721, height:0.572) depth=5 mounted=False
+[SurfaceCheck] 16 throw_blanket_6 bed visible=(x:0.580, y:-0.544, width:0.457, height:0.371) depth=9 mounted=False
+[SurfaceCheck] 16 throw_blanket_1 bed visible=(x:1.067, y:-0.546, width:0.457, height:0.371) depth=9 mounted=False
+[SurfaceCheck] 16 plushie_13 bed visible=(x:2.545, y:-0.551, width:0.421, height:0.541) depth=9 mounted=False
+[SurfaceCheck] 16 plushie_3 bed visible=(x:1.571, y:-0.548, width:0.421, height:0.541) depth=9 mounted=False
+[FlowCheck] PASS level_16_bedroom
+[FlowCheck] Enter level_17_kitchen
+[FlowCheck] PASS level_17_kitchen
+[FlowCheck] Enter level_18_kidsroom
+[FlowCheck] PASS storage tap 18 without modifying save photo or rewards
+[FlowCheck] PASS level_18_kidsroom
+[FlowCheck] Enter level_19_livingroom
+[FlowCheck] PASS level_19_livingroom
+[FlowCheck] Enter level_20_office
+[FlowCheck] PASS level_20_office
+[FlowCheck] Enter level_21_artstudio
+[FlowCheck] PASS level_21_artstudio
+[FlowCheck] Enter level_22_bathroom
+[FlowCheck] PASS level_22_bathroom
+[FlowCheck] Enter level_23_livingroom
+[FlowCheck] PASS level_23_livingroom
+[FlowCheck] Enter level_24_greenhouse
+[FlowCheck] PASS level_24_greenhouse
+[FlowCheck] PASS 36 alternate destinations and 50 stain hit tests
+[FlowCheck] Enter level_24_greenhouse
+[FlowCheck] PASS timed loss
+[FlowCheck] Enter level_24_greenhouse
+[FlowCheck] PASS replay after timeout, pause to rooms, then Daily Tidy
+[FlowCheck] Enter level_16_bedroom
+[FlowCheck] Enter level_16_bedroom
+[FlowCheck] PASS a final drop after all stains were already clean
+[FlowCheck] PASS daily and replay
+[FlowCheck] PASS progress, purchases, positions, missions and keepsakes reloaded from disk
+[FlowCheck] PASS eight friends, 24 earned notes
+[FlowCheck] PASS 24 photos and corresponding keepsakes
+[FlowCheck] PASS album and weekly claim buttons
+[FlowCheck] PASS expired daily and weekly claims, streak cap
+[FlowCheck] PASS cancel and confirm profile reset, music preference, simulated consecutive and missed days
+[FlowCheck] 288 raycast-checked control presses, 180 tray colliders checked at three points
+[FlowCheck] 1553 label checks, 0 distinct text overflows
+RoomFlowCheck.CheckCollection
+[Validator] SUCCESS: All 24 level definitions and both saved scene references passed.
+[FlowCheck] PASS offline Friends, rankings and access to weekly missions
+[FlowCheck] PASS looping music, independent effects, all settings and disk persistence
+[FlowCheck] PASS eight friends, 24 locked notes
+[FlowCheck] PASS partial room progress below the photo at 42%
+[FlowCheck] Enter level_01_bedroom
+[FlowCheck] Enter level_01_bedroom
+[FlowCheck] PASS packing bounds, adjacent cells, L hole, collision, rotated bar, offset pivot, invalid return, undo and reposition at three sizes
+[FlowCheck] 1000 steady drag updates allocated 0 managed bytes on the editor thread
+[FlowCheck] PASS multi-frame drag, lift, glow, snap, landing bounce, pooled sparkles and undo
+[FlowCheck] PASS a final drop after all stains were already clean
+[FlowCheck] PASS storage tap 1 without modifying save photo or rewards
+[FlowCheck] PASS moving all equipped decor and returning each piece to its default
+[FlowCheck] PASS wall and floor rejection with original decor positions preserved
+[FlowCheck] PASS star thresholds for mistakes and paid hints
+[FlowCheck] PASS level_01_bedroom
+[FlowCheck] PASS return, crown, check, unlock, pulse and finale scroll
+[FlowCheck] PASS first and second friendship ranks, replay and disk reload
+[FlowCheck] PASS clean Play Mode restart without stale session, input or test profile
+[FlowCheck] PASS new player, idle wiggle, fold, optional keepsake, three stars, warm light, pet jump and animated tap without purchases
+[FlowCheck] 84 raycast-checked control presses, 48 tray colliders checked at three points
+[FlowCheck] 824 label checks, 0 distinct text overflows

@@ -31,16 +31,69 @@ namespace TidyRoom.Editor
             }
 
             int errors = 0;
+            var roomIds=new HashSet<string>();
+            var memories=new HashSet<Sprite>();
             foreach (string guid in guids)
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 LevelData level = AssetDatabase.LoadAssetAtPath<LevelData>(path);
-                if (level == null) continue;
+                if (!level || !level.backgroundClean || !level.backgroundMessy || !roomIds.Add(level.levelId) ||
+                    string.IsNullOrWhiteSpace(level.chapterStory) || !level.chapterStory.Contains(level.characterName))
+                {
+                    Debug.LogError($"[Validator] Incomplete room art, story or duplicate ID at {path}.");
+                    errors++;
+                    continue;
+                }
+                var memory=level.items.Find(i=>i.isHiddenStoryItem);
+                if(memory==null || !memory.sprite || !memories.Add(memory.sprite) || string.IsNullOrWhiteSpace(memory.storySnippet))
+                {
+                    Debug.LogError($"[Validator] Missing or repeated keepsake in {path}.");
+                    errors++;
+                }
 
                 HashSet<string> zoneIds = new HashSet<string>();
                 foreach (DropZoneData z in level.zones)
                 {
-                    if (!string.IsNullOrEmpty(z.zoneId)) zoneIds.Add(z.zoneId);
+                    if (string.IsNullOrEmpty(z.zoneId) || !zoneIds.Add(z.zoneId) || z.size.x<=0 || z.size.y<=0)
+                    {
+                        Debug.LogError($"[Validator] {path} invalid or duplicate target {z.zoneId}",level);
+                        errors++;
+                    }
+                    if(!level.items.Exists(p=>p.validZoneIds.Contains(z.zoneId))) continue;
+                    var surface=Core.DragDrop.PlacementGeometry.Lookup(level.number,z.zoneId);
+                    if(surface==null)
+                    {
+                        Debug.LogError($"[Validator] {path} missing support metadata for {z.zoneId}",level);
+                        errors++;
+                        continue;
+                    }
+                    int count=0;
+                    foreach(var line in surface.lines)
+                    {
+                        if(line.count<1 || line.endX<=line.x || line.clearance<=0 || line.depth<=Core.DragDrop.RoomOrder.Bin || line.depth>=Core.DragDrop.RoomOrder.Stains)
+                        {
+                            Debug.LogError($"[Validator] {path} invalid support line for {z.zoneId}",level);
+                            errors++;
+                        }
+                        count+=line.count;
+                    }
+                    foreach(var piece in level.items)
+                    {
+                        if(count==0 || !piece.validZoneIds.Contains(z.zoneId) || !piece.sprite) continue;
+                        var size=Core.DragDrop.PlacementGeometry.SizeFor(piece.sprite.name);
+                        if(size==null || size.minimum<=0 || size.target<size.minimum ||
+                            !System.Array.Exists(surface.lines,l=>l.Allows(piece.sprite.name)))
+                        {
+                            Debug.LogError($"[Validator] {path} no suitable size or support for {piece.itemId} ({piece.sprite.name}) on {z.zoneId}",level);
+                            errors++;
+                        }
+                    }
+                    if(count!=z.customSlots.Count || !System.Enum.TryParse<Core.DragDrop.SupportKind>(surface.kind,out var kind) ||
+                        (kind==Core.DragDrop.SupportKind.Container)!=(z.behavior==ZoneBehavior.Container))
+                    {
+                        Debug.LogError($"[Validator] {path} inconsistent support geometry for {z.zoneId}",level);
+                        errors++;
+                    }
                 }
 
                 if (zoneIds.Count == 0)
@@ -55,6 +108,11 @@ namespace TidyRoom.Editor
 
                 foreach (RoomItemData item in level.items)
                 {
+                    if (!item.sprite)
+                    {
+                        Debug.LogError($"[Validator] {level.levelId} lacks art for {item.itemId}.");
+                        errors++;
+                    }
                     if (!itemIds.Add(item.itemId))
                     {
                         Debug.LogError($"[Validator] {level.levelId}: Duplicate itemId '{item.itemId}'.");
@@ -84,10 +142,15 @@ namespace TidyRoom.Editor
                     bool hasReachableZone = false;
                     foreach (string zid in item.validZoneIds)
                     {
-                        if (zoneIds.Contains(zid))
+                        var support=Core.DragDrop.PlacementGeometry.Lookup(level.number,zid);
+                        if (zoneIds.Contains(zid) && support!=null && support.Allows(item.category))
                         {
                             hasReachableZone = true;
-                            break;
+                        }
+                        else
+                        {
+                            Debug.LogError($"[Validator] {path} {item.itemId} cannot use {zid} as {item.category}",level);
+                            errors++;
                         }
                     }
 
@@ -111,7 +174,8 @@ namespace TidyRoom.Editor
                         Debug.LogError($"[Validator] {level.levelId}: Clue '{clue.clueId}' references missing item '{clue.targetItemId}'.");
                         errors++;
                     }
-                    if (!zoneIds.Contains(clue.preferredZoneId))
+                    if (!zoneIds.Contains(clue.preferredZoneId) ||
+                        !level.items.Exists(item=>item.itemId==clue.targetItemId && item.validZoneIds.Contains(clue.preferredZoneId)))
                     {
                         Debug.LogError($"[Validator] {level.levelId}: Clue '{clue.clueId}' references missing zone '{clue.preferredZoneId}'.");
                         errors++;
@@ -123,7 +187,7 @@ namespace TidyRoom.Editor
 
             if (errors == 0)
             {
-                Debug.Log($"[Validator] SUCCESS: All {guids.Length} levels and both scenes are valid and completable!");
+                Debug.Log($"[Validator] SUCCESS: All {guids.Length} level definitions and both saved scene references passed.");
                 return true;
             }
 
@@ -142,10 +206,10 @@ namespace TidyRoom.Editor
                 return 1;
             }
 
-            LevelSelectUI ls = Object.FindFirstObjectByType<LevelSelectUI>(FindObjectsInactive.Include);
+            LevelSelectUI ls = Object.FindAnyObjectByType<LevelSelectUI>(FindObjectsInactive.Include);
             errors += CheckSerializedLevelList(ls, "levels", 24, "00_MainMenu -> LevelSelectUI");
 
-            DailyChallengeManager dc = Object.FindFirstObjectByType<DailyChallengeManager>(FindObjectsInactive.Include);
+            DailyChallengeManager dc = Object.FindAnyObjectByType<DailyChallengeManager>(FindObjectsInactive.Include);
             errors += CheckSerializedLevelList(dc, "challengePool", 24, "00_MainMenu -> DailyChallengeManager");
 
             Scene playScene = EditorSceneManager.OpenScene("Assets/_Project/Scenes/01_Gameplay.unity", OpenSceneMode.Single);
@@ -155,14 +219,14 @@ namespace TidyRoom.Editor
                 return errors + 1;
             }
 
-            LevelManager lm = Object.FindFirstObjectByType<LevelManager>(FindObjectsInactive.Include);
+            LevelManager lm = Object.FindAnyObjectByType<LevelManager>(FindObjectsInactive.Include);
             if (lm == null || lm.currentLevel == null)
             {
                 Debug.LogError("[Validator] 01_Gameplay -> LevelManager.currentLevel is null!");
                 errors++;
             }
 
-            ResultsUI res = Object.FindFirstObjectByType<ResultsUI>(FindObjectsInactive.Include);
+            ResultsUI res = Object.FindAnyObjectByType<ResultsUI>(FindObjectsInactive.Include);
             errors += CheckSerializedLevelList(res, "orderedLevels", 24, "01_Gameplay -> ResultsUI");
 
             return errors;

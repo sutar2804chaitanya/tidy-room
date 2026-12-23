@@ -31,8 +31,14 @@ namespace TidyRoom.Editor
                 importer.SetPlatformTextureSettings(platform);
                 return;
             }
-            importer.textureType = TextureImporterType.Default;
-            importer.npotScale = TextureImporterNPOTScale.ToNearest;
+            bool hand=assetPath.EndsWith("/TutorialHand.png");
+            importer.textureType = hand ? TextureImporterType.Sprite : TextureImporterType.Default;
+            if (hand)
+            {
+                importer.spriteImportMode=SpriteImportMode.Single;
+                importer.spritePixelsPerUnit=238;
+            }
+            importer.npotScale = hand ? TextureImporterNPOTScale.None : TextureImporterNPOTScale.ToNearest;
             importer.alphaIsTransparency = true;
             importer.mipmapEnabled = importer.isReadable = false;
             importer.wrapMode = TextureWrapMode.Clamp;

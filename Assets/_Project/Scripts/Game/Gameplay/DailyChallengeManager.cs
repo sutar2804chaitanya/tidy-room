@@ -10,7 +10,8 @@ namespace TidyRoom.Gameplay
     /// Uses today's local date as a deterministic seed so everyone gets a fresh
     /// room challenge each day without needing a backend server.
     /// </summary>
-    public class DailyChallengeManager : MonoBehaviour
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+    public partial class DailyChallengeManager : MonoBehaviour
     {
         public static DailyChallengeManager Instance { get; private set; }
 

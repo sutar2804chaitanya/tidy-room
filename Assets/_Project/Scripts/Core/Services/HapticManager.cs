@@ -2,7 +2,8 @@ using UnityEngine;
 
 namespace Core.Services
 {
-    public static class HapticManager
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+    public static partial class HapticManager
     {
         public static bool Enabled { get; set; } = true;
         static float lastImpact = -1;

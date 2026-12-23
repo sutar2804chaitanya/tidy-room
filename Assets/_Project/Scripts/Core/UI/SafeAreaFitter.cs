@@ -42,7 +42,7 @@ namespace Core.UI
             var canvas = GetComponentInParent<Canvas>();
             // Keep all controls above world-space sprites, including when
             // the canvas is rendered into a camera target.
-            canvas.sortingOrder = 300;
+            canvas.sortingOrder = Core.DragDrop.RoomOrder.Ui;
             var scaler = canvas.GetComponent<UnityEngine.UI.CanvasScaler>();
             scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ConstantPixelSize;
             float scale = Mathf.Min(safeArea.width / 1080f, safeArea.height / 1920f);

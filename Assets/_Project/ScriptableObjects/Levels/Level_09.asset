@@ -45,35 +45,24 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: 0.31, y: 0.19}
-      scaleMultiplier: 0.81
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: -1.01, y: -0.02}
-      scaleMultiplier: 0.65
+    - bottomCenter: {x: -2.0741801, y: -0.32691}
+      maxSize: {x: 1.2174599, y: 0.94691}
+      rotationZ: -2
+      sortingOrder: 6
+    - bottomCenter: {x: -0.969455, y: -0.07891}
+      maxSize: {x: 0.84545, y: 0.59745}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: 0.88, y: 0.30}
-      scaleMultiplier: 0.81
+    - bottomCenter: {x: -0.04509002, y: 0.07891}
+      maxSize: {x: 0.87928, y: 0.744}
       rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: -0.37, y: 0.14}
-      scaleMultiplier: 0.62
+      sortingOrder: 6
+    - bottomCenter: {x: 0.834185, y: 0.22545}
+      maxSize: {x: 0.73273, y: 0.69891}
       rotationZ: 0
-      sortingOrder: 8
-    - localOffset: {x: -1.48, y: -0.04}
-      scaleMultiplier: 0.56
-      rotationZ: 0
-      sortingOrder: 9
-    - localOffset: {x: -0.08, y: -0.11}
-      scaleMultiplier: 0.52
-      rotationZ: 0
-      sortingOrder: 10
-    - localOffset: {x: -0.68, y: -0.22}
-      scaleMultiplier: 0.55
-      rotationZ: 0
-      sortingOrder: 11
+      sortingOrder: 6
   - zoneId: file_cabinet
     label: Desk drawers
     position: {x: 0.63, y: -0.91}
@@ -82,6 +71,7 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: book_rack
     label: Bookshelf
@@ -91,13 +81,10 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.44, y: 0.20}
-      scaleMultiplier: 0.64
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: 0.13, y: 0.15}
-      scaleMultiplier: 0.64
+    - bottomCenter: {x: 1.668365, y: 1.09345}
+      maxSize: {x: 0.89055, y: 0.52982}
       rotationZ: 0
       sortingOrder: 6
   - zoneId: dustbin
@@ -108,7 +95,9 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 1
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
+  roomGrid: {x: 0, y: 0}
   stains:
   - stainId: stain_9_0
     position: {x: 0.93, y: -1.86}
@@ -126,6 +115,7 @@ MonoBehaviour:
     itemSize: {x: 1.05, y: 0.9}
     startRotationZ: -22
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -140,6 +130,7 @@ MonoBehaviour:
     itemSize: {x: 0.85, y: 0.95}
     startRotationZ: -3
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -155,6 +146,7 @@ MonoBehaviour:
     itemSize: {x: 0.85, y: 0.95}
     startRotationZ: 16
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -170,6 +162,7 @@ MonoBehaviour:
     itemSize: {x: 0.8, y: 0.65}
     startRotationZ: -9
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -184,24 +177,11 @@ MonoBehaviour:
     itemSize: {x: 0.75, y: 0.75}
     startRotationZ: 10
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - dustbin
-  - itemId: laptop_v1
-    displayName: Spare Laptop
-    category: 4
-    sprite: {fileID: 21300000, guid: 67833adf6292684469bc3f205c800fd7, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-    startPosition: {x: -1.96, y: -2.47}
-    itemSize: {x: 0.96599996, y: 0.828}
-    startRotationZ: -15
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - desk_center
   - itemId: client_folder_v1
     displayName: Spare Client Folder
     category: 4
@@ -212,25 +192,11 @@ MonoBehaviour:
     itemSize: {x: 0.78200006, y: 0.874}
     startRotationZ: 4
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - file_cabinet
-    - desk_center
-  - itemId: notebook_v1
-    displayName: Spare Notebook
-    category: 1
-    sprite: {fileID: 21300000, guid: 2ef38fbcec3d36344a34a22f2ffc1d0f, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
-    startPosition: {x: 0, y: -2.47}
-    itemSize: {x: 0.78200006, y: 0.874}
-    startRotationZ: -21
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - book_rack
     - desk_center
   - itemId: alex_letter_9
     displayName: Pearls
@@ -242,6 +208,7 @@ MonoBehaviour:
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 1
     storySnippet: A string of pearls marks the page about Grandma.
     validZoneIds: []

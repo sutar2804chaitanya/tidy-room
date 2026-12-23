@@ -45,6 +45,7 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: bookshelf
     label: Bookshelf
@@ -54,31 +55,8 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 1
-    customSlots:
-    - localOffset: {x: -0.14, y: 0.42}
-      scaleMultiplier: 0.52
-      rotationZ: 0
-      sortingOrder: 4
-    - localOffset: {x: 0.18, y: 0.42}
-      scaleMultiplier: 0.52
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: -0.14, y: -0.18}
-      scaleMultiplier: 0.52
-      rotationZ: 0
-      sortingOrder: 6
-    - localOffset: {x: 0.18, y: -0.18}
-      scaleMultiplier: 0.52
-      rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: -0.14, y: -0.78}
-      scaleMultiplier: 0.52
-      rotationZ: 0
-      sortingOrder: 8
-    - localOffset: {x: 0.18, y: -0.78}
-      scaleMultiplier: 0.52
-      rotationZ: 0
-      sortingOrder: 9
+    gridSize: {x: 0, y: 0}
+    customSlots: []
   - zoneId: desk_left
     label: Desk Left
     position: {x: -0.8, y: 0.3}
@@ -87,6 +65,7 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: toy_box
     label: Toy Box
@@ -96,6 +75,7 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: bed
     label: Bed
@@ -105,43 +85,28 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -1.03, y: 0.05}
-      scaleMultiplier: 0.63
-      rotationZ: 0
+    - bottomCenter: {x: 1.2738149, y: -0.20291}
+      maxSize: {x: 0.98072994, y: 0.83418}
+      rotationZ: 6
       sortingOrder: 5
-    - localOffset: {x: -0.37, y: 0.04}
-      scaleMultiplier: 0.64
-      rotationZ: 0
-      sortingOrder: 6
-    - localOffset: {x: 0.48, y: 0.20}
-      scaleMultiplier: 0.68
-      rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: 0.08, y: 0.01}
-      scaleMultiplier: 0.55
-      rotationZ: 0
-      sortingOrder: 8
-    - localOffset: {x: -0.37, y: 0.17}
-      scaleMultiplier: 0.64
-      rotationZ: 0
+    - bottomCenter: {x: 2.333455, y: -0.20291}
+      maxSize: {x: 1.01455, y: 0.84545}
+      rotationZ: -7
+      sortingOrder: 5
+    - bottomCenter: {x: 0.473455, y: -0.58618}
+      maxSize: {x: 0.94691, y: 0.69891}
+      rotationZ: 6
       sortingOrder: 9
-    - localOffset: {x: 1.07, y: 0.19}
-      scaleMultiplier: 0.69
-      rotationZ: 0
+    - bottomCenter: {x: 1.612, y: -0.57491}
+      maxSize: {x: 0.8116399, y: 0.75527}
+      rotationZ: 3
       sortingOrder: 10
-    - localOffset: {x: -1.19, y: -0.21}
-      scaleMultiplier: 0.53
-      rotationZ: 0
-      sortingOrder: 11
-    - localOffset: {x: -0.37, y: 0.29}
-      scaleMultiplier: 0.64
-      rotationZ: 0
-      sortingOrder: 12
-    - localOffset: {x: 0.79, y: -0.21}
-      scaleMultiplier: 0.6
-      rotationZ: 0
-      sortingOrder: 13
+    - bottomCenter: {x: 2.55891, y: -0.56364}
+      maxSize: {x: 0.80035996, y: 0.71018}
+      rotationZ: -4
+      sortingOrder: 9
   - zoneId: dustbin
     label: Dustbin
     position: {x: -2, y: -2}
@@ -150,7 +115,9 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 1
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
+  roomGrid: {x: 0, y: 0}
   stains:
   - stainId: stain_16_0
     position: {x: -0.37, y: -2.09}
@@ -178,6 +145,7 @@ MonoBehaviour:
     itemSize: {x: 0.95, y: 0.9}
     startRotationZ: -22
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -192,6 +160,7 @@ MonoBehaviour:
     itemSize: {x: 0.9, y: 0.95}
     startRotationZ: -3
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -206,6 +175,7 @@ MonoBehaviour:
     itemSize: {x: 0.85, y: 0.95}
     startRotationZ: 16
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -220,6 +190,7 @@ MonoBehaviour:
     itemSize: {x: 0.8, y: 0.9}
     startRotationZ: -9
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -234,6 +205,7 @@ MonoBehaviour:
     itemSize: {x: 0.75, y: 0.9}
     startRotationZ: 10
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -248,20 +220,7 @@ MonoBehaviour:
     itemSize: {x: 0.9, y: 0.9}
     startRotationZ: -15
     allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - bed
-  - itemId: throw_blanket_6
-    displayName: throw blanket
-    category: 0
-    sprite: {fileID: 21300000, guid: 47e4e1aa6f058774ea42fbed9fd721fc, type: 3}
-    foldedSprite: {fileID: 21300000, guid: 95df26e81f8a467429201bfd2a4e3eb9, type: 3}
-    placeholderColor: {r: 1, g: 0, b: 1, a: 1}
-    startPosition: {x: -0.98, y: -2.47}
-    itemSize: {x: 1, y: 0.8}
-    startRotationZ: 4
-    allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -276,6 +235,7 @@ MonoBehaviour:
     itemSize: {x: 0.7, y: 0.7}
     startRotationZ: -21
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -290,6 +250,7 @@ MonoBehaviour:
     itemSize: {x: 0.874, y: 0.828}
     startRotationZ: -2
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -304,38 +265,11 @@ MonoBehaviour:
     itemSize: {x: 0.828, y: 0.874}
     startRotationZ: 17
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - wardrobe
-  - itemId: pillow_10
-    displayName: pillow
-    category: 5
-    sprite: {fileID: 21300000, guid: 6f5e7f0e72204604fb00eae635f5e15e, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
-    startPosition: {x: -1.96, y: -3.0900002}
-    itemSize: {x: 0.78200006, y: 0.874}
-    startRotationZ: -8
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - bed
-  - itemId: throw_blanket_11
-    displayName: throw blanket
-    category: 0
-    sprite: {fileID: 21300000, guid: 47e4e1aa6f058774ea42fbed9fd721fc, type: 3}
-    foldedSprite: {fileID: 21300000, guid: 95df26e81f8a467429201bfd2a4e3eb9, type: 3}
-    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
-    startPosition: {x: -0.98, y: -3.0900002}
-    itemSize: {x: 0.736, y: 0.828}
-    startRotationZ: 11
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - bed
   - itemId: shirt_blue_12
     displayName: shirt blue
     category: 0
@@ -346,24 +280,11 @@ MonoBehaviour:
     itemSize: {x: 0.69, y: 0.828}
     startRotationZ: -14
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - wardrobe
-  - itemId: plushie_13
-    displayName: plushie
-    category: 5
-    sprite: {fileID: 21300000, guid: 6b1f92336da98e04a8848333a5a13e2f, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: 0.98, y: -3.0900002}
-    itemSize: {x: 0.828, y: 0.828}
-    startRotationZ: 5
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - bed
   - itemId: maya_ticket_16
     displayName: Keepsake Photo
     category: 5
@@ -374,6 +295,7 @@ MonoBehaviour:
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 1
     storySnippet: The photo shows the very first guests at the new house.
     validZoneIds: []

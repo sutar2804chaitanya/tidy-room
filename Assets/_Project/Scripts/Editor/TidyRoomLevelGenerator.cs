@@ -111,12 +111,6 @@ namespace TidyRoom.Editor
                 level.clues = new List<ClueEntry>(clues);
                 level.zones = CloneZones(zones, snapScale: t == 2 ? 0.88f : 1.0f);
 
-                if (num == 2)
-                {
-                    var rack = level.zones.Find(z => z.zoneId == "dish_rack");
-                    for (int j = 0; j < 3; j++)
-                        rack.customSlots.Add(new ZoneSlotData { localOffset = new Vector2(0, j * .12f), scaleMultiplier = .72f, sortingOrder = 5 + j });
-                }
                 if (num == 3) stainCounts[t] = 3;
                 level.stains = new List<StainData>();
                 for (int s = 0; s < stainCounts[t]; s++)
@@ -172,8 +166,90 @@ namespace TidyRoom.Editor
                     level.items.TrueForAll(i=>i.validZoneIds.TrueForAll(id=>tunedZones.Exists(z=>z.zoneId==id))))
                     level.zones=tunedZones;
                 if (marks!=null && marks.Count==level.stains.Count) level.stains=marks;
+                ApplyFurniture(level);
                 EditorUtility.SetDirty(level);
             }
+        }
+
+        // Shared by regeneration and the in-place migration. Keep unique puzzle pieces,
+        // keepsakes, stored items and any duplicate for which real seats exist.
+        static void ApplyFurniture(LevelData level)
+        {
+            if(level.UsesRoomGrid) return;
+            if(level.number==10 || level.number==12)
+            {
+                foreach(var p in level.items)
+                {
+                    if(p.isHiddenStoryItem || p.category!=ItemCategory.ArtSupplies) continue;
+                    if(p.itemId.StartsWith("brushes"))
+                    {
+                        p.sprite=LoadSpriteAt("Assets/_Project/Art/Items/brush_jar.png");
+                        p.displayName="Brush jar";
+                    }
+                    p.validZoneIds=new List<string>{p.itemId.StartsWith("canvas")?"easel":"studio_shelf"};
+                }
+                foreach(var clue in level.clues)
+                    if(clue.targetItemId=="brushes")
+                    {
+                        clue.description="Stand the brush jar with the art supplies.";
+                        clue.preferredZoneId="studio_shelf";
+                    }
+            }
+            foreach(var z in level.zones)
+            {
+                var surface=Core.DragDrop.PlacementGeometry.Lookup(level.number,z.zoneId);
+                z.customSlots=new List<ZoneSlotData>();
+                if(surface==null || surface.lines.Length==0) continue;
+                if(z.behavior==ZoneBehavior.Container) z.behavior=ZoneBehavior.Shelf;
+                if(z.zoneId=="studio_shelf" && level.number!=21) z.label="Art supplies";
+                foreach(var line in surface.lines)
+                {
+                    for(int k=0;k<line.count;k++)
+                    {
+                        float x=line.x+line.Width*(k+.5f);
+                        z.customSlots.Add(new ZoneSlotData {
+                            bottomCenter=new Vector2(x,line.Height(x)-(line.mounted?line.clearance*.5f:0)),
+                            maxSize=new Vector2(line.Width,line.clearance),sortingOrder=line.depth,rotationZ=line.rotation
+                        });
+                    }
+                }
+            }
+            var used=new Dictionary<string,int>();
+            var kept=new List<RoomItemData>();
+            foreach(var piece in level.items)
+            {
+                if(!piece.isHiddenStoryItem)
+                {
+                    string zone=piece.validZoneIds[0];
+                    var surface=Core.DragDrop.PlacementGeometry.Lookup(level.number,zone);
+                    if(surface!=null && surface.lines.Length>0)
+                    {
+                        var art=piece.sprite.name;
+                        string key=zone+"/"+art;
+                        used.TryGetValue(key,out int n);
+                        int capacity=0;
+                        foreach(var line in surface.lines) if(line.Allows(art)) capacity+=line.count;
+                        if(capacity==0) throw new System.InvalidOperationException(level.name+" missing support for "+key);
+                        if(n>=capacity) continue;
+                        used[key]=n+1;
+                    }
+                }
+                kept.Add(piece);
+            }
+            level.items=kept;
+        }
+
+        [MenuItem("Tidy Room/Placement/Sync authored furniture")]
+        public static void SyncFurniture()
+        {
+            for(int n=1;n<=24;n++)
+            {
+                var level=AssetDatabase.LoadAssetAtPath<LevelData>($"{OutputFolder}/Level_{n:00}.asset");
+                ApplyFurniture(level);
+                EditorUtility.SetDirty(level);
+            }
+            if(!TidyRoomLevelValidator.ValidateAllLevels()) throw new System.Exception("Furniture validation failed");
+            AssetDatabase.SaveAssets();
         }
 
         private static string GetChapterName(int levelNum)
@@ -263,18 +339,7 @@ namespace TidyRoom.Editor
         private static List<DropZoneData> BedroomZones()
         {
             DropZoneData shelf = Zone("bookshelf", "Bookshelf", 2.48f, 0.50f, 1.15f, 2.2f, new Color(0.92f, 0.80f, 0.60f, 0.08f), false, ZoneBehavior.Shelf);
-            shelf.customSlots = new List<ZoneSlotData>
-            {
-                // Top board inside bookshelf bay
-                new ZoneSlotData { localOffset = new Vector2(-0.14f, 0.42f), scaleMultiplier = 0.52f, rotationZ = 0f, sortingOrder = 4 },
-                new ZoneSlotData { localOffset = new Vector2(0.18f, 0.42f), scaleMultiplier = 0.52f, rotationZ = 0f, sortingOrder = 5 },
-                // Middle board inside bookshelf bay
-                new ZoneSlotData { localOffset = new Vector2(-0.14f, -0.18f), scaleMultiplier = 0.52f, rotationZ = 0f, sortingOrder = 6 },
-                new ZoneSlotData { localOffset = new Vector2(0.18f, -0.18f), scaleMultiplier = 0.52f, rotationZ = 0f, sortingOrder = 7 },
-                // Lower board inside bookshelf bay
-                new ZoneSlotData { localOffset = new Vector2(-0.14f, -0.78f), scaleMultiplier = 0.52f, rotationZ = 0f, sortingOrder = 8 },
-                new ZoneSlotData { localOffset = new Vector2(0.18f, -0.78f), scaleMultiplier = 0.52f, rotationZ = 0f, sortingOrder = 9 }
-            };
+
 
             return new List<DropZoneData>
             {

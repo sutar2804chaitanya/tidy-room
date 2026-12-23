@@ -45,23 +45,12 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.25, y: 0.50}
-      scaleMultiplier: 0.58
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: 0.23, y: 0.52}
-      scaleMultiplier: 0.58
-      rotationZ: 0
+    - bottomCenter: {x: -2.43491, y: -0.19164}
+      maxSize: {x: 0.86800003, y: 0.84545}
+      rotationZ: -3
       sortingOrder: 6
-    - localOffset: {x: -0.14, y: -0.06}
-      scaleMultiplier: 0.54
-      rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: 0.32, y: -0.04}
-      scaleMultiplier: 0.57
-      rotationZ: 0
-      sortingOrder: 8
   - zoneId: pegboard
     label: Brass hooks
     position: {x: -0.1, y: 1.95}
@@ -70,19 +59,12 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.33, y: -0.11}
-      scaleMultiplier: 0.64
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: 0.01, y: -0.10}
-      scaleMultiplier: 0.64
+    - bottomCenter: {x: -0.056364983, y: 1.28509}
+      maxSize: {x: 0.59745, y: 0.67636}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: 0.35, y: -0.09}
-      scaleMultiplier: 0.64
-      rotationZ: 0
-      sortingOrder: 7
   - zoneId: studio_shelf
     label: Display shelf
     position: {x: 0.61, y: -0.12}
@@ -91,35 +73,16 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -1.49, y: -0.11}
-      scaleMultiplier: 0.55
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: -0.97, y: -0.10}
-      scaleMultiplier: 0.55
+    - bottomCenter: {x: -0.552365, y: -0.496}
+      maxSize: {x: 0.93562996, y: 0.76655}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: -0.48, y: -0.10}
-      scaleMultiplier: 0.55
+    - bottomCenter: {x: 0.42836502, y: -0.48473}
+      maxSize: {x: 0.89055, y: 0.81164}
       rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: -0.02, y: -0.10}
-      scaleMultiplier: 0.55
-      rotationZ: 0
-      sortingOrder: 8
-    - localOffset: {x: 0.94, y: 0.29}
-      scaleMultiplier: 0.56
-      rotationZ: 0
-      sortingOrder: 9
-    - localOffset: {x: 1.44, y: 0.29}
-      scaleMultiplier: 0.55
-      rotationZ: 0
-      sortingOrder: 10
-    - localOffset: {x: 1.90, y: 0.29}
-      scaleMultiplier: 0.56
-      rotationZ: 0
-      sortingOrder: 11
+      sortingOrder: 6
   - zoneId: dustbin
     label: Studio Bin
     position: {x: -2, y: -1.8}
@@ -128,7 +91,9 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 1
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
+  roomGrid: {x: 0, y: 0}
   stains:
   - stainId: stain_21_0
     position: {x: -1.44, y: -1.98}
@@ -156,6 +121,7 @@ MonoBehaviour:
     itemSize: {x: 1.05, y: 1}
     startRotationZ: -22
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -170,6 +136,7 @@ MonoBehaviour:
     itemSize: {x: 0.8, y: 1}
     startRotationZ: -3
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -184,6 +151,7 @@ MonoBehaviour:
     itemSize: {x: 0.95, y: 0.85}
     startRotationZ: 16
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -198,146 +166,7 @@ MonoBehaviour:
     itemSize: {x: 0.85, y: 0.85}
     startRotationZ: -9
     allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - studio_shelf
-  - itemId: envelope_4
-    displayName: envelope
-    category: 5
-    sprite: {fileID: 21300000, guid: e10f037c5c97a004497d6be466a55763, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-    startPosition: {x: 1.96, y: -1.85}
-    itemSize: {x: 0.75, y: 0.7}
-    startRotationZ: 10
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - easel
-  - itemId: magnifier_5
-    displayName: magnifier
-    category: 5
-    sprite: {fileID: 21300000, guid: 5a90892de5f648f49b6e326867e93c11, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0, g: 1, b: 1, a: 1}
-    startPosition: {x: -1.96, y: -2.47}
-    itemSize: {x: 0.96599996, y: 0.92}
-    startRotationZ: -15
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - studio_shelf
-  - itemId: brass_key_6
-    displayName: brass key
-    category: 5
-    sprite: {fileID: 21300000, guid: 2f931fc2bf3b7984c9031ddf119832ec, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: -0.98, y: -2.47}
-    itemSize: {x: 0.736, y: 0.92}
-    startRotationZ: 4
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - pegboard
-  - itemId: pearls_7
-    displayName: pearls
-    category: 5
-    sprite: {fileID: 21300000, guid: 15198b46aa46e254e8291159798f06da, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
-    startPosition: {x: 0, y: -2.47}
-    itemSize: {x: 0.874, y: 0.78200006}
-    startRotationZ: -21
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - studio_shelf
-  - itemId: envelope_8
-    displayName: envelope
-    category: 5
-    sprite: {fileID: 21300000, guid: e10f037c5c97a004497d6be466a55763, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0, b: 1, a: 1}
-    startPosition: {x: 0.98, y: -2.47}
-    itemSize: {x: 0.78200006, y: 0.78200006}
-    startRotationZ: -2
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - easel
-  - itemId: magnifier_9
-    displayName: magnifier
-    category: 5
-    sprite: {fileID: 21300000, guid: 5a90892de5f648f49b6e326867e93c11, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-    startPosition: {x: 1.96, y: -2.47}
-    itemSize: {x: 0.69, y: 0.644}
-    startRotationZ: 17
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - studio_shelf
-  - itemId: brass_key_10
-    displayName: brass key
-    category: 5
-    sprite: {fileID: 21300000, guid: 2f931fc2bf3b7984c9031ddf119832ec, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0, g: 1, b: 1, a: 1}
-    startPosition: {x: -1.96, y: -3.0900002}
-    itemSize: {x: 0.96599996, y: 0.92}
-    startRotationZ: -8
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - pegboard
-  - itemId: pearls_11
-    displayName: pearls
-    category: 5
-    sprite: {fileID: 21300000, guid: 15198b46aa46e254e8291159798f06da, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: -0.98, y: -3.0900002}
-    itemSize: {x: 0.736, y: 0.92}
-    startRotationZ: 11
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - studio_shelf
-  - itemId: envelope_12
-    displayName: envelope
-    category: 5
-    sprite: {fileID: 21300000, guid: e10f037c5c97a004497d6be466a55763, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
-    startPosition: {x: 0, y: -3.0900002}
-    itemSize: {x: 0.874, y: 0.78200006}
-    startRotationZ: -14
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - easel
-  - itemId: magnifier_13
-    displayName: magnifier
-    category: 5
-    sprite: {fileID: 21300000, guid: 5a90892de5f648f49b6e326867e93c11, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0, b: 1, a: 1}
-    startPosition: {x: 0.98, y: -3.0900002}
-    itemSize: {x: 0.78200006, y: 0.78200006}
-    startRotationZ: 5
-    allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -352,6 +181,7 @@ MonoBehaviour:
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 1
     storySnippet: Grandma's pearls match the ones in the old portrait.
     validZoneIds: []

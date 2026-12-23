@@ -1,29 +1,14 @@
-﻿# V2 art production notes
+# Tidy Room art status
 
-The icon master is in Assets/_Project/Art/UI/TidyIcon.png. The 16 new backgrounds are frames of Assets/_Project/Art/Sheets/rooms_v2.png. The individual chapter PNGs are small and show softness on phones. Replace each at 1080 by 1920 before final art approval. Keep the same filenames and composition so room targets stay aligned. The bathroom and Dream Room have dedicated new paintings. TeddyFaces.png holds the four mascot expressions. The props_v2 atlas contains folded clothing and new café, pet and mystery props. Photos in the album are captured during gameplay.
+The 24 rooms have gameplay art, room-specific keepsakes and before/after photography. The 16 small chapter backgrounds have new full-size paintings, including a restored counterpart for the old washroom. The original sources are still available. [The art notes](Assets/_Project/Art/PolishSources.md) record the new files and prompts.
 
-## Background prompts
+## Optional animation art
 
-Use this prefix with each line below. Original portrait mobile game room illustration, 1080 by 1920, warm afternoon light, pastel painted wood, fine cocoa outlines, gently rounded furniture, perspective facing the corner, empty shelves for interactive props, clear upper and lower fifths for UI, no people, lettering, interface or loose items. Match the existing chapter frame.
+Separate open and closed frames are still missing for the built-in storage furniture. The current game uses a short preview of the actual stored item, a glow and a pop. The mint bin shows its contents and tips them out. It has no lid.
 
-- 06 Mint laundry room, washer and wicker hamper left, two open shelves right.
-- 07 Family kitchen after breakfast, tall refrigerator right, stove centre, pantry left.
-- 08 Playroom with pastel cubbies, a toy basket to the right and a rainbow rug.
-- 11 High oak library, empty shelves on left and brass reading lamp at right.
-- 12 Craft room with easel left, pegboard right, pale wood workbench.
-- 13 Rose bedroom, wardrobe left, canopied double bed right.
-- 14 Walled flower garden with green potting bench right and terracotta pots below.
-- 15 Balcony above town with a striped deck chair and hanging planters.
-- 16 Guest suite with cream wardrobe left and sage quilt on the right.
-- 17 Pink neighbourhood café with pastry counter left and rounded fridge right.
-- 18 Pet corner, paw-print cubbies, scratching post and peach pet bed.
-- 19 Beach house with ocean window, blue sofa and low coffee table.
-- 20 Classroom, chalkboard, teacher desk left and student cubbies right.
-- 21 Twilight mystery attic with a telescope, old chests, easel and wall shelves.
-- 22 Old washroom, vanity in centre, towel rail right. Supply a restored counterpart with intact walls in identical framing.
-- 23 Family lounge, timber shelving left, sofa right, coffee table below.
+For each prompt, use the corresponding room painting as reference. Match its angle, light, wood grain, scale and warm brown edges. Supply two registered states on transparent layers, without text, characters or interface elements. Keep a fixed pivot at the base and allow for door travel outside the closed silhouette.
 
-## Other art still needed
-
-- Hidden keepsakes reuse existing sprites. Draw 24 distinct family mementos including a concert stub, ribbon, seashell, locket and dried flower, transparent PNGs, bold silhouettes.
-- Draw matching open and closed views of wardrobes, baskets, fridge and bin with identical pivots, no background.
+- **Wardrobes and cupboards** — Draw the original cabinet with its doors closed, then open both doors toward the camera. Keep the brass handles and hinges aligned. Show softly shaded empty shelves.
+- **Fridges** — Paint the cream kitchen fridge and the pink café fridge separately. In the open state swing the lower door outward on its hinge. Include empty translucent shelves, warm interior light and a soft contact shadow.
+- **Toy chests and laundry baskets** — Draw the wooden chest with its lid down and tilted up. For open wicker baskets, supply empty and neatly filled versions, with the foreground woven rim as a separate layer.
+- **Bin** — For an optional lidded variant, retain the green scalloped body, flower emblem and cream rim. Draw a matching hinged lid in resting and raised positions using the existing wastebasket as reference.

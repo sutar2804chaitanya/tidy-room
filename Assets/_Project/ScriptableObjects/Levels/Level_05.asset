@@ -45,13 +45,10 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.74, y: 0.30}
-      scaleMultiplier: 0.65
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: -0.07, y: 0.39}
-      scaleMultiplier: 0.65
+    - bottomCenter: {x: -2.254545, y: -0.29309}
+      maxSize: {x: 0.68763006, y: 0.64255}
       rotationZ: 0
       sortingOrder: 6
   - zoneId: toy_box
@@ -62,6 +59,7 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: story_shelf
     label: Story Shelf
@@ -71,13 +69,10 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.33, y: 0.4}
-      scaleMultiplier: 0.61
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: 0.26, y: 0.35}
-      scaleMultiplier: 0.61
+    - bottomCenter: {x: 1.837455, y: 1.58945}
+      maxSize: {x: 0.8792701, y: 0.69891}
       rotationZ: 0
       sortingOrder: 6
   - zoneId: clothes_basket
@@ -88,6 +83,7 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: dustbin
     label: Trash Bin
@@ -97,7 +93,9 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 1
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
+  roomGrid: {x: 0, y: 0}
   stains:
   - stainId: stain_5_0
     position: {x: -1.3, y: -1.45}
@@ -115,6 +113,7 @@ MonoBehaviour:
     itemSize: {x: 0.9, y: 0.9}
     startRotationZ: -22
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -129,6 +128,7 @@ MonoBehaviour:
     itemSize: {x: 0.95, y: 0.95}
     startRotationZ: -3
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -143,6 +143,7 @@ MonoBehaviour:
     itemSize: {x: 0.85, y: 0.95}
     startRotationZ: 16
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -157,6 +158,7 @@ MonoBehaviour:
     itemSize: {x: 0.95, y: 0.9}
     startRotationZ: -9
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -171,24 +173,11 @@ MonoBehaviour:
     itemSize: {x: 0.7, y: 0.7}
     startRotationZ: 10
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - dustbin
-  - itemId: blocks_v1
-    displayName: Spare Blocks
-    category: 2
-    sprite: {fileID: 21300000, guid: bbcd7135c9c1a1b4e8aea73b96771ae7, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
-    startPosition: {x: -1.96, y: -2.47}
-    itemSize: {x: 0.828, y: 0.828}
-    startRotationZ: -15
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - block_cubby
   - itemId: dino_plush_v1
     displayName: Spare Dino Plush
     category: 2
@@ -199,24 +188,11 @@ MonoBehaviour:
     itemSize: {x: 0.874, y: 0.874}
     startRotationZ: 4
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - toy_box
-  - itemId: novel_v1
-    displayName: Spare Picture Book
-    category: 1
-    sprite: {fileID: 21300000, guid: d3c42cc8c1f672047a33cca43f2e9f33, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
-    startPosition: {x: 0, y: -2.47}
-    itemSize: {x: 0.78200006, y: 0.874}
-    startRotationZ: -21
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - story_shelf
   - itemId: timmy_drawing_5
     displayName: Brass Key
     category: 5
@@ -227,6 +203,7 @@ MonoBehaviour:
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 1
     storySnippet: The brass key opens Timmy's secret treasure box.
     validZoneIds: []

@@ -8,7 +8,8 @@ namespace TidyRoom.UI
     /// Animated teddy badge that reacts to player placements,
     /// rejects, dustbin emptying, and level wins.
     /// </summary>
-    public class CatMascotController : MonoBehaviour
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+    public partial class CatMascotController : MonoBehaviour
     {
         public static CatMascotController Instance { get; private set; }
 

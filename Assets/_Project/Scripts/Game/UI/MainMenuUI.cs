@@ -1,3 +1,4 @@
+using System.Linq;
 using TMPro;
 using TidyRoom.Data;
 using TidyRoom.Gameplay;
@@ -11,7 +12,7 @@ namespace TidyRoom.UI
     /// <summary>
     /// Connects the Main Menu buttons (Play, Daily Challenge, Pet/Audio/Haptic Toggles, Coins & Stars).
     /// </summary>
-    public class MainMenuUI : MonoBehaviour
+    public partial class MainMenuUI : MonoBehaviour
     {
         [Header("Scene Names")]
         [SerializeField] private string gameplaySceneName = "01_Gameplay";
@@ -32,12 +33,11 @@ namespace TidyRoom.UI
 
         [SerializeField] private LevelSelectUI rooms;
         [SerializeField] private Texture2D teddy;
-        GameObject missions;
+        GameObject missions, resetPrompt;
         private void Start()
         {
-            RefreshUI();
             StyleHome();
-            transform.Find("BottomNavBar/NavHomeBtn").GetComponent<Button>().onClick.AddListener(OpenMissions);
+            RefreshUI();
             if(LevelSessionContext.SelectedLevel!=null && !LevelSessionContext.IsDailyChallenge)
                 rooms.gameObject.SetActive(true);
             LevelSessionContext.SetLevel(null);
@@ -90,8 +90,16 @@ namespace TidyRoom.UI
             var top=transform.Find("TopBar");
             Place(top,0,-108,1014,139,1);
             Surface(top,Cream);
-            Badge(top,Sticker.Gift,-439,0,105);
-            FitLabel(streakText,-270,0,247,101,39);
+            var streak=transform.Find("BottomNavBar/NavHomeBtn");
+            streak.SetParent(top,false);
+            var rewards=Existing(top,"NavHomeBtn","",-314,0,365,125,Honey);
+            rewards.onClick.AddListener(OpenMissions);
+            Badge(streak,Sticker.Gift,-122,3,91);
+            streakText.transform.SetParent(streak,false);
+            FitLabel(streakText,38,21,238,69,36);
+            for(int i=0;i<7;i++) streakDots[i]=Pic(streak,"dot",-47+28*i,-23,20,20,Cream);
+            readyBadge=Pic(streak,"dot",-143,38,56,56,Green).gameObject;
+            Text(readyBadge.transform,"!",0,0,50,52,39,Color.white);
             Badge(top,Sticker.Star,-69,0,99);
             FitLabel(starsText,68,0,180,100,40);
             Badge(top,Sticker.Coin,247,0,104);
@@ -103,7 +111,7 @@ namespace TidyRoom.UI
             var heading=logo.Find("Title").GetComponent<TMP_Text>();
             heading.text="TIDY ROOM";
             FitLabel(heading,0,34,711,155,111);
-            Text(logo,"Every mess has a story",0,-63,712,84,44,Ink);
+            Text(logo,$"{level.chapterName}    /    Room {level.number}",0,-66,695,86,44,Ink);
             Tape(logo,-298,107,16);
             Tape(logo,298,107,-16);
 
@@ -116,14 +124,17 @@ namespace TidyRoom.UI
             Text(frame,level.levelTitle,-13,-195,502,91,56,Ink);
             var bar=Pic(frame,"round",-55,-258,395,23,Blush);
             if(done>0) Pic(bar.transform,"round",-196+1.96f*done,0,3.92f*done,22,Green);
-            Text(frame,$"{done}%",218,-255,134,66,36,Ink);
+            Text(frame,$"Best {done}%",245,-255,190,66,35,Ink);
             var bear=new GameObject("Teddy",typeof(RectTransform),typeof(RawImage)).GetComponent<RawImage>();
             bear.transform.SetParent(frame,false);
             Place(bear.transform,-354,-115,266,266);
             bear.texture=teddy;
             bear.uvRect=new Rect(.5f,.5f,.5f,.5f);
             bear.raycastTarget=false;
-            var play=Existing(transform,"PlayButton",$"PLAY   {level.number}",0,-335,715,165,Green,69);
+            var play=ActionButton(transform,"ContinueRoom",pm.IsLevelCompleted(level.levelId)?"Replay room":"Play room",0,-335,715,165,Green,()=>{
+                rooms.gameObject.SetActive(true);
+                rooms.SelectLevelByIndex(rooms.Rooms.IndexOf(level));
+            },66);
             Pic(play.transform,"play",-235,5,116,112,Cream).name="HomePlayIcon";
             transform.Find("DailyReward").gameObject.SetActive(false);
             var daily=Existing(transform,"DailyButton","Daily Tidy",0,-530,715,145,Honey,53);
@@ -132,20 +143,98 @@ namespace TidyRoom.UI
             dailyStatusText.transform.SetParent(daily.transform,false);
             FitLabel(dailyStatusText,210,6,243,100,39);
 
-            var nav=transform.Find("BottomNavBar");
-            Surface(nav,Cream);
-            Place(nav,0,158,1026,253,0);
-            void Nav(string id,string copy,Sticker sticker,float x,Color color)
-            {
-                var b=Existing(nav,id,copy,x,0,232,211,color,38);
-                Badge(b.transform,sticker,0,35,138);
-                FitLabel(b.GetComponentInChildren<TMP_Text>(),0,-53,210,74,38);
-            }
-            Nav("NavShopBtn","Shop",Sticker.Shop,-369,Blush);
-            Nav("NavHomeBtn","Missions",Sticker.Missions,-123,Honey);
-            Nav("NavScrapbookBtn","Album",Sticker.Album,123,Mint);
-            Nav("NavSettingsBtn","Settings",Sticker.Settings,369,Lilac);
+            BuildNavigation();
             transform.parent.Find("DecorShopPanel/ShopBackBtn").GetComponent<Button>().onClick.AddListener(RefreshUI);
+        }
+
+        // One note per campaign room. Existing saves use the same completion records.
+        static readonly string[] Notes={
+            "I made it just as the lights went down. I sang the first song twice on the walk home!",
+            "I had room to flip the last crepe. Even the camera crew wanted a taste.",
+            "The tub is sparkling. Pip watched from a very safe distance.",
+            "We projected the concert on the wall. I saved you the best seat.",
+            "Our fort fits six cousins and a cat. The password is pancakes.",
+            "I found a tiny sock inside a pillowcase. Now everyone has a pair again.",
+            "I made one more pancake in the shape of a paw. Guess who wanted it?",
+            "Every toy made it home. The little red truck got a medal.",
+            "I wrote our first line. It starts with a knock at the door.",
+            "I painted a yellow door on the cover. Can you spot the paw print?",
+            "I found our title between two old maps. The Long Way Home.",
+            "The last page folds out into a map. Follow the little red stitches.",
+            "I left a mint on every pillow. This place finally feels like ours.",
+            "The first daisy opened this morning. I pressed it for your book.",
+            "I read three chapters in the sun. Pip slept through all three.",
+            "Our guests unpacked before tea. They asked if they could stay another night.",
+            "The pastry case emptied in ten minutes! I saved you a cinnamon roll.",
+            "The dogs shared their biscuits. Pip kept the box.",
+            "We danced barefoot on the porch until the tide came in.",
+            "The children drew their own endings. Every single one had a cat.",
+            "The letter fits the pocket in our book. It has the address we needed.",
+            "Under all that dust I found the blue tiles I remember from childhood.",
+            "We squeezed onto the old sofa for a photo. You belong in it too.",
+            "I kept this room for you. Now every time I pass the door, I smile."
+        };
+
+        GameObject friends, readyBadge;
+        TMP_Text visitBonus;
+        System.DateTime shownDate;
+        float nextDateCheck;
+
+        void OpenFriends()
+        {
+            var people=rooms.Rooms.GroupBy(r=>r.characterName).ToArray();
+            var latest=rooms.Rooms.LastOrDefault(r=>ProgressionManager.Instance.IsLevelCompleted(r.levelId));
+            int index=latest ? System.Array.FindIndex(people,p=>p.Key==latest.characterName) : 0;
+            var bg=Pic(transform.parent,"round",0,0,1080,1920,Color.white);
+            friends=bg.gameObject;
+            friends.name="FriendsPanel";
+            var page=Modal(friends,962,1630);
+            Text(page,"STORY NOTES",0,698,755,125,78,Ink);
+            var nameLabel=Text(page,"",0,555,590,104,68,Ink);
+            var rank=Text(page,"",0,461,810,83,42,Green);
+            var cards=new Transform[3];
+            var titles=new TMP_Text[3];
+            var messages=new TMP_Text[3];
+            var stamps=new Image[3];
+            for(int i=0;i<3;i++)
+            {
+                var card=Pic(page,"round",0,226-343*i,858,308,Mint);
+                cards[i]=card.transform;
+                stamps[i]=Badge(card.transform,Sticker.Star,-345,75,106);
+                titles[i]=Text(card.transform,"",42,89,630,86,46,Ink);
+                messages[i]=Text(card.transform,"",0,-44,760,175,40,Ink);
+                Style(messages[i],40,Ink,true);
+            }
+            void Show(int delta)
+            {
+                index=(index+delta+people.Length)%people.Length;
+                var person=people[index];
+                int count=0, i=0;
+                foreach(var room in person.OrderBy(r=>r.number))
+                {
+                    bool earned=ProgressionManager.Instance.IsLevelCompleted(room.levelId);
+                    if(earned) count++;
+                    cards[i].GetComponent<Image>().color=earned?Mint:Blush;
+                    stamps[i].sprite=earned?RoomSprites.Get(Sticker.Star):Icon("lock");
+                    stamps[i].color=earned?Color.white:Ink;
+                    titles[i].text=$"{room.number}   {room.levelTitle}";
+                    messages[i].text=earned?Notes[room.number-1]:$"Finish room {room.number} to read this note.";
+                    i++;
+                }
+                nameLabel.text=person.Key;
+                string bond=count==3?"Best friends":count==2?"Close friends":count==1?"Friends":"New faces";
+                rank.text=$"{bond}    {count}/3 notes";
+            }
+            ActionButton(page,"PrevFriend","Prev",-346,547,162,108,Honey,()=>Show(-1),37);
+            ActionButton(page,"NextFriend","Next",346,547,162,108,Honey,()=>Show(1),37);
+            ActionButton(page,"FriendsBack","Back",0,-708,463,133,Green,CloseFriends,51);
+            Show(0);
+        }
+
+        void CloseFriends()
+        {
+            friends.SetActive(false);
+            Destroy(friends);
         }
 
         void StyleSettings()
@@ -165,12 +254,35 @@ namespace TidyRoom.UI
             Switch(hintsToggle,"Guided hints",RoomSprites.Get(Sticker.Clue),-69);
             Switch(petToggle,"Pet visits",RoomSprites.Get(Pose.Sit),-256);
             Switch(notificationsToggle,"Notifications",RoomSprites.Get(Sticker.Gift),-443);
-            Existing(panel,"SettingsBackBtn","Back",0,-779,547,150,Green,55);
+            ActionButton(panel,"AskReset","Reset progress",-220,-777,475,135,Blush,ShowResetPrompt,45);
+            Existing(panel,"SettingsBackBtn","Back",260,-777,406,135,Green,55);
+        }
+
+        private void ShowResetPrompt()
+        {
+            if (!resetPrompt)
+            {
+                var shade=Pic(musicToggle.transform.parent,"round",0,0,0,0,Ink);
+                resetPrompt=shade.gameObject;
+                resetPrompt.name="ConfirmReset";
+                var paper=Modal(resetPrompt,940,1130);
+                Art(paper,RoomSprites.Get(Pose.Crouch),0,383,342,229);
+                Text(paper,"Start over?",0,200,820,121,77,Ink);
+                Text(paper,"This clears your rooms, stars, coins, decor and album on this device. You cannot undo it.",
+                    0,-5,758,271,48,Ink);
+                ActionButton(paper,"KeepProgress","Keep playing",0,-242,704,147,Green,
+                    ()=>resetPrompt.SetActive(false),57);
+                ActionButton(paper,"ConfirmStartOver","Reset progress",0,-409,610,121,Coral,OnResetProgressConfirmed,46);
+            }
+            resetPrompt.SetActive(true);
         }
 
         public void RefreshUI()
         {
             if (ProgressionManager.Instance == null) return;
+            shownDate=System.DateTime.Today;
+            ProgressionManager.Instance.RefreshCalendar();
+            if(readyBadge) readyBadge.SetActive(ProgressionManager.Instance.MissionReady);
 
             if (coinsText != null)
             {
@@ -196,6 +308,8 @@ namespace TidyRoom.UI
             {
                 int s = ProgressionManager.Instance.Data.dailyStreak;
                 streakText.text = $"Day {Mathf.Max(1, s)} Streak";
+                for(int i=0;i<7;i++)
+                    if(streakDots[i]) streakDots[i].color=i<=(Mathf.Max(1,s)-1)%7?Green:Cream;
             }
 
             if (dailyStatusText != null)
@@ -225,7 +339,8 @@ namespace TidyRoom.UI
                 Wallpaper(bg.transform);
                 Badge(bg.transform,Sticker.Missions,-398,790,173);
                 Text(bg.transform,"MISSIONS",50,789,700,151,90,Ink);
-                Text(bg.transform,"New goals every Monday",0,643,850,97,47,Ink);
+                visitBonus=Text(bg.transform,"",0,646,966,94,42,Ink);
+                Text(bg.transform,"Weekly goals reset Monday",0,-643,826,73,38,Ink);
                 for(int i=0;i<2;i++)
                 {
                     int n=i;
@@ -239,8 +354,8 @@ namespace TidyRoom.UI
                     Badge(row,Sticker.Coin,-316,-136,121);
                     Text(row,i==0?"+100":"+75",-177,-138,182,105,53,Ink);
                     claim[i]=ActionButton(row,i==0?"ClaimRooms":"ClaimItems","",155,-139,443,136,Green,()=>{
-                        if(n==0) pm.ClaimWeeklyRoomsMission();
-                        else pm.ClaimWeeklyItemsMission();
+                        bool granted=n==0 ? pm.ClaimWeeklyRoomsMission() : pm.ClaimWeeklyItemsMission();
+                        if(granted) Core.Audio.AudioManager.Instance?.AwardCoins();
                         RefreshUI();
                         RefreshMissions();
                     },45);
@@ -254,6 +369,7 @@ namespace TidyRoom.UI
         void RefreshMissions()
         {
             var d=ProgressionManager.Instance.Data;
+            visitBonus.text=$"Day {d.dailyStreak}   Best {d.bestStreak}    +{ProgressionManager.LoginBonus(d.dailyStreak)} today    +{ProgressionManager.LoginBonus(d.dailyStreak+1)} tomorrow";
             for(int i=0;i<2;i++)
             {
                 int goal=i==0?5:20;
@@ -274,9 +390,19 @@ namespace TidyRoom.UI
 
         void Update()
         {
+            if(Time.unscaledTime>=nextDateCheck)
+            {
+                nextDateCheck=Time.unscaledTime+1;
+                if(shownDate!=System.DateTime.Today)
+                {
+                    RefreshUI();
+                    if(missions && missions.activeSelf) RefreshMissions();
+                }
+            }
             if(!Input.GetKeyDown(KeyCode.Escape)) return;
-            var intro=rooms.transform.Find("Intro");
-            if(intro && intro.gameObject.activeInHierarchy) { Destroy(intro.gameObject); return; }
+            if(friends && friends.activeSelf) { CloseFriends(); return; }
+            if(resetPrompt && resetPrompt.activeInHierarchy) { resetPrompt.SetActive(false); return; }
+            if (rooms && rooms.CloseIntro()) return;
             for(int i=transform.parent.childCount-1;i>=0;i--)
             {
                 var other=transform.parent.GetChild(i);
@@ -287,6 +413,7 @@ namespace TidyRoom.UI
                     return;
                 }
             }
+            GoHome();
         }
 
         public void OnPlayPressed()
@@ -316,8 +443,11 @@ namespace TidyRoom.UI
 
         public void OnResetProgressConfirmed()
         {
-            ProgressionManager.Instance?.ResetProgress();
-            RefreshUI();
+            if (!resetPrompt || !resetPrompt.activeInHierarchy || !ProgressionManager.Instance) return;
+            ProgressionManager.Instance.ResetProgress();
+            RoomPhotos.Clear(rooms.Rooms.Count);
+            LevelSessionContext.SetLevel(null);
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
         private void OnPetToggleChanged(bool isOn)

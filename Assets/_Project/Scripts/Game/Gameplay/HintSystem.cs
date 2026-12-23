@@ -40,8 +40,9 @@ namespace TidyRoom.Gameplay
                 analyticsService?.LogHintUsed(currentLevelId);
                 ClearHint();
                 highlighted=zone;
-                zone.HintGlow();
-                onHintText?.Invoke($"Drag {item.displayName} to the {zone.label}.");
+                var point=zone.Aim(item,out string target);
+                zone.HintGlow(point);
+                onHintText?.Invoke($"Drag {item.displayName} to the {target}.");
                 return;
             }
         }

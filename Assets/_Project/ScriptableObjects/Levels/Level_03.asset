@@ -45,11 +45,12 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.08, y: 0.12}
-      scaleMultiplier: 0.87
+    - bottomCenter: {x: -2.18691, y: -2.00655}
+      maxSize: {x: 0.992, y: 0.85673}
       rotationZ: 0
-      sortingOrder: 5
+      sortingOrder: 6
   - zoneId: towel_rack
     label: Towel rail
     position: {x: -2.31, y: 1.03}
@@ -58,13 +59,10 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.31, y: -0.10}
-      scaleMultiplier: 0.72
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: 0.29, y: -0.11}
-      scaleMultiplier: 0.72
+    - bottomCenter: {x: -2.14182, y: 0.51291}
+      maxSize: {x: 1.08218, y: 0.80036}
       rotationZ: 0
       sortingOrder: 6
   - zoneId: vanity_shelf
@@ -75,23 +73,20 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.28, y: 0.76}
-      scaleMultiplier: 0.58
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: 0.23, y: 0.76}
-      scaleMultiplier: 0.6
+    - bottomCenter: {x: 2.040365, y: 1.67964}
+      maxSize: {x: 0.75527, y: 0.65382}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: -0.32, y: 0.06}
-      scaleMultiplier: 0.57
+    - bottomCenter: {x: 1.76982, y: 0.94691}
+      maxSize: {x: 0.56364, y: 0.59745}
       rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: 0.24, y: 0.06}
-      scaleMultiplier: 0.57
+      sortingOrder: 6
+    - bottomCenter: {x: 2.52509, y: 0.94691}
+      maxSize: {x: 0.55236006, y: 0.59745}
       rotationZ: 0
-      sortingOrder: 8
+      sortingOrder: 6
   - zoneId: sink_counter
     label: Sink
     position: {x: 0, y: -0.35}
@@ -100,19 +95,16 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.78, y: 0.03}
-      scaleMultiplier: 0.68
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: 0.78, y: 0.03}
-      scaleMultiplier: 0.68
+    - bottomCenter: {x: -0.57491004, y: -0.75527}
+      maxSize: {x: 0.60872, y: 0.84545}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: 0.48, y: 0.06}
-      scaleMultiplier: 0.55
+    - bottomCenter: {x: 0.67636, y: -0.72145}
+      maxSize: {x: 0.62, y: 0.81164}
       rotationZ: 0
-      sortingOrder: 7
+      sortingOrder: 6
   - zoneId: dustbin
     label: Bin
     position: {x: 2.27, y: -2.21}
@@ -121,7 +113,9 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 1
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
+  roomGrid: {x: 0, y: 0}
   stains:
   - stainId: stain_3_0
     position: {x: -0.45, y: 1.11}
@@ -149,6 +143,7 @@ MonoBehaviour:
     itemSize: {x: 0.95, y: 0.95}
     startRotationZ: -22
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -164,6 +159,7 @@ MonoBehaviour:
     itemSize: {x: 0.75, y: 0.9}
     startRotationZ: -3
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -178,6 +174,7 @@ MonoBehaviour:
     itemSize: {x: 0.75, y: 0.9}
     startRotationZ: 16
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -193,6 +190,7 @@ MonoBehaviour:
     itemSize: {x: 0.75, y: 0.95}
     startRotationZ: -9
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -207,6 +205,7 @@ MonoBehaviour:
     itemSize: {x: 0.75, y: 0.75}
     startRotationZ: 10
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -221,49 +220,22 @@ MonoBehaviour:
     itemSize: {x: 0.7, y: 0.7}
     startRotationZ: -15
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - dustbin
-  - itemId: bath_towel_v1
-    displayName: Spare Bath Towel
-    category: 9
-    sprite: {fileID: 21300000, guid: fc88a33d1f49c8b4fae523eb49576792, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0, g: 1, b: 1, a: 1}
-    startPosition: {x: -0.98, y: -2.47}
-    itemSize: {x: 0.874, y: 0.874}
-    startRotationZ: 4
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - towel_rack
-    - vanity_shelf
-  - itemId: toothbrush_v1
-    displayName: Spare Toothbrush
-    category: 9
-    sprite: {fileID: 21300000, guid: e8c03f44c0e0fbc468ee3dd6b7c098f4, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
-    startPosition: {x: 0, y: -2.47}
-    itemSize: {x: 0.69, y: 0.828}
-    startRotationZ: -21
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - sink_counter
   - itemId: nora_postcard_3
     displayName: Pearls
     category: 5
     sprite: {fileID: 21300006, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: 2.28, y: 1.97}
+    startPosition: {x: -1.64, y: -1.59}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 1
     storySnippet: Nora's pearl bracelet was hiding in the bubbles.
     validZoneIds: []

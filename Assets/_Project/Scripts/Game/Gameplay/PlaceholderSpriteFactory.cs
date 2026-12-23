@@ -6,7 +6,8 @@ namespace TidyRoom.Gameplay
     /// Creates crisp cartoon-outlined sprites at runtime (rounded cards, circles,
     /// organic stain splats, and 4-point sparkles) when custom art is not assigned.
     /// </summary>
-    public static class PlaceholderSpriteFactory
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+    public static partial class PlaceholderSpriteFactory
     {
         private static Sprite cachedSquare;
         private static Sprite cachedCircle;

@@ -7,6 +7,7 @@ namespace TidyRoom.UI
     internal enum Prop { Bin, Mud, Dust, Rug, Poster, Chair, Table, Lamp, Flowers }
     internal enum Pose { Sit, Jump, Crouch, Wave }
 
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     internal static class RoomSprites
     {
         static Texture2D icons, props, cat;
@@ -17,6 +18,14 @@ namespace TidyRoom.UI
             new RectInt(110, 90, 410, 479), new RectInt(738, 32, 400, 550),
             new RectInt(109, 765, 452, 376), new RectInt(684, 662, 432, 520)
         };
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetSheets()
+        {
+            icons=props=cat=null;
+            halo=null;
+            System.Array.Clear(cache,0,cache.Length);
+        }
 
         public static Sprite Get(Sticker sticker)
         {

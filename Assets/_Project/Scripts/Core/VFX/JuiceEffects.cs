@@ -6,9 +6,12 @@ namespace Core.VFX
     /// A fixed budget of world-space particles. The same pooled particles
     /// serve the tray, placements, dust, celebration and finished-room taps.
     /// </summary>
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public sealed class JuiceEffects : MonoBehaviour
     {
         static JuiceEffects pool;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetPool() => pool=null;
         ParticleSystem stars, dust, confetti;
         static readonly Color[] confettiColors = {
             new Color32(255,118,103,255),new Color32(255,215,80,255),

@@ -45,23 +45,16 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -1.28, y: 0.09}
-      scaleMultiplier: 0.81
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: -0.50, y: 0.10}
-      scaleMultiplier: 0.81
+    - bottomCenter: {x: 0.21418002, y: 0.31564}
+      maxSize: {x: 0.92436004, y: 0.992}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: 0.42, y: 0.08}
-      scaleMultiplier: 0.81
+    - bottomCenter: {x: 1.905095, y: 0.30436}
+      maxSize: {x: 0.91309, y: 0.87927}
       rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: 1.24, y: 0.10}
-      scaleMultiplier: 0.81
-      rotationZ: 0
-      sortingOrder: 8
+      sortingOrder: 6
   - zoneId: potting_bench
     label: Wicker table
     position: {x: 1.19, y: -0.61}
@@ -70,23 +63,12 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.57, y: 0.15}
-      scaleMultiplier: 0.56
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: -0.18, y: 0.23}
-      scaleMultiplier: 0.58
+    - bottomCenter: {x: 1.2512751, y: -0.66509}
+      maxSize: {x: 1.07091, y: 0.82291}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: 0.22, y: 0.15}
-      scaleMultiplier: 0.56
-      rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: 0.58, y: 0.21}
-      scaleMultiplier: 0.53
-      rotationZ: 0
-      sortingOrder: 8
   - zoneId: wicker_chair
     label: Deck chair
     position: {x: -1.17, y: -1.02}
@@ -95,19 +77,12 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.37, y: 0.12}
-      scaleMultiplier: 0.72
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: 0.15, y: 0.03}
-      scaleMultiplier: 0.72
+    - bottomCenter: {x: -0.78909004, y: -1.13855}
+      maxSize: {x: 1.12728, y: 0.77782}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: 0.56, y: 0.12}
-      scaleMultiplier: 0.65
-      rotationZ: 0
-      sortingOrder: 7
   - zoneId: dustbin
     label: Compost Bin
     position: {x: 1.9, y: -1.8}
@@ -116,7 +91,9 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 1
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
+  roomGrid: {x: 0, y: 0}
   stains:
   - stainId: stain_15_0
     position: {x: 0.03, y: -2.38}
@@ -139,6 +116,7 @@ MonoBehaviour:
     itemSize: {x: 0.85, y: 0.95}
     startRotationZ: -22
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -153,6 +131,7 @@ MonoBehaviour:
     itemSize: {x: 0.95, y: 0.9}
     startRotationZ: -3
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -167,6 +146,7 @@ MonoBehaviour:
     itemSize: {x: 0.8, y: 0.9}
     startRotationZ: 16
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -181,118 +161,22 @@ MonoBehaviour:
     itemSize: {x: 1, y: 0.85}
     startRotationZ: -9
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - plant_shelf
-  - itemId: watering_can_4
-    displayName: watering can
-    category: 5
-    sprite: {fileID: 21300000, guid: 35aa71eafac991f43949fb8a35c313a0, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: 1.96, y: -1.85}
-    itemSize: {x: 0.8, y: 0.75}
-    startRotationZ: 10
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - potting_bench
-  - itemId: sun_hat_5
-    displayName: sun hat
-    category: 5
-    sprite: {fileID: 21300000, guid: ffc70b4ddaec24b4698ba73dbcb83124, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
-    startPosition: {x: -1.96, y: -2.47}
-    itemSize: {x: 0.78200006, y: 0.874}
-    startRotationZ: -15
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - wicker_chair
-  - itemId: potted_plant_6
-    displayName: potted plant
-    category: 5
-    sprite: {fileID: 21300000, guid: 7c90f29f0def73d4093b68969a5d5389, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
-    startPosition: {x: -0.98, y: -2.47}
-    itemSize: {x: 0.874, y: 0.828}
-    startRotationZ: 4
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - plant_shelf
-  - itemId: watering_can_7
-    displayName: watering can
-    category: 5
-    sprite: {fileID: 21300000, guid: 35aa71eafac991f43949fb8a35c313a0, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: 0, y: -2.47}
-    itemSize: {x: 0.736, y: 0.828}
-    startRotationZ: -21
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - potting_bench
-  - itemId: sun_hat_8
-    displayName: sun hat
-    category: 5
-    sprite: {fileID: 21300000, guid: ffc70b4ddaec24b4698ba73dbcb83124, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: 0.98, y: -2.47}
-    itemSize: {x: 0.92, y: 0.78200006}
-    startRotationZ: -2
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - wicker_chair
-  - itemId: potted_plant_9
-    displayName: potted plant
-    category: 5
-    sprite: {fileID: 21300000, guid: 7c90f29f0def73d4093b68969a5d5389, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: 1.96, y: -2.47}
-    itemSize: {x: 0.736, y: 0.69}
-    startRotationZ: 17
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - plant_shelf
-  - itemId: watering_can_10
-    displayName: watering can
-    category: 5
-    sprite: {fileID: 21300000, guid: 35aa71eafac991f43949fb8a35c313a0, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
-    startPosition: {x: -1.96, y: -3.0900002}
-    itemSize: {x: 0.78200006, y: 0.874}
-    startRotationZ: -8
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - potting_bench
   - itemId: gus_seeds_15
     displayName: Pearls
     category: 5
     sprite: {fileID: 21300030, guid: 5a4c7433887b4db8ba5cf7377a994583, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 0.98, g: 0.86, b: 0.35, a: 1}
-    startPosition: {x: -2.51, y: -0.56}
+    startPosition: {x: -2.38, y: -0.45}
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 1
     storySnippet: The pearls on the balcony came from a broken sun hat.
     validZoneIds: []

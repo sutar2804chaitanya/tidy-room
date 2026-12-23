@@ -84,10 +84,18 @@ namespace TidyRoom.UI
             bool hasNext = !LevelSessionContext.IsDailyChallenge && GetNextLevel() != null;
             FitLabel(titleText,0,719,828,129,82);
             titleText.text = LevelSessionContext.IsDailyChallenge ? "Daily Tidy!" : hasNext ? "Room tidy!" : "All rooms tidy!";
+            if (!LevelSessionContext.IsDailyChallenge && ProgressionManager.Instance)
+            {
+                var person=levelManager.currentLevel.characterName;
+                int notes=orderedLevels.FindAll(r=>r.characterName==person &&
+                    ProgressionManager.Instance.IsLevelCompleted(r.levelId)).Count;
+                FitLabel(titleText,0,750,780,99,70);
+                Text(paper,$"{person}    {notes}/3 notes",0,670,700,64,39,Green);
+            }
             starsText.gameObject.SetActive(false);
             for (int i=0;i<3;i++)
             {
-                stars[i] = Badge(paper,Sticker.Star,(i-1)*172,i==1?595:576,i==1?178:145);
+                stars[i] = Badge(paper,Sticker.Star,(i-1)*172,i==1?562:548,i==1?156:131);
                 stars[i].color = new Color(.67f,.59f,.52f,.48f);
             }
             int number = levelManager.currentLevel.number;
@@ -117,8 +125,14 @@ namespace TidyRoom.UI
 
         private IEnumerator AnimateStarsAndCoins(int count,int coins)
         {
+            int popped=0;
             for (float t=0;t<1;t+=Time.unscaledDeltaTime*1.25f)
             {
+                if(popped<count && t>=popped*.21f)
+                {
+                    Core.Audio.AudioManager.Instance?.AwardStar();
+                    popped++;
+                }
                 for (int i=0;i<count;i++)
                 {
                     float p = Mathf.Clamp01((t-i*.21f)*2.8f);
@@ -134,6 +148,7 @@ namespace TidyRoom.UI
                 stars[i].transform.localScale=Vector3.one;
             }
             coinsEarnedText.text = $"+{coins}";
+            if(coins>0) Core.Audio.AudioManager.Instance?.AwardCoins();
         }
 
         void EnterRoom()
@@ -199,8 +214,9 @@ namespace TidyRoom.UI
             coinsEarnedText.gameObject.SetActive(false);
             nextLevelButton.gameObject.SetActive(false);
             beforeAfterSlider.gameObject.SetActive(false);
-            FitLabel(scoreBreakdownText,0,-71,763,155,43,true);
-            scoreBreakdownText.text = "Try again, or turn off Timed Mode in My Rooms to tidy at your own pace.";
+            FitLabel(scoreBreakdownText,0,-71,810,155,47,true);
+            scoreBreakdownText.text = $"You placed {levelManager.ItemsPlaced} of {levelManager.TotalItems} items.\n" +
+                "Play untimed in My Rooms.";
             Dress(replayButton,"Try again",0,-261,678,141,Green,55);
             Dress(home,"Home",0,-415,418,114,Honey);
         }

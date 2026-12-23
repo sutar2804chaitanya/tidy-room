@@ -6,7 +6,8 @@ namespace Core.Audio
     /// Reusable audio manager for SFX and looping background music.
     /// Safe to copy into any future Unity 2D game.
     /// </summary>
-    public class AudioManager : MonoBehaviour
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+    public partial class AudioManager : MonoBehaviour
     {
         public static AudioManager Instance { get; private set; }
 
@@ -19,7 +20,11 @@ namespace Core.Audio
         public bool MusicEnabled => musicEnabled;
         public bool SoundEnabled => soundEnabled;
         public AudioSource MusicSource => musicSource;
-        private AudioClip click, chirp;
+        private AudioClip click, chirp, bubbles, star, coin, timeout;
+        public void Clean() => PlaySFX(bubbles);
+        public void AwardStar() => PlaySFX(star);
+        public void AwardCoins() => PlaySFX(coin);
+        public void TimeUp() => PlaySFX(timeout);
         public void Tap() => PlaySFX(click);
         public void Chirp() => PlaySFX(chirp);
 
@@ -34,6 +39,10 @@ namespace Core.Audio
             Instance = this;
             click=Resources.Load<AudioClip>("Tidy/Tap");
             chirp=Resources.Load<AudioClip>("Tidy/PipChirp");
+            bubbles=Resources.Load<AudioClip>("Tidy/Bubbles");
+            coin=Resources.Load<AudioClip>("Tidy/Coin");
+            star=Resources.Load<AudioClip>("Tidy/Star");
+            timeout=Resources.Load<AudioClip>("Tidy/Timeout");
             DontDestroyOnLoad(gameObject);
         }
 

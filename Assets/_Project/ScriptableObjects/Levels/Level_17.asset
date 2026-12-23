@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: level_17_kitchen
   levelTitle: "Caf\xE9"
   number: 17
-  chapterStory: Chef Leo is opening the café for the street party. Help him fill the pastry case.
+  chapterStory: "Chef Leo is opening the caf\xE9 for the street party. Help him fill the pastry case."
   chapterName: Special
   difficultyLabel: Hard
   mechanicTag: Serve in order
@@ -45,23 +45,16 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.93, y: 0.12}
-      scaleMultiplier: 0.57
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: -0.34, y: 0.12}
-      scaleMultiplier: 0.57
+    - bottomCenter: {x: -1.67964, y: 0.25927}
+      maxSize: {x: 0.7778201, y: 0.55236}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: 0.23, y: 0.12}
-      scaleMultiplier: 0.57
+    - bottomCenter: {x: -0.597455, y: 0.248}
+      maxSize: {x: 0.72145003, y: 0.54109}
       rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: 0.80, y: 0.12}
-      scaleMultiplier: 0.57
-      rotationZ: 0
-      sortingOrder: 8
+      sortingOrder: 6
   - zoneId: pantry
     label: Wall shelves
     position: {x: 0.43, y: 1.82}
@@ -70,31 +63,16 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -1.52, y: -0.02}
-      scaleMultiplier: 0.55
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: -1.04, y: 0.02}
-      scaleMultiplier: 0.56
+    - bottomCenter: {x: -0.800365, y: 1.62327}
+      maxSize: {x: 0.92437, y: 0.57491}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: -0.38, y: 0.00}
-      scaleMultiplier: 0.53
+    - bottomCenter: {x: 0.642545, y: 1.63455}
+      maxSize: {x: 0.8454499, y: 0.57491}
       rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: 0.12, y: 0.02}
-      scaleMultiplier: 0.56
-      rotationZ: 0
-      sortingOrder: 8
-    - localOffset: {x: 0.65, y: 0.01}
-      scaleMultiplier: 0.54
-      rotationZ: 0
-      sortingOrder: 9
-    - localOffset: {x: 1.35, y: 0.05}
-      scaleMultiplier: 0.55
-      rotationZ: 0
-      sortingOrder: 10
+      sortingOrder: 6
   - zoneId: stove_counter
     label: Serving counter
     position: {x: 1.19, y: 0.16}
@@ -103,23 +81,12 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.55, y: 0.17}
-      scaleMultiplier: 0.52
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: -0.17, y: 0.20}
-      scaleMultiplier: 0.52
+    - bottomCenter: {x: 1.228725, y: 0.13527}
+      maxSize: {x: 0.78909004, y: 0.78909}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: 0.22, y: 0.20}
-      scaleMultiplier: 0.52
-      rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: 0.61, y: 0.18}
-      scaleMultiplier: 0.52
-      rotationZ: 0
-      sortingOrder: 8
   - zoneId: fridge
     label: Fridge
     position: {x: 2.32, y: -0.5}
@@ -128,6 +95,7 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: dustbin
     label: Compost
@@ -137,7 +105,9 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 1
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
+  roomGrid: {x: 0, y: 0}
   stains:
   - stainId: stain_17_0
     position: {x: -1.93, y: -1.04}
@@ -165,6 +135,7 @@ MonoBehaviour:
     itemSize: {x: 0.95, y: 0.95}
     startRotationZ: -22
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -179,6 +150,7 @@ MonoBehaviour:
     itemSize: {x: 0.8, y: 0.95}
     startRotationZ: -3
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -193,6 +165,7 @@ MonoBehaviour:
     itemSize: {x: 0.75, y: 0.85}
     startRotationZ: 16
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -207,6 +180,7 @@ MonoBehaviour:
     itemSize: {x: 0.85, y: 0.95}
     startRotationZ: -9
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -221,136 +195,11 @@ MonoBehaviour:
     itemSize: {x: 0.8, y: 1}
     startRotationZ: 10
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - dish_rack
-  - itemId: coffee_5
-    displayName: coffee
-    category: 5
-    sprite: {fileID: 21300000, guid: 931973b8f82966d4e8a3d53519293883, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: -1.96, y: -2.47}
-    itemSize: {x: 0.75, y: 0.75}
-    startRotationZ: -15
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - stove_counter
-  - itemId: tongs_6
-    displayName: tongs
-    category: 5
-    sprite: {fileID: 21300000, guid: e02f651e1c5384849ba53ea8ddb2ef69, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
-    startPosition: {x: -0.98, y: -2.47}
-    itemSize: {x: 0.874, y: 0.874}
-    startRotationZ: 4
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - pantry
-  - itemId: teapot_7
-    displayName: teapot
-    category: 5
-    sprite: {fileID: 21300000, guid: 5d6ea8c80d46d1d4d9ae1c2bae7988c5, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-    startPosition: {x: 0, y: -2.47}
-    itemSize: {x: 0.736, y: 0.874}
-    startRotationZ: -21
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - pantry
-  - itemId: cupcake_8
-    displayName: cupcake
-    category: 5
-    sprite: {fileID: 21300000, guid: 1198584954d495b4a82dff3727ffbc6d, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
-    startPosition: {x: 0.98, y: -2.47}
-    itemSize: {x: 0.69, y: 0.78200006}
-    startRotationZ: -2
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - dish_rack
-  - itemId: coffee_9
-    displayName: coffee
-    category: 5
-    sprite: {fileID: 21300000, guid: 931973b8f82966d4e8a3d53519293883, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: 1.96, y: -2.47}
-    itemSize: {x: 0.78200006, y: 0.874}
-    startRotationZ: 17
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - stove_counter
-  - itemId: tongs_10
-    displayName: tongs
-    category: 5
-    sprite: {fileID: 21300000, guid: e02f651e1c5384849ba53ea8ddb2ef69, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
-    startPosition: {x: -1.96, y: -3.0900002}
-    itemSize: {x: 0.736, y: 0.92}
-    startRotationZ: -8
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - pantry
-  - itemId: teapot_11
-    displayName: teapot
-    category: 5
-    sprite: {fileID: 21300000, guid: 5d6ea8c80d46d1d4d9ae1c2bae7988c5, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: -0.98, y: -3.0900002}
-    itemSize: {x: 0.69, y: 0.69}
-    startRotationZ: 11
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - pantry
-  - itemId: cupcake_12
-    displayName: cupcake
-    category: 5
-    sprite: {fileID: 21300000, guid: 1198584954d495b4a82dff3727ffbc6d, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
-    startPosition: {x: 0, y: -3.0900002}
-    itemSize: {x: 0.874, y: 0.874}
-    startRotationZ: -14
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - dish_rack
-  - itemId: coffee_13
-    displayName: coffee
-    category: 5
-    sprite: {fileID: 21300000, guid: 931973b8f82966d4e8a3d53519293883, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-    startPosition: {x: 0.98, y: -3.0900002}
-    itemSize: {x: 0.736, y: 0.874}
-    startRotationZ: 5
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - stove_counter
   - itemId: leo_recipe_17
     displayName: Brass Key
     category: 5
@@ -361,6 +210,7 @@ MonoBehaviour:
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 1
     storySnippet: Leo's first cafe key still smells a little like cinnamon.
     validZoneIds: []

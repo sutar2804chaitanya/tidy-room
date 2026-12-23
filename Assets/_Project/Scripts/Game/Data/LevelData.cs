@@ -14,8 +14,8 @@ namespace TidyRoom.Data
     [Serializable]
     public class ZoneSlotData
     {
-        public Vector2 localOffset;
-        public float scaleMultiplier = 0.72f;
+        public Vector2 bottomCenter;
+        public Vector2 maxSize;
         public float rotationZ = 0f;
         public int sortingOrder = 4;
     }
@@ -31,6 +31,8 @@ namespace TidyRoom.Data
         public float snapRadius = 1.6f;
         public bool isDustbin;
         public ZoneBehavior behavior = ZoneBehavior.Surface;
+        [Tooltip("Optional packing grid (columns, rows). Leave zero for authored room slots.")]
+        public Vector2Int gridSize;
         public List<ZoneSlotData> customSlots = new List<ZoneSlotData>();
     }
 
@@ -73,6 +75,9 @@ namespace TidyRoom.Data
 
         [Header("Drop Zones & Dustbins")]
         public List<DropZoneData> zones = new List<DropZoneData>();
+        [Tooltip("Optional room-wide packing board, in cells. Uses the camera's playable width.")]
+        public Vector2Int roomGrid;
+        public bool UsesRoomGrid => number==24 || (roomGrid.x>0 && roomGrid.y>0);
 
         [Header("Stains")]
         public List<StainData> stains = new List<StainData>();

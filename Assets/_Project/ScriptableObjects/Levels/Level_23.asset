@@ -45,31 +45,20 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -1.26, y: -0.03}
-      scaleMultiplier: 0.79
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: -0.58, y: -0.14}
-      scaleMultiplier: 0.69
-      rotationZ: 0
+    - bottomCenter: {x: 0.146545, y: -0.41709}
+      maxSize: {x: 0.87926996, y: 0.68764}
+      rotationZ: 5
       sortingOrder: 6
-    - localOffset: {x: 0.09, y: -0.01}
-      scaleMultiplier: 0.78
-      rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: -0.58, y: 0.02}
-      scaleMultiplier: 0.69
-      rotationZ: 0
-      sortingOrder: 8
-    - localOffset: {x: 0.72, y: -0.05}
-      scaleMultiplier: 0.77
-      rotationZ: 0
-      sortingOrder: 9
-    - localOffset: {x: 1.35, y: -0.08}
-      scaleMultiplier: 0.69
-      rotationZ: 0
-      sortingOrder: 10
+    - bottomCenter: {x: 1.07091, y: -0.42836}
+      maxSize: {x: 0.868, y: 0.76655}
+      rotationZ: -5
+      sortingOrder: 6
+    - bottomCenter: {x: 2.0741801, y: -0.496}
+      maxSize: {x: 0.92436004, y: 0.76655}
+      rotationZ: 4
+      sortingOrder: 6
   - zoneId: tv_stand
     label: Cabinet
     position: {x: -1.76, y: -0.28}
@@ -78,19 +67,12 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.28, y: 0.26}
-      scaleMultiplier: 0.55
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: 0.21, y: 0.26}
-      scaleMultiplier: 0.55
+    - bottomCenter: {x: -0.766545, y: -1.75855}
+      maxSize: {x: 0.89055, y: 0.51855}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: 0.64, y: 0.27}
-      scaleMultiplier: 0.55
-      rotationZ: 0
-      sortingOrder: 7
   - zoneId: coffee_table
     label: Coffee Table
     position: {x: -0.07, y: -0.88}
@@ -99,31 +81,16 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.93, y: 0.07}
-      scaleMultiplier: 0.61
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: -0.15, y: 0.05}
-      scaleMultiplier: 0.62
+    - bottomCenter: {x: -1.16109, y: -0.90182}
+      maxSize: {x: 0.81164, y: 0.75527}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: 0.67, y: 0.00}
-      scaleMultiplier: 0.6
-      rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: -1.37, y: 0.12}
-      scaleMultiplier: 0.54
-      rotationZ: 0
-      sortingOrder: 8
-    - localOffset: {x: 1.21, y: -0.01}
-      scaleMultiplier: 0.53
-      rotationZ: 0
-      sortingOrder: 9
-    - localOffset: {x: 0.25, y: 0.02}
-      scaleMultiplier: 0.53
-      rotationZ: 0
-      sortingOrder: 10
+    - bottomCenter: {x: 0.552365, y: -0.93564}
+      maxSize: {x: 0.89055, y: 0.496}
+      rotationZ: -4
+      sortingOrder: 6
   - zoneId: decor_shelf
     label: Bookcase
     position: {x: -1.73, y: 1.16}
@@ -132,19 +99,12 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.24, y: 0.23}
-      scaleMultiplier: 0.53
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: 0.23, y: 0.21}
-      scaleMultiplier: 0.53
+    - bottomCenter: {x: -1.713455, y: 0.72145}
+      maxSize: {x: 0.85673, y: 0.46218}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: -0.05, y: -0.28}
-      scaleMultiplier: 0.53
-      rotationZ: 0
-      sortingOrder: 7
   - zoneId: dustbin
     label: Waste Bin
     position: {x: -2.43, y: -1.91}
@@ -153,7 +113,9 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 1
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
+  roomGrid: {x: 0, y: 0}
   stains:
   - stainId: stain_23_0
     position: {x: -0.71, y: -2.35}
@@ -181,6 +143,7 @@ MonoBehaviour:
     itemSize: {x: 0.95, y: 0.9}
     startRotationZ: -22
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -195,6 +158,7 @@ MonoBehaviour:
     itemSize: {x: 1, y: 0.85}
     startRotationZ: -3
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -209,6 +173,7 @@ MonoBehaviour:
     itemSize: {x: 0.75, y: 0.9}
     startRotationZ: 16
     allowRotation: 1
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -224,6 +189,7 @@ MonoBehaviour:
     itemSize: {x: 0.85, y: 0.95}
     startRotationZ: -9
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -239,6 +205,7 @@ MonoBehaviour:
     itemSize: {x: 0.75, y: 0.7}
     startRotationZ: 10
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -253,54 +220,11 @@ MonoBehaviour:
     itemSize: {x: 0.874, y: 0.828}
     startRotationZ: -15
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - sofa
-  - itemId: throw_blanket_v1
-    displayName: Spare Blanket
-    category: 0
-    sprite: {fileID: 21300000, guid: 47e4e1aa6f058774ea42fbed9fd721fc, type: 3}
-    foldedSprite: {fileID: 21300000, guid: 95df26e81f8a467429201bfd2a4e3eb9, type: 3}
-    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
-    startPosition: {x: -0.98, y: -2.47}
-    itemSize: {x: 0.92, y: 0.78200006}
-    startRotationZ: 4
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - sofa
-  - itemId: remote_v1
-    displayName: Spare TV Remote
-    category: 5
-    sprite: {fileID: 21300000, guid: 52136852ac8f47c448830ed49056c18a, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-    startPosition: {x: 0, y: -2.47}
-    itemSize: {x: 0.69, y: 0.828}
-    startRotationZ: -21
-    allowRotation: 1
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - coffee_table
-    - tv_stand
-  - itemId: potted_plant_v1
-    displayName: Spare Succulent
-    category: 5
-    sprite: {fileID: 21300000, guid: 7c90f29f0def73d4093b68969a5d5389, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
-    startPosition: {x: 0.98, y: -2.47}
-    itemSize: {x: 0.78200006, y: 0.874}
-    startRotationZ: -2
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - decor_shelf
-    - coffee_table
   - itemId: snack_wrapper_v1
     displayName: Spare Wrapper
     category: 6
@@ -311,68 +235,11 @@ MonoBehaviour:
     itemSize: {x: 0.69, y: 0.644}
     startRotationZ: 17
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - dustbin
-  - itemId: cushion_1_v2
-    displayName: Extra Cushion
-    category: 5
-    sprite: {fileID: 21300000, guid: 89ba431267668d94a949a7b88b118b29, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: -1.96, y: -3.0900002}
-    itemSize: {x: 0.874, y: 0.828}
-    startRotationZ: -8
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - sofa
-  - itemId: throw_blanket_v2
-    displayName: Extra Blanket
-    category: 0
-    sprite: {fileID: 21300000, guid: 47e4e1aa6f058774ea42fbed9fd721fc, type: 3}
-    foldedSprite: {fileID: 21300000, guid: 95df26e81f8a467429201bfd2a4e3eb9, type: 3}
-    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
-    startPosition: {x: -0.98, y: -3.0900002}
-    itemSize: {x: 0.92, y: 0.78200006}
-    startRotationZ: 11
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - sofa
-  - itemId: remote_v2
-    displayName: Extra TV Remote
-    category: 5
-    sprite: {fileID: 21300000, guid: 52136852ac8f47c448830ed49056c18a, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-    startPosition: {x: 0, y: -3.0900002}
-    itemSize: {x: 0.69, y: 0.828}
-    startRotationZ: -14
-    allowRotation: 1
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - coffee_table
-    - tv_stand
-  - itemId: potted_plant_v2
-    displayName: Extra Succulent
-    category: 5
-    sprite: {fileID: 21300000, guid: 7c90f29f0def73d4093b68969a5d5389, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0, g: 1, b: 0, a: 1}
-    startPosition: {x: 0.98, y: -3.0900002}
-    itemSize: {x: 0.78200006, y: 0.874}
-    startRotationZ: 5
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - decor_shelf
-    - coffee_table
   - itemId: sam_polaroid_23
     displayName: Brass Key
     category: 5
@@ -383,6 +250,7 @@ MonoBehaviour:
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 1
     storySnippet: Sam found the spare front door key under a cushion.
     validZoneIds: []

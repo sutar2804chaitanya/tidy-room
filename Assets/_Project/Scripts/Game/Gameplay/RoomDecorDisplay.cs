@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using TidyRoom.UI;
+using Core.DragDrop;
 
 namespace TidyRoom.Gameplay
 {
@@ -23,30 +24,64 @@ namespace TidyRoom.Gameplay
         readonly List<Piece> displayed = new List<Piece>(6);
         readonly List<SpriteRenderer> glows = new List<SpriteRenderer>(10);
 
+        public IReadOnlyList<Piece> Displayed => displayed;
+        readonly HashSet<string> conflicts=new HashSet<string>();
+        float halfWidth;
         public sealed class Piece
         {
             public readonly string Id;
             public readonly Transform Root;
             public readonly Vector2 Size;
-            public Piece(string id,Transform root,Vector2 size)
+            public readonly SupportKind Support;
+            readonly float limit;
+            Rect ink;
+            public SpriteRenderer Picture;
+            public Rect Visible => new Rect((Vector2)Root.position+ink.position,ink.size);
+            public Piece(string id,Transform root,Vector2 size,float limit)
             {
                 Id=id;
                 Root=root;
                 Size=size;
+                this.limit=limit;
+                Support=id=="wall_poster" || id=="fairy_lights" ? SupportKind.Wall : SupportKind.Floor;
+                ink=new Rect(-size*.5f,size);
+            }
+
+            public void Measure(SpriteRenderer picture,string key)
+            {
+                Picture=picture;
+                ink=PlacementGeometry.Visible(picture,key);
+                ink.position-=(Vector2)Root.position;
+            }
+
+            public void ShowValidity(bool valid)
+            {
+                if(Picture) Picture.color=valid ? Color.white : new Color(1,.45f,.38f,.85f);
+            }
+
+            public void Restore(Vector2 point)
+            {
+                Root.position=new Vector3(point.x,point.y,.4f);
+                ShowValidity(true);
             }
 
             // Coordinates are in the stable central part of the room, so a
             // position stays reachable on the next device and in the album.
             public void Place(Vector2 p)
             {
-                float x=3.02f-Size.x*.5f, y=3.01f-Size.y*.5f;
-                Root.position=new Vector3(Mathf.Clamp(p.x,-x,x),Mathf.Clamp(p.y,-y,y),.4f);
+                // Keep the existing album inset and also account for asymmetric artwork.
+                float x=limit-.08f-Size.x*.5f, y=limit-.09f-Size.y*.5f;
+                Root.position=new Vector3(Mathf.Clamp(p.x,Mathf.Max(-x,-limit-ink.xMin),Mathf.Min(x,limit-ink.xMax)),
+                    Mathf.Clamp(p.y,Mathf.Max(-y,-limit-ink.yMin),Mathf.Min(y,limit-ink.yMax)),.4f);
             }
 
             public bool Contains(Vector2 p)
             {
-                var d=p-(Vector2)Root.position;
-                return Mathf.Abs(d.x)<Size.x*.49f && Mathf.Abs(d.y)<Mathf.Max(.42f,Size.y*.46f);
+                var hit=Visible;
+                var center=hit.center;
+                hit.size=Vector2.Max(hit.size,Vector2.one*.46f);
+                hit.center=center;
+                return hit.Contains(p);
             }
         }
 
@@ -55,6 +90,7 @@ namespace TidyRoom.Gameplay
         private Vector2 posterPosition;
         public void Initialize(string room, bool hasRightBin, bool hasTub, Vector2 wallAnchor)
         {
+            halfWidth=Camera.main.GetComponent<Core.CameraTools.CameraController2D>().PlayWidth*.5f;
             posterPosition=wallAnchor;
             bathTub=hasTub;
             binOnRight=hasRightBin;
@@ -78,19 +114,32 @@ namespace TidyRoom.Gameplay
 
         public void RefreshDecor()
         {
-            foreach (var piece in displayed) Destroy(piece.Root.gameObject);
+            foreach (var piece in displayed)
+            {
+                piece.Root.gameObject.SetActive(false);
+                Destroy(piece.Root.gameObject);
+            }
+            conflicts.Clear();
             displayed.Clear();
             glows.Clear();
             var pm=ProgressionManager.Instance;
             if (!pm) return;
+            var seen=new HashSet<string>();
+            if(pm.Data.decorPositions!=null)
+                foreach(var entry in pm.Data.decorPositions)
+                    if(entry.levelId==levelId && !seen.Add(entry.decorId))
+                    {
+                        conflicts.Add(entry.decorId);
+                        Debug.LogWarning($"[Placement] {levelId} duplicate saved decor {entry.decorId} at ({entry.x},{entry.y}). Preserving both records and blocking ambiguous edits.",this);
+                    }
             // Draw the carpet below small furniture. Original shop IDs and
             // equipment state are retained for existing players.
-            Show("cozy_rug",Prop.Rug,new Vector2(0,-2.48f),new Vector2(3.12f,1.02f),-17);
-            Show("wall_poster",Prop.Poster,posterPosition,new Vector2(.96f,.96f),-15);
-            Show("reading_chair",Prop.Chair,bathTub ? new Vector2(-1.36f,-2.30f) : new Vector2(binOnRight ? -2.12f : 2.12f,-2.20f),new Vector2(1.42f,1.42f),-11);
-            Show("flower_table",Prop.Table,bathTub ? new Vector2(.89f,-2.39f) : new Vector2(binOnRight ? 1.1f : -1.1f,-2.17f),new Vector2(1.12f,1.12f),-9);
-            Show("reading_lamp",Prop.Lamp,bathTub ? new Vector2(1.51f,-1.80f) : new Vector2(binOnRight ? -1.05f : .99f,-1.85f),new Vector2(.96f,1.25f),-7);
-            Show("fairy_lights",Prop.Lamp,new Vector2(0,2.72f),new Vector2(4.88f,.56f),-5);
+            Show("cozy_rug",Prop.Rug,new Vector2(0,-2.48f),new Vector2(3.12f,1.02f),RoomOrder.Rug);
+            Show("wall_poster",Prop.Poster,posterPosition,new Vector2(.96f,.96f),RoomOrder.Poster);
+            Show("reading_chair",Prop.Chair,bathTub ? new Vector2(-1.36f,-2.30f) : new Vector2(binOnRight ? -2.12f : 2.12f,-2.20f),new Vector2(1.42f,1.42f),RoomOrder.Chair);
+            Show("flower_table",Prop.Table,bathTub ? new Vector2(.89f,-2.39f) : new Vector2(binOnRight ? 1.1f : -1.1f,-2.17f),new Vector2(1.12f,1.12f),RoomOrder.Table);
+            Show("reading_lamp",Prop.Lamp,bathTub ? new Vector2(1.51f,-1.80f) : new Vector2(binOnRight ? -1.05f : .99f,-1.85f),new Vector2(.96f,1.25f),RoomOrder.Lamp);
+            Show("fairy_lights",Prop.Lamp,new Vector2(0,2.72f),new Vector2(4.88f,.56f),RoomOrder.Lights);
 
             void Show(string id, Prop prop, Vector2 origin, Vector2 size, int order)
             {
@@ -98,8 +147,9 @@ namespace TidyRoom.Gameplay
                 var root = new GameObject("Decor_"+id).transform;
                 root.SetParent(transform,false);
                 var visual=decorVisuals.Find(v=>v.decorId==id);
-                var piece=new Piece(id,root,size);
-                piece.Place(pm.DecorLocation(levelId,id,origin));
+                var piece=new Piece(id,root,size,halfWidth);
+                if(seen.Contains(id)) piece.Restore(pm.DecorLocation(levelId,id,origin));
+                else piece.Place(origin);
                 displayed.Add(piece);
                 if (id=="fairy_lights")
                 {
@@ -110,6 +160,7 @@ namespace TidyRoom.Gameplay
                 float extent=Mathf.Max(size.x,size.y);
                 var picture=Layer(root,"Furniture",art,Vector2.zero,extent,order);
                 if (id=="cozy_rug") picture.transform.localScale=new Vector3(extent,1.53f,1);
+                piece.Measure(picture,visual!=null && visual.sprite ? null : "Prop_"+prop);
                 if (id=="reading_lamp") Glow(root,new Vector2(0,.24f),1.72f,order-1);
                 if (id!="wall_poster")
                     RoomSprites.Shadow(root,extent*1.15f,.43f,id=="cozy_rug" ? -.17f : -extent*.34f,order-1);
@@ -172,9 +223,35 @@ namespace TidyRoom.Gameplay
             return null;
         }
 
-        public void Save(Piece piece)
+        public bool CanSave(Piece piece)
         {
-            ProgressionManager.Instance?.MoveDecor(levelId,piece.Id,piece.Root.position);
+            if(conflicts.Contains(piece.Id)) return false;
+            var area=piece.Visible;
+            if(!PlacementGeometry.Contains(new Rect(-halfWidth,-halfWidth,2*halfWidth,2*halfWidth),area)) return false;
+            if(piece.Support==SupportKind.Wall)
+            {
+                if(area.center.y<0) return false;
+            }
+            else if(area.yMin>-halfWidth*.55f) return false;
+            // A rug is an underlay. Furniture at different depths can overlap
+            // in projection, but must not share the same contact footprint.
+            if(piece.Id=="cozy_rug") return true;
+            foreach(var other in displayed)
+            {
+                if(other==piece || other.Support!=piece.Support || other.Id=="cozy_rug") continue;
+                var obstacle=other.Visible;
+                if(piece.Support==SupportKind.Floor && Mathf.Abs(area.yMin-obstacle.yMin)>
+                    Mathf.Min(area.height,obstacle.height)*.25f) continue;
+                if(PlacementGeometry.Overlaps(area,obstacle)) return false;
+            }
+            return true;
+        }
+
+        public bool Save(Piece piece)
+        {
+            if(!CanSave(piece) || !ProgressionManager.Instance) return false;
+            ProgressionManager.Instance.MoveDecor(levelId,piece.Id,piece.Root.position);
+            return true;
         }
     }
 }

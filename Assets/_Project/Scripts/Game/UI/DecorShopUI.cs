@@ -129,7 +129,29 @@ namespace TidyRoom.UI
             else
             {
                 SetFeedback("Not enough coins yet. Tidy more rooms!");
+                if (shake!=null) StopCoroutine(shake);
+                shake=StartCoroutine(ShakePurse());
             }
+        }
+
+        Coroutine shake;
+        System.Collections.IEnumerator ShakePurse()
+        {
+            var purse=(RectTransform)coinsText.transform.parent;
+            for(float t=0;t<1;t+=Time.unscaledDeltaTime*3.7f)
+            {
+                purse.anchoredPosition=new Vector2(19*Mathf.Sin(6*Mathf.PI*t)*(1-t),677);
+                yield return null;
+            }
+            purse.anchoredPosition=new Vector2(0,677);
+            shake=null;
+        }
+
+        void OnDisable()
+        {
+            if (shake!=null && coinsText)
+                ((RectTransform)coinsText.transform.parent).anchoredPosition=new Vector2(0,677);
+            shake=null;
         }
 
         private void SetFeedback(string message)

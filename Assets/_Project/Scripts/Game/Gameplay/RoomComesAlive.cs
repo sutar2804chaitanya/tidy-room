@@ -19,7 +19,10 @@ namespace TidyRoom.Gameplay
         List<DropZone2D> zones;
         readonly Dictionary<Transform,(Quaternion rotation,Vector3 scale)> reacting =
             new Dictionary<Transform,(Quaternion rotation,Vector3 scale)>(4);
-        Coroutine twinkling;
+        Coroutine twinkling, previewMotion;
+        Transform bubble;
+        SpriteRenderer preview;
+        int previewIndex;
         SpriteRenderer pet, petShadow, sun;
         Vector3 landing = new Vector3(.03f,-2.75f,-.8f);
         bool jumping, tracking, moved;
@@ -48,12 +51,12 @@ namespace TidyRoom.Gameplay
             sun.transform.position=new Vector3(-1.26f,1.92f,-.5f);
             sun.transform.localScale=new Vector3(10,11,1);
             sun.sprite=RoomSprites.Halo;
-            sun.sortingOrder=23;
+            sun.sortingOrder=RoomOrder.Light;
             sun.color=Color.clear;
             if (!ProgressionManager.Instance || ProgressionManager.Instance.Data.petEnabled)
             {
                 pet=new GameObject("Pip").AddComponent<SpriteRenderer>();
-                pet.sortingOrder=34;
+                pet.sortingOrder=RoomOrder.Pet;
                 petShadow=RoomSprites.Shadow(transform,1,.3f,0,32);
                 StartCoroutine(Jump(true));
             }
@@ -126,6 +129,9 @@ namespace TidyRoom.Gameplay
                     entry.Key.localScale=entry.Value.scale;
                 }
                 reacting.Clear();
+                if (bubble) bubble.gameObject.SetActive(false);
+                previewMotion=null;
+                foreach (var zone in zones) zone.Finish();
                 if (decor) decor.SetWarmth(1);
                 twinkling=null;
                 if (pet && jumping)
@@ -173,7 +179,7 @@ namespace TidyRoom.Gameplay
             CancelTouch();
         }
 
-        Vector2 World(Vector2 screen) => view.ScreenToWorldPoint(new Vector3(screen.x,screen.y,-view.transform.position.z));
+        Vector2 World(Vector2 screen) => PlacementGeometry.Pointer(view,screen,0);
 
         public bool Press(Vector2 screen)
         {
@@ -197,7 +203,11 @@ namespace TidyRoom.Gameplay
             var point=World(screen);
             if (!moved && (point-origin).sqrMagnitude<.0144f) return;
             moved=true;
-            selected?.Place(point+grab);
+            if(selected!=null)
+            {
+                selected.Place(point+grab);
+                selected.ShowValidity(decor.CanSave(selected));
+            }
         }
 
         public void Release(Vector2 screen)
@@ -206,20 +216,27 @@ namespace TidyRoom.Gameplay
             Move(screen);
             if (moved && selected!=null)
             {
-                decor.Save(selected);
-                Rearranged=true;
-                HapticManager.LightImpact();
-                JuiceEffects.SpawnSparkles(selected.Root.position,RoomArt.Gold);
-                AudioManager.Instance?.Tap();
+                selected.ShowValidity(true);
+                if(decor.Save(selected))
+                {
+                    Rearranged=true;
+                    HapticManager.LightImpact();
+                    JuiceEffects.SpawnSparkles(selected.Root.position,RoomArt.Gold);
+                    AudioManager.Instance?.Tap();
+                }
+                else selected.Restore(saved);
             }
             else if (!moved) Tap(origin);
             tracking=false;
             selected=null;
         }
 
+        void OnApplicationFocus(bool focus) { if (!focus) CancelTouch(); }
+        void OnApplicationPause(bool paused) { if (paused) CancelTouch(); }
+
         void CancelTouch()
         {
-            if (tracking && selected!=null) selected.Place(saved);
+            if (tracking && selected!=null) selected.Restore(saved);
             selected=null;
             tracking=false;
         }
@@ -233,22 +250,34 @@ namespace TidyRoom.Gameplay
                 return;
             }
             Transform hit=null;
-            float distance=.48f*.48f;
+            int highest=int.MinValue;
             foreach (var item in items)
             {
                 if (!item.gameObject.activeSelf || !item.IsPlaced) continue;
-                float d=(p-(Vector2)item.transform.position).sqrMagnitude;
-                if (d<distance) { hit=item.transform; distance=d; }
+                var sr=item.GetComponent<SpriteRenderer>();
+                var visible=PlacementGeometry.Visible(sr);
+                var bounds=visible;
+                bounds.size=Vector2.Max(bounds.size,Vector2.one*.45f);
+                bounds.center=visible.center;
+                if (bounds.Contains(p) && sr.sortingOrder>highest) { hit=item.transform; highest=sr.sortingOrder; }
             }
             if (!hit && selected!=null) hit=selected.Root;
             if (!hit)
             {
+                DropZone2D nearest=null;
+                float best=float.PositiveInfinity;
                 foreach (var zone in zones)
                 {
-                    if (!zone.IsWithinSnapRadius(p)) continue;
-                    zone.PulseOpenClose();
-                    zone.HintGlow();
-                    break;
+                    float d=(p-(Vector2)zone.transform.position).sqrMagnitude;
+                    if (d>=best || !zone.IsWithinSnapRadius(p)) continue;
+                    best=d;
+                    nearest=zone;
+                }
+                if (nearest)
+                {
+                    nearest.PulseOpenClose();
+                    nearest.HintGlow();
+                    InspectContainer(nearest);
                 }
             }
             else if (!reacting.ContainsKey(hit)) StartCoroutine(Nudge(hit));
@@ -260,6 +289,65 @@ namespace TidyRoom.Gameplay
             Reactions++;
             JuiceEffects.SpawnSparkles(p,RoomArt.Gold);
             AudioManager.Instance?.Tap();
+        }
+
+        // Reuse one little display bubble across drawers, toy boxes and
+        // wardrobes. The stored puzzle pieces stay exactly where they were.
+        void InspectContainer(DropZone2D zone)
+        {
+            if (zone.StoredCount==0 || items.Count==0) return;
+            for(int i=0;i<items.Count;i++)
+            {
+                int index=(previewIndex+i)%items.Count;
+                var item=items[index];
+                if (item.PlacedZone!=zone || !item.IsPlaced) continue;
+                previewIndex=(index+1)%items.Count;
+                if (!bubble)
+                {
+                    var rim=new GameObject("Stored item preview").AddComponent<SpriteRenderer>();
+                    rim.gameObject.layer=LayerMask.NameToLayer("Ignore Raycast");
+                    bubble=rim.transform;
+                    bubble.SetParent(transform,false);
+                    rim.sprite=RoomArt.Icon("dot");
+                    rim.color=RoomArt.Ink;
+                    rim.sortingOrder=40;
+                    var face=new GameObject("Paper").AddComponent<SpriteRenderer>();
+                    face.gameObject.layer=rim.gameObject.layer;
+                    face.transform.SetParent(bubble,false);
+                    face.sprite=rim.sprite;
+                    face.transform.localScale=Vector3.one*.925f;
+                    face.color=RoomArt.Cream;
+                    face.sortingOrder=41;
+                    preview=new GameObject("Contents").AddComponent<SpriteRenderer>();
+                    preview.gameObject.layer=rim.gameObject.layer;
+                    preview.transform.SetParent(bubble,false);
+                    preview.sortingOrder=42;
+                }
+                if (previewMotion!=null) StopCoroutine(previewMotion);
+                preview.sprite=item.FoldedSprite ? item.FoldedSprite : item.OriginalArt;
+                Vector2 size=preview.sprite.bounds.size;
+                preview.transform.localScale=Vector3.one*(.77f/Mathf.Max(size.x,size.y));
+                bubble.gameObject.SetActive(true);
+                previewMotion=StartCoroutine(Peek(zone.transform.position));
+                return;
+            }
+        }
+
+        IEnumerator Peek(Vector3 position)
+        {
+            position.x=Mathf.Clamp(position.x,-2.45f,2.45f);
+            position.y=Mathf.Min(position.y,1.82f);
+            for(float t=0;t<1;t+=Time.unscaledDeltaTime*.83f)
+            {
+                float bounce=Mathf.Sin(t*Mathf.PI);
+                float scale=Mathf.SmoothStep(0,1,Mathf.Min(t,1-t)*5.5f);
+                bubble.position=position+Vector3.up*(.14f+.46f*bounce);
+                bubble.localScale=Vector3.one*(.04f+scale*(.96f+.08f*bounce));
+                bubble.localRotation=Quaternion.Euler(0,0,Mathf.Sin(t*Mathf.PI*4)*7*bounce);
+                yield return null;
+            }
+            bubble.gameObject.SetActive(false);
+            previewMotion=null;
         }
 
         IEnumerator Twinkle()

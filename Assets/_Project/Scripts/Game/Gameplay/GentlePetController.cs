@@ -50,15 +50,15 @@ namespace TidyRoom.Gameplay
 
         private void TryGentleNudge()
         {
-            List<DraggableItem2D> unplaced = trackedItems.FindAll(i => i != null && !i.IsPlaced);
-            if (unplaced.Count == 0) return;
-
-            DraggableItem2D target = unplaced[Random.Range(0, unplaced.Count)];
-
-            if (!target.isActiveAndEnabled || Core.DragDrop.DraggableItem2D.InputLocked) return;
-            target.WiggleHint();
-
-            Debug.Log($"[Pet] Gently nudged '{target.displayName}'!");
+            if (DraggableItem2D.InputLocked || Core.CameraTools.CameraController2D.IsDraggingItem) return;
+            DraggableItem2D target=null;
+            int count=0;
+            foreach(var item in trackedItems)
+            {
+                if (!item || !item.isActiveAndEnabled || item.IsPlaced) continue;
+                if (Random.Range(0,++count)==0) target=item;
+            }
+            if (target) target.WiggleHint();
         }
 
         private void ScheduleNextNudge()

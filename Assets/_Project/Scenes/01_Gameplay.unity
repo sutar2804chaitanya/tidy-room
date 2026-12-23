@@ -4308,6 +4308,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 724929b805fbb0240bd1f314b1faa918, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TidyRoom.Gameplay.LevelManager
+  contactShadow: {r: 0.29, g: 0.13, b: 0.075, a: 0.34}
   currentLevel: {fileID: 11400000, guid: 8c8681458fe32c04e9e335c84296ecc3, type: 2}
   timedModeEnabled: 0
   hintSystem: {fileID: 1762031966}

@@ -11,6 +11,22 @@ namespace TidyRoom.Data
         public int bestStars;
         public int bestScore;
         public float bestFraction;
+        public List<RoomArrangement> arrangements;
+    }
+
+    [Serializable]
+    public class RoomArrangement
+    {
+        public List<PlacedItem> pieces=new List<PlacedItem>();
+    }
+
+    [Serializable]
+    public struct PlacedItem
+    {
+        public string itemId,zoneId;
+        public float x,y,angle,scaleX,scaleY;
+        public int order;
+        public bool stored;
     }
 
     [Serializable]
@@ -42,6 +58,10 @@ namespace TidyRoom.Data
         public string lastDailyCompletedKey = "";
         public string lastPlayDateKey = "";
         public int dailyStreak = 0;
+        public int bestStreak;
+        public int avatarIndex;
+        public string boardToken;
+        public int inviteCoinsReceived;
         public string weekStart;
         public int weeklyRoomsCompleted = 0;
         public int weeklyItemsCleaned = 0;

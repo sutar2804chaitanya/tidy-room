@@ -6,10 +6,12 @@ namespace Core.CameraTools
     // Keep targets fixed in the middle of the safe area. Only the outside of
     // the room painting extends into extra space and behind system cutouts.
     [RequireComponent(typeof(Camera))]
-    public class CameraController2D : MonoBehaviour
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+    public partial class CameraController2D : MonoBehaviour
     {
         public static bool IsDraggingItem { get; set; }
         [SerializeField] private float targetPlayWidth = 6.2f;
+        public float PlayWidth => targetPlayWidth;
         public event Action LayoutChanged;
         public Vector2 Coverage { get; private set; }
         public float TrayY { get; private set; } = -3.58f;

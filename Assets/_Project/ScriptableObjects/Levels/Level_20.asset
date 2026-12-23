@@ -45,35 +45,16 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -1.03, y: 0.10}
-      scaleMultiplier: 0.49
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: -0.64, y: 0.15}
-      scaleMultiplier: 0.58
+    - bottomCenter: {x: -2.55891, y: -0.34945}
+      maxSize: {x: 0.75528, y: 0.84545}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: -0.24, y: 0.09}
-      scaleMultiplier: 0.5
+    - bottomCenter: {x: -1.217455, y: -0.31564}
+      maxSize: {x: 1.07091, y: 0.84545}
       rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: 0.16, y: 0.13}
-      scaleMultiplier: 0.59
-      rotationZ: 0
-      sortingOrder: 8
-    - localOffset: {x: 0.56, y: 0.15}
-      scaleMultiplier: 0.52
-      rotationZ: 0
-      sortingOrder: 9
-    - localOffset: {x: 0.91, y: 0.18}
-      scaleMultiplier: 0.58
-      rotationZ: 0
-      sortingOrder: 10
-    - localOffset: {x: 1.25, y: 0.12}
-      scaleMultiplier: 0.48
-      rotationZ: 0
-      sortingOrder: 11
+      sortingOrder: 6
   - zoneId: file_cabinet
     label: Cabinet
     position: {x: 1.8, y: 0.2}
@@ -82,6 +63,7 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: book_rack
     label: Class cubbies
@@ -91,35 +73,20 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -1.10, y: 0.25}
-      scaleMultiplier: 0.68
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: -0.43, y: 0.24}
-      scaleMultiplier: 0.62
+    - bottomCenter: {x: 0.40581498, y: -0.73273}
+      maxSize: {x: 0.60872996, y: 0.56364}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: 0.32, y: 0.21}
-      scaleMultiplier: 0.65
+    - bottomCenter: {x: 1.747275, y: -0.80036}
+      maxSize: {x: 0.6087301, y: 0.56364}
       rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: 1.05, y: 0.15}
-      scaleMultiplier: 0.63
+      sortingOrder: 6
+    - bottomCenter: {x: 1.12727, y: -1.44291}
+      maxSize: {x: 0.55236, y: 0.55236}
       rotationZ: 0
-      sortingOrder: 8
-    - localOffset: {x: -1.10, y: -0.38}
-      scaleMultiplier: 0.68
-      rotationZ: 0
-      sortingOrder: 9
-    - localOffset: {x: -0.43, y: -0.42}
-      scaleMultiplier: 0.62
-      rotationZ: 0
-      sortingOrder: 10
-    - localOffset: {x: 0.32, y: -0.47}
-      scaleMultiplier: 0.65
-      rotationZ: 0
-      sortingOrder: 11
+      sortingOrder: 6
   - zoneId: dustbin
     label: Paper Bin
     position: {x: 1.9, y: -1.8}
@@ -128,7 +95,9 @@ MonoBehaviour:
     snapRadius: 1.408
     isDustbin: 1
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
+  roomGrid: {x: 0, y: 0}
   stains:
   - stainId: stain_20_0
     position: {x: 0.23, y: -2.18}
@@ -156,6 +125,7 @@ MonoBehaviour:
     itemSize: {x: 1.05, y: 0.9}
     startRotationZ: -22
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -170,6 +140,7 @@ MonoBehaviour:
     itemSize: {x: 0.85, y: 0.95}
     startRotationZ: -3
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -184,6 +155,7 @@ MonoBehaviour:
     itemSize: {x: 0.85, y: 0.95}
     startRotationZ: 16
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -198,24 +170,11 @@ MonoBehaviour:
     itemSize: {x: 0.8, y: 0.65}
     startRotationZ: -9
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - book_rack
-  - itemId: pens_4
-    displayName: pens
-    category: 5
-    sprite: {fileID: 21300000, guid: 83a324a72fda19645a3681b92ec3062a, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: 1.96, y: -1.85}
-    itemSize: {x: 0.75, y: 0.75}
-    startRotationZ: 10
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - desk_center
   - itemId: notebook_5
     displayName: notebook
     category: 5
@@ -226,118 +185,7 @@ MonoBehaviour:
     itemSize: {x: 0.96599996, y: 0.828}
     startRotationZ: -15
     allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - book_rack
-  - itemId: laptop_6
-    displayName: laptop
-    category: 5
-    sprite: {fileID: 21300000, guid: 67833adf6292684469bc3f205c800fd7, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: -0.98, y: -2.47}
-    itemSize: {x: 0.78200006, y: 0.874}
-    startRotationZ: 4
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - desk_center
-  - itemId: novel_7
-    displayName: novel
-    category: 5
-    sprite: {fileID: 21300000, guid: d3c42cc8c1f672047a33cca43f2e9f33, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
-    startPosition: {x: 0, y: -2.47}
-    itemSize: {x: 0.78200006, y: 0.874}
-    startRotationZ: -21
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - book_rack
-  - itemId: pens_8
-    displayName: pens
-    category: 5
-    sprite: {fileID: 21300000, guid: 83a324a72fda19645a3681b92ec3062a, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
-    startPosition: {x: 0.98, y: -2.47}
-    itemSize: {x: 0.736, y: 0.598}
-    startRotationZ: -2
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - desk_center
-  - itemId: notebook_9
-    displayName: notebook
-    category: 5
-    sprite: {fileID: 21300000, guid: 2ef38fbcec3d36344a34a22f2ffc1d0f, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: 1.96, y: -2.47}
-    itemSize: {x: 0.69, y: 0.69}
-    startRotationZ: 17
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - book_rack
-  - itemId: laptop_10
-    displayName: laptop
-    category: 5
-    sprite: {fileID: 21300000, guid: 67833adf6292684469bc3f205c800fd7, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-    startPosition: {x: -1.96, y: -3.0900002}
-    itemSize: {x: 0.96599996, y: 0.828}
-    startRotationZ: -8
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - desk_center
-  - itemId: novel_11
-    displayName: novel
-    category: 5
-    sprite: {fileID: 21300000, guid: d3c42cc8c1f672047a33cca43f2e9f33, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: -0.98, y: -3.0900002}
-    itemSize: {x: 0.78200006, y: 0.874}
-    startRotationZ: 11
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - book_rack
-  - itemId: pens_12
-    displayName: pens
-    category: 5
-    sprite: {fileID: 21300000, guid: 83a324a72fda19645a3681b92ec3062a, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0, g: 0, b: 1, a: 1}
-    startPosition: {x: 0, y: -3.0900002}
-    itemSize: {x: 0.78200006, y: 0.874}
-    startRotationZ: -14
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - desk_center
-  - itemId: notebook_13
-    displayName: notebook
-    category: 5
-    sprite: {fileID: 21300000, guid: 2ef38fbcec3d36344a34a22f2ffc1d0f, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
-    startPosition: {x: 0.98, y: -3.0900002}
-    itemSize: {x: 0.736, y: 0.598}
-    startRotationZ: 5
-    allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -352,6 +200,7 @@ MonoBehaviour:
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 1
     storySnippet: The class left an envelope full of tiny thank-you cards.
     validZoneIds: []

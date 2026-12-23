@@ -44,8 +44,17 @@ MonoBehaviour:
     placeholderColor: {r: 0, g: 0, b: 1, a: 1}
     snapRadius: 1.6
     isDustbin: 0
-    behavior: 2
-    customSlots: []
+    behavior: 1
+    gridSize: {x: 0, y: 0}
+    customSlots:
+    - bottomCenter: {x: 0.563635, y: 0.30436}
+      maxSize: {x: 0.80037, y: 0.77782}
+      rotationZ: 0
+      sortingOrder: 6
+    - bottomCenter: {x: -0.067635, y: 0.31564}
+      maxSize: {x: 0.51855, y: 0.54109}
+      rotationZ: 0
+      sortingOrder: 6
   - zoneId: toy_box
     label: Toy basket
     position: {x: 2.36, y: -1.36}
@@ -54,6 +63,7 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: story_shelf
     label: Story Shelf
@@ -63,6 +73,7 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: clothes_basket
     label: Clothes Basket
@@ -72,6 +83,7 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: dustbin
     label: Trash Bin
@@ -81,7 +93,9 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 1
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
+  roomGrid: {x: 0, y: 0}
   stains:
   - stainId: stain_8_0
     position: {x: -0.83, y: -2.45}
@@ -104,6 +118,7 @@ MonoBehaviour:
     itemSize: {x: 0.9, y: 0.9}
     startRotationZ: -22
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -118,6 +133,7 @@ MonoBehaviour:
     itemSize: {x: 0.95, y: 0.95}
     startRotationZ: -3
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -132,6 +148,7 @@ MonoBehaviour:
     itemSize: {x: 0.85, y: 0.95}
     startRotationZ: 16
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -146,20 +163,7 @@ MonoBehaviour:
     itemSize: {x: 0.95, y: 0.9}
     startRotationZ: -9
     allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - block_cubby
-  - itemId: blocks_4
-    displayName: blocks
-    category: 5
-    sprite: {fileID: 21300000, guid: bbcd7135c9c1a1b4e8aea73b96771ae7, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
-    startPosition: {x: 1.96, y: -1.85}
-    itemSize: {x: 0.7, y: 0.7}
-    startRotationZ: 10
-    allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -174,6 +178,7 @@ MonoBehaviour:
     itemSize: {x: 0.828, y: 0.828}
     startRotationZ: -15
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -188,38 +193,11 @@ MonoBehaviour:
     itemSize: {x: 0.874, y: 0.874}
     startRotationZ: 4
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - toy_box
-  - itemId: rubber_duck_7
-    displayName: rubber duck
-    category: 5
-    sprite: {fileID: 21300000, guid: 5876176b9962446409a5c89f0c691bd7, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0, b: 0, a: 1}
-    startPosition: {x: 0, y: -2.47}
-    itemSize: {x: 0.78200006, y: 0.874}
-    startRotationZ: -21
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - block_cubby
-  - itemId: blocks_8
-    displayName: blocks
-    category: 5
-    sprite: {fileID: 21300000, guid: bbcd7135c9c1a1b4e8aea73b96771ae7, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: 0.98, y: -2.47}
-    itemSize: {x: 0.874, y: 0.828}
-    startRotationZ: -2
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - block_cubby
   - itemId: dino_plush_9
     displayName: dino plush
     category: 5
@@ -230,6 +208,7 @@ MonoBehaviour:
     itemSize: {x: 0.644, y: 0.644}
     startRotationZ: 17
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -244,6 +223,7 @@ MonoBehaviour:
     itemSize: {x: 0.828, y: 0.828}
     startRotationZ: -8
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -258,6 +238,7 @@ MonoBehaviour:
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 1
     storySnippet: An envelope holds invitations to next year's parade.
     validZoneIds: []

@@ -1,4 +1,19 @@
-﻿[Validator] SUCCESS: All 24 levels and both scenes are valid and completable!
+Tidy Room | Unity 6000.7.1f1 | 22 December 2026
+Batch Play Mode against the existing scenes. Screen sizes and input were simulated.
+
+TidyRoom.Editor.RoomFlowCheck.Run | exit code 0
+[Validator] SUCCESS: All 24 level definitions and both saved scene references passed.
+[ArtCheck] Editor Android room textures 25 RGB24 (248.5 MiB)
+[ArtCheck] Android room import instructions 8 ETC_RGB4, 17 ETC2_RGB
+[ArtCheck] Painting 1081x1455, Android ETC2_RGB4, atlas in editor ETC2_RGBA8, desktop ETC2 supported False
+[ArtCheck] Goods 1024x1024 ETC2_RGBA8
+[ArtCheck] 63 source sprites, 63 packed, 1 texture pages, Android ETC2_RGBA8
+[FlowCheck] PASS looping music, independent effects, all settings and disk persistence
+[FlowCheck] 1000 steady drag updates allocated 0 managed bytes on the editor thread
+[FlowCheck] PASS multi-frame drag, lift, glow, snap, landing bounce, pooled sparkles and undo
+[FlowCheck] PASS storage tap 1 without modifying save photo or rewards
+[FlowCheck] PASS moving all equipped decor and returning each piece to its default
+[FlowCheck] PASS star thresholds for mistakes and paid hints
 [FlowCheck] PASS level_01_bedroom
 [FlowCheck] PASS level_02_kitchen
 [FlowCheck] PASS level_03_bathroom
@@ -6,6 +21,7 @@
 [FlowCheck] PASS level_05_kidsroom
 [FlowCheck] PASS level_06_bathroom
 [FlowCheck] PASS level_07_kitchen
+[FlowCheck] PASS storage tap 8 without modifying save photo or rewards
 [FlowCheck] PASS level_08_kidsroom
 [FlowCheck] PASS level_09_office
 [FlowCheck] PASS level_10_artstudio
@@ -16,6 +32,7 @@
 [FlowCheck] PASS level_15_greenhouse
 [FlowCheck] PASS level_16_bedroom
 [FlowCheck] PASS level_17_kitchen
+[FlowCheck] PASS storage tap 18 without modifying save photo or rewards
 [FlowCheck] PASS level_18_kidsroom
 [FlowCheck] PASS level_19_livingroom
 [FlowCheck] PASS level_20_office
@@ -23,7 +40,36 @@
 [FlowCheck] PASS level_22_bathroom
 [FlowCheck] PASS level_23_livingroom
 [FlowCheck] PASS level_24_greenhouse
+[FlowCheck] PASS 36 alternate destinations and 50 stain hit tests
 [FlowCheck] PASS timed loss
+[FlowCheck] PASS replay after timeout, pause to rooms, then Daily Tidy
+[FlowCheck] PASS a final drop after all stains were already clean
 [FlowCheck] PASS daily and replay
-[FlowCheck] PASS album
+[FlowCheck] PASS progress, purchases, positions, missions and keepsakes reloaded from disk
+[FlowCheck] PASS 24 photos and corresponding keepsakes
+[FlowCheck] PASS album and weekly claim buttons
+[FlowCheck] PASS cancel and confirm profile reset, music preference, simulated consecutive and missed days
+[FlowCheck] 259 raycast-checked control presses, 180 tray colliders checked at three points
+[FlowCheck] 1253 label checks, 0 distinct text overflows
+
+TidyRoom.Editor.RoomFlowCheck.CheckCollection | exit code 0
+[Validator] SUCCESS: All 24 level definitions and both saved scene references passed.
+[ArtCheck] Editor Android room textures 25 RGB24 (248.5 MiB)
+[ArtCheck] Android room import instructions 8 ETC_RGB4, 17 ETC2_RGB
+[ArtCheck] Painting 1081x1455, Android ETC2_RGB4, atlas in editor ETC2_RGBA8, desktop ETC2 supported False
+[ArtCheck] Goods 1024x1024 ETC2_RGBA8
+[ArtCheck] 63 source sprites, 63 packed, 1 texture pages, Android ETC2_RGBA8
+[FlowCheck] PASS looping music, independent effects, all settings and disk persistence
+[FlowCheck] PASS partial room progress below the photo at 42%
+[FlowCheck] 1000 steady drag updates allocated 0 managed bytes on the editor thread
+[FlowCheck] PASS multi-frame drag, lift, glow, snap, landing bounce, pooled sparkles and undo
+[FlowCheck] PASS a final drop after all stains were already clean
+[FlowCheck] PASS storage tap 1 without modifying save photo or rewards
+[FlowCheck] PASS moving all equipped decor and returning each piece to its default
+[FlowCheck] PASS star thresholds for mistakes and paid hints
+[FlowCheck] PASS level_01_bedroom
 [FlowCheck] PASS return, crown, check, unlock, pulse and finale scroll
+[FlowCheck] PASS clean Play Mode restart without stale session, input or test profile
+[FlowCheck] PASS new player, idle wiggle, fold, optional keepsake, three stars, warm light, pet jump and animated tap without purchases
+[FlowCheck] 58 raycast-checked control presses, 48 tray colliders checked at three points
+[FlowCheck] 731 label checks, 0 distinct text overflows

@@ -29,6 +29,10 @@ namespace TidyRoom.UI
         [SerializeField] private string mainMenuSceneName = "00_MainMenu";
 
         private Image thirdGoalIcon;
+        private readonly Image[] goalPlates=new Image[2], goalIcons=new Image[2];
+        private TMP_Text balance;
+        private int shownBalance=-1;
+        private bool itemsComplete, stainsComplete;
         private Transform clueSticker,clueLabel;
         private Transform undoFace,hintFace,clueFace;
         private void Start()
@@ -115,7 +119,15 @@ namespace TidyRoom.UI
             var header = titleText.transform.parent;
             Place(header,0,-139,1020,229,1);
             Surface(header,Cream);
-            FitLabel(titleText,0,61,684,92,53);
+            FitLabel(titleText,-34,61,604,92,53);
+            if (!levelManager.timedModeEnabled && ProgressionManager.Instance)
+            {
+                var purse=Pic(header,"round",384,61,205,72,Blush);
+                Badge(purse.transform,Sticker.Coin,-62,1,72);
+                balance=Text(purse.transform,"",32,1,129,63,37,Ink);
+                balance.name="GameCoins";
+                ShowBalance();
+            }
             FitLabel(timerText,399,61,176,76,40);
             FitLabel(progressText,324,2,163,53,35);
             var progress = progressBar.transform;
@@ -132,10 +144,16 @@ namespace TidyRoom.UI
             for (int i=0;i<texts.Length;i++)
             {
                 var slot = texts[i].transform.parent;
-                Surface(slot,Blush);
+                var goal=Surface(slot,Blush);
                 Place(slot,(i-1)*315,-60,298,71);
                 var art=Art(slot,icons[i],-102,0,69,69);
-                if (i==2)
+                if (i<2)
+                {
+                    goalPlates[i]=goal;
+                    goalIcons[i]=art;
+                    SetGoalState(i,i==0?itemsComplete:stainsComplete);
+                }
+                else
                 {
                     thirdGoalIcon=art;
                     UpdateThirdGoal(0);
@@ -158,7 +176,10 @@ namespace TidyRoom.UI
             clues=transform.Find("ClueBtn").GetComponent<Button>();
             Dress(undo,"Undo",-346,119,306,142,Lilac,45,0);
             Dress(rotateButtonObj.GetComponent<Button>(),"Rotate",-126,119,240,142,Mint,43,0);
-            Dress(hint,"Hint  20",0,119,306,142,Honey,43,0);
+            Dress(hint,"Hint",0,119,306,142,Honey,42,0);
+            FitLabel(hint.GetComponentInChildren<TMP_Text>(),-58,4,101,101,42);
+            Badge(hint.transform,Sticker.Coin,20,4,61);
+            Text(hint.transform,"20",83,4,60,98,39,Ink);
             Dress(clues,"Clues",346,119,306,142,Green,45,0);
             clueSticker=Badge(clues.transform,Sticker.Clue,-90,4,95).transform;
             clueLabel=clues.GetComponentInChildren<TMP_Text>().transform;
@@ -209,7 +230,20 @@ namespace TidyRoom.UI
             }
         }
 
-        public void OnHintClicked() => levelManager?.RequestHint();
+        public void OnHintClicked()
+        {
+            levelManager?.RequestHint();
+            ShowBalance();
+        }
+
+        private void ShowBalance()
+        {
+            if (!balance || !ProgressionManager.Instance) return;
+            int coins=ProgressionManager.Instance.Data.coins;
+            if (shownBalance==coins) return;
+            shownBalance=coins;
+            balance.text=coins.ToString();
+        }
         public void OnRotateClicked() => levelManager?.RotateSelectedItem();
         public void OnUndoClicked() => levelManager?.UndoLastPlacement();
 
@@ -264,7 +298,20 @@ namespace TidyRoom.UI
         {
             if (itemsGoalText != null) itemsGoalText.text = $"Items  {itemsDone}/{itemsTotal}";
             if (stainsGoalText != null) stainsGoalText.text = $"Stains  {stainsDone}/{stainsTotal}";
+            itemsComplete=itemsDone==itemsTotal;
+            stainsComplete=stainsDone==stainsTotal;
+            SetGoalState(0,itemsComplete);
+            SetGoalState(1,stainsComplete);
             UpdateThirdGoal(binsPending);
+        }
+
+        void SetGoalState(int index,bool complete)
+        {
+            var plate=goalPlates[index];
+            if (!plate) return;
+            plate.color=complete ? Mint : Blush;
+            goalIcons[index].sprite=complete ? Icon("check") : RoomSprites.Get(index==0 ? Sticker.Toys : Sticker.Clean);
+            goalIcons[index].color=complete ? Green : Color.white;
         }
 
         void UpdateThirdGoal(int binsPending)

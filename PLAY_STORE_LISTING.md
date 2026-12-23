@@ -1,16 +1,21 @@
-﻿# Tidy Room
+# Tidy Room
 
 ## Store title
+
 Tidy Room: Organize & Clean
 
 ## Short description
-Sort toys, stack dishes and turn 24 messy rooms into cozy spaces.
+
+Tidy 24 cozy rooms, discover keepsakes and decorate with a playful cat.
 
 ## Full description
-Where does the teddy go? Which shelf fits the books? Start with a bedroom and work your way through six chapters, from a busy family kitchen to a sunny garden and a mystery attic.
 
-Drag items from the tray, turn a sideways remote, and rub away stains. Tap Clues for a little help from the people who live in each room. Keep an eye out for hidden keepsakes along the way.
+Maya has a concert to catch. Can you find her ticket while you tidy her bedroom? Start with a few books and a pile of clothes, then explore six chapters of family homes, creative spaces and little mysteries.
 
-Play at your own pace or turn on Timed Mode. Compare before and after photos in your album, spend coins on decorations, and try for three stars. Come back for Daily Tidy and weekly missions.
+Drag each item from the tray to its place. Stack dishes, turn the remote the right way up and rub away muddy paw prints. Need a hand? Open the clues to learn where the people who live here keep their things.
 
-Play offline in portrait mode. Sound, music and vibration can be turned off in Settings.
+When a room is clean, the lights warm up and Pip jumps in. Choose Room Comes Alive to tap the objects you put away, peek inside storage and move your furniture. Try a reading chair by the window, a lamp by the bed or fairy lights above the shelves.
+
+Slide between before and after photos in your album. Find a keepsake in each room, collect stars and spend earned coins on decorations. Daily Tidy and weekly missions give you more ways to earn coins.
+
+Play offline at your own pace or switch on Timed mode. You can adjust music, sound effects and vibration separately.

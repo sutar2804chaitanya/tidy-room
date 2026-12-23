@@ -33,9 +33,9 @@ MonoBehaviour:
     targetItemId: palette
     preferredZoneId: studio_shelf
   - clueId: room_12_brushes
-    description: Hang the brushes on the tool board.
+    description: Stand the brush jar with the art supplies.
     targetItemId: brushes
-    preferredZoneId: pegboard
+    preferredZoneId: studio_shelf
   zones:
   - zoneId: easel
     label: Easel
@@ -45,27 +45,12 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 0
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.32, y: 0.15}
-      scaleMultiplier: 0.66
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: 0.18, y: 0.20}
-      scaleMultiplier: 0.66
-      rotationZ: 0
+    - bottomCenter: {x: -2.108, y: -0.13527}
+      maxSize: {x: 0.98072004, y: 1.22873}
+      rotationZ: -4
       sortingOrder: 6
-    - localOffset: {x: 0.01, y: -0.32}
-      scaleMultiplier: 0.61
-      rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: -0.46, y: -0.40}
-      scaleMultiplier: 0.52
-      rotationZ: 0
-      sortingOrder: 8
-    - localOffset: {x: 0.44, y: -0.35}
-      scaleMultiplier: 0.5
-      rotationZ: 0
-      sortingOrder: 9
   - zoneId: pegboard
     label: Pegboard
     position: {x: 2.01, y: 1.49}
@@ -74,48 +59,30 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
-    customSlots:
-    - localOffset: {x: -0.39, y: 0.31}
-      scaleMultiplier: 0.85
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: 0.27, y: 0.36}
-      scaleMultiplier: 0.85
-      rotationZ: 0
-      sortingOrder: 6
+    gridSize: {x: 0, y: 0}
+    customSlots: []
   - zoneId: studio_shelf
-    label: Worktable
+    label: Art supplies
     position: {x: 1.58, y: 0.16}
     size: {x: 2.86, y: 1.16}
     placeholderColor: {r: 0, g: 1, b: 1, a: 1}
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -1.08, y: 0.20}
-      scaleMultiplier: 0.66
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: -0.44, y: 0.24}
-      scaleMultiplier: 0.76
+    - bottomCenter: {x: 0.30436, y: 0.13527}
+      maxSize: {x: 0.65382, y: 1.12727}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: 0.26, y: 0.20}
-      scaleMultiplier: 0.66
+    - bottomCenter: {x: 1.2174499, y: 0.13527}
+      maxSize: {x: 0.992, y: 0.75527}
+      rotationZ: -4
+      sortingOrder: 6
+    - bottomCenter: {x: 2.44618, y: 0.13527}
+      maxSize: {x: 1.04836, y: 0.80036}
       rotationZ: 0
-      sortingOrder: 7
-    - localOffset: {x: 0.87, y: 0.24}
-      scaleMultiplier: 0.76
-      rotationZ: 0
-      sortingOrder: 8
-    - localOffset: {x: -0.91, y: 0.70}
-      scaleMultiplier: 0.57
-      rotationZ: 0
-      sortingOrder: 9
-    - localOffset: {x: 0.87, y: 0.71}
-      scaleMultiplier: 0.57
-      rotationZ: 0
-      sortingOrder: 10
+      sortingOrder: 6
   - zoneId: dustbin
     label: Studio Bin
     position: {x: -2.4, y: -2.32}
@@ -124,7 +91,9 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 1
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
+  roomGrid: {x: 0, y: 0}
   stains:
   - stainId: stain_12_0
     position: {x: -0.5, y: -2.12}
@@ -147,24 +116,25 @@ MonoBehaviour:
     itemSize: {x: 1.05, y: 1}
     startRotationZ: -22
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - easel
   - itemId: brushes
-    displayName: Paintbrushes
+    displayName: Brush jar
     category: 10
-    sprite: {fileID: 21300000, guid: 2568346105d1c8b448295f4706140120, type: 3}
+    sprite: {fileID: 21300000, guid: 853a8904b95a485d95a5c8f7a2f5257c, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
     startPosition: {x: -0.98, y: -1.85}
     itemSize: {x: 0.8, y: 1}
     startRotationZ: -3
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
-    - pegboard
     - studio_shelf
   - itemId: palette
     displayName: Palette
@@ -176,11 +146,11 @@ MonoBehaviour:
     itemSize: {x: 0.95, y: 0.85}
     startRotationZ: 16
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - studio_shelf
-    - easel
   - itemId: paint_jars
     displayName: Paint Jars
     category: 10
@@ -191,6 +161,7 @@ MonoBehaviour:
     itemSize: {x: 0.85, y: 0.85}
     startRotationZ: -9
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -205,68 +176,11 @@ MonoBehaviour:
     itemSize: {x: 0.75, y: 0.7}
     startRotationZ: 10
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - dustbin
-  - itemId: canvas_v1
-    displayName: Spare Canvas
-    category: 10
-    sprite: {fileID: 21300000, guid: d8cb93c8312952c4a91bb667937edc37, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0, g: 1, b: 1, a: 1}
-    startPosition: {x: -1.96, y: -2.47}
-    itemSize: {x: 0.96599996, y: 0.92}
-    startRotationZ: -15
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - easel
-  - itemId: brushes_v1
-    displayName: Spare Paintbrushes
-    category: 10
-    sprite: {fileID: 21300000, guid: 2568346105d1c8b448295f4706140120, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: -0.98, y: -2.47}
-    itemSize: {x: 0.736, y: 0.92}
-    startRotationZ: 4
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - pegboard
-    - studio_shelf
-  - itemId: palette_v1
-    displayName: Spare Palette
-    category: 10
-    sprite: {fileID: 21300000, guid: 18e7e6fd175d31d49a5898d022d5ac4c, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 1, b: 1, a: 1}
-    startPosition: {x: 0, y: -2.47}
-    itemSize: {x: 0.874, y: 0.78200006}
-    startRotationZ: -21
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - studio_shelf
-    - easel
-  - itemId: paint_jars_v1
-    displayName: Spare Paint Jars
-    category: 10
-    sprite: {fileID: 21300000, guid: 94881cbbc2057b84c98018641269c0b8, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0, b: 1, a: 1}
-    startPosition: {x: 0.98, y: -2.47}
-    itemSize: {x: 0.78200006, y: 0.78200006}
-    startRotationZ: -2
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - studio_shelf
   - itemId: rag_trash_v1
     displayName: Spare Paint Rag
     category: 6
@@ -277,24 +191,11 @@ MonoBehaviour:
     itemSize: {x: 0.69, y: 0.644}
     startRotationZ: 17
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - dustbin
-  - itemId: canvas_v2
-    displayName: Extra Canvas
-    category: 10
-    sprite: {fileID: 21300000, guid: d8cb93c8312952c4a91bb667937edc37, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 0, g: 1, b: 1, a: 1}
-    startPosition: {x: -1.96, y: -3.0900002}
-    itemSize: {x: 0.96599996, y: 0.92}
-    startRotationZ: -8
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - easel
   - itemId: elena_badge_12
     displayName: Letter
     category: 5
@@ -305,6 +206,7 @@ MonoBehaviour:
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 1
     storySnippet: A letter from the printer says the book is ready.
     validZoneIds: []

@@ -45,6 +45,7 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 2
+    gridSize: {x: 0, y: 0}
     customSlots: []
   - zoneId: linen_shelf
     label: Linen shelf
@@ -54,19 +55,17 @@ MonoBehaviour:
     snapRadius: 1.6
     isDustbin: 0
     behavior: 1
+    gridSize: {x: 0, y: 0}
     customSlots:
-    - localOffset: {x: -0.88, y: -0.16}
-      scaleMultiplier: 0.8
-      rotationZ: 0
-      sortingOrder: 5
-    - localOffset: {x: -0.17, y: -0.14}
-      scaleMultiplier: 0.8
+    - bottomCenter: {x: 0.89055, y: 1.13855}
+      maxSize: {x: 0.992, y: 0.65382}
       rotationZ: 0
       sortingOrder: 6
-    - localOffset: {x: 0.54, y: -0.14}
-      scaleMultiplier: 0.8
+    - bottomCenter: {x: 2.18691, y: 1.14982}
+      maxSize: {x: 0.9694599, y: 0.65382}
       rotationZ: 0
-      sortingOrder: 7
+      sortingOrder: 6
+  roomGrid: {x: 0, y: 0}
   stains:
   - stainId: stain_6_0
     position: {x: -0.68, y: -0.87}
@@ -89,6 +88,7 @@ MonoBehaviour:
     itemSize: {x: 0.95, y: 0.95}
     startRotationZ: -22
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -103,6 +103,7 @@ MonoBehaviour:
     itemSize: {x: 0.75, y: 0.9}
     startRotationZ: -3
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -117,6 +118,7 @@ MonoBehaviour:
     itemSize: {x: 0.75, y: 0.9}
     startRotationZ: 16
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -131,6 +133,7 @@ MonoBehaviour:
     itemSize: {x: 0.75, y: 0.95}
     startRotationZ: -9
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -145,6 +148,7 @@ MonoBehaviour:
     itemSize: {x: 0.75, y: 0.75}
     startRotationZ: 10
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -159,6 +163,7 @@ MonoBehaviour:
     itemSize: {x: 0.7, y: 0.7}
     startRotationZ: -15
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -173,6 +178,7 @@ MonoBehaviour:
     itemSize: {x: 0.874, y: 0.874}
     startRotationZ: 4
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -187,6 +193,7 @@ MonoBehaviour:
     itemSize: {x: 0.69, y: 0.828}
     startRotationZ: -21
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -201,6 +208,7 @@ MonoBehaviour:
     itemSize: {x: 0.69, y: 0.828}
     startRotationZ: -2
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
@@ -215,24 +223,11 @@ MonoBehaviour:
     itemSize: {x: 0.69, y: 0.874}
     startRotationZ: 17
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 0
     storySnippet: 
     validZoneIds:
     - basket
-  - itemId: bath_towel_10
-    displayName: bath towel
-    category: 0
-    sprite: {fileID: 21300000, guid: fc88a33d1f49c8b4fae523eb49576792, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: -1.96, y: -3.0900002}
-    itemSize: {x: 0.69, y: 0.69}
-    startRotationZ: -8
-    allowRotation: 0
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - linen_shelf
   - itemId: nora_postcard_6
     displayName: Letter
     category: 5
@@ -243,6 +238,7 @@ MonoBehaviour:
     itemSize: {x: 0.55, y: 0.55}
     startRotationZ: 8
     allowRotation: 0
+    footprint: []
     isHiddenStoryItem: 1
     storySnippet: A thank-you letter fell out of a hoodie pocket.
     validZoneIds: []

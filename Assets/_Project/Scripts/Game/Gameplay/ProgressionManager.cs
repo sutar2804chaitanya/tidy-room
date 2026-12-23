@@ -10,7 +10,8 @@ namespace TidyRoom.Gameplay
     /// Handles coins, level completion records, story unlocks, decoration unlocks,
     /// and player preferences (including the gentle pet toggle).
     /// </summary>
-    public class ProgressionManager : MonoBehaviour
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+    public partial class ProgressionManager : MonoBehaviour
     {
         private const string SaveFileName = "tidy_room_save.json";
 
@@ -32,9 +33,16 @@ namespace TidyRoom.Gameplay
             RefreshCalendar();
         }
 
+        public static int LoginBonus(int day) => Mathf.Min(75, 10 + day * 5);
+
+        public bool MissionReady =>
+            (!Data.weeklyRoomsMissionClaimed && Data.weeklyRoomsCompleted >= 5) ||
+            (!Data.weeklyItemsMissionClaimed && Data.weeklyItemsCleaned >= 20);
+
         public void RefreshCalendar()
         {
             var date = System.DateTime.Today;
+            Data.bestStreak = Mathf.Max(Data.bestStreak, Data.dailyStreak);
             string monday = date.AddDays(-(((int)date.DayOfWeek + 6) % 7)).ToString("yyyyMMdd");
             if (Data.weekStart != monday)
             {
@@ -43,10 +51,10 @@ namespace TidyRoom.Gameplay
                 Data.weeklyItemsMissionClaimed = Data.weeklyRoomsMissionClaimed = false;
                 SaveProgress();
             }
-            string today = System.DateTime.Today.ToString("yyyyMMdd");
+            string today = date.ToString("yyyyMMdd");
             if (Data.lastPlayDateKey == today) return;
 
-            string yesterday = System.DateTime.Today.AddDays(-1).ToString("yyyyMMdd");
+            string yesterday = date.AddDays(-1).ToString("yyyyMMdd");
             if (Data.lastPlayDateKey == yesterday)
             {
                 Data.dailyStreak = Mathf.Max(1, Data.dailyStreak + 1);
@@ -57,7 +65,8 @@ namespace TidyRoom.Gameplay
             }
 
             Data.lastPlayDateKey = today;
-            int bonus = Mathf.Min(75, 10 + Data.dailyStreak * 5);
+            Data.bestStreak = Mathf.Max(Data.bestStreak, Data.dailyStreak);
+            int bonus = LoginBonus(Data.dailyStreak);
             Data.coins += bonus;
             SaveProgress();
         }
@@ -71,6 +80,7 @@ namespace TidyRoom.Gameplay
 
         public bool ClaimWeeklyRoomsMission()
         {
+            RefreshCalendar();
             if (Data.weeklyRoomsMissionClaimed || Data.weeklyRoomsCompleted < 5) return false;
             Data.weeklyRoomsMissionClaimed = true;
             Data.coins += 100;
@@ -80,6 +90,7 @@ namespace TidyRoom.Gameplay
 
         public bool ClaimWeeklyItemsMission()
         {
+            RefreshCalendar();
             if (Data.weeklyItemsMissionClaimed || Data.weeklyItemsCleaned < 20) return false;
             Data.weeklyItemsMissionClaimed = true;
             Data.coins += 75;
@@ -149,7 +160,7 @@ namespace TidyRoom.Gameplay
             return entry==null?0:entry.completed?1:entry.bestFraction;
         }
 
-        public void RecordLevelComplete(string levelId, int stars, int score, int coinReward)
+        public void RecordLevelComplete(string levelId, int stars, int score, int coinReward,RoomArrangement arrangement=null)
         {
             LevelProgressEntry entry = Data.levelProgress.Find(p => p.levelId == levelId);
             if (entry == null)
@@ -159,6 +170,14 @@ namespace TidyRoom.Gameplay
             }
 
             entry.completed = true;
+            if(arrangement!=null)
+            {
+                entry.arrangements ??= new System.Collections.Generic.List<RoomArrangement>();
+                // Identical replays share a snapshot. Preserve different player layouts.
+                if(!entry.arrangements.Exists(a=>a?.pieces!=null &&
+                    System.Linq.Enumerable.SequenceEqual(a.pieces,arrangement.pieces)))
+                    entry.arrangements.Add(arrangement);
+            }
             if (stars > entry.bestStars) entry.bestStars = stars;
             if (score > entry.bestScore) entry.bestScore = score;
 
@@ -291,15 +310,26 @@ namespace TidyRoom.Gameplay
 
         public void ResetProgress()
         {
-            Data = new PlayerSaveData();
+            // Resetting progress preserves accessibility and sound preferences.
+            Data=new PlayerSaveData {
+                petEnabled=Data.petEnabled, soundEnabled=Data.soundEnabled, musicEnabled=Data.musicEnabled,
+                hapticEnabled=Data.hapticEnabled, hintsEnabled=Data.hintsEnabled,
+                notificationsEnabled=Data.notificationsEnabled
+            };
+            RefreshCalendar();
             SyncAudioSettings();
             SaveProgress();
         }
 
-        public void MarkDailyCompleted(string dailyKey)
+        public int CompleteDaily(string dailyKey, int reward)
         {
+            RefreshCalendar();
+            // A replay left open overnight must not consume the new challenge.
+            if (dailyKey != "daily_" + Data.lastPlayDateKey || IsDailyCompleted(dailyKey)) return 0;
             Data.lastDailyCompletedKey = dailyKey;
+            Data.coins += reward;
             SaveProgress();
+            return reward;
         }
 
         public bool IsDailyCompleted(string dailyKey)

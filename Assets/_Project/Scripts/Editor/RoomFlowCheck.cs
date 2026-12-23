@@ -13,8 +13,9 @@ using Object = UnityEngine.Object;
 namespace TidyRoom.Editor
 {
     // Run with -batchmode -executeMethod TidyRoom.Editor.RoomFlowCheck.Run (without -quit).
-    [InitializeOnLoad]
-    public static class RoomFlowCheck
+    // The Editor harness intentionally retains its test phase across a Play Mode restart.
+    [InitializeOnLoad, Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    public static partial class RoomFlowCheck
     {
         const string Key = "TidyRoom.FlowCheck";
         static int room = 1;
@@ -27,8 +28,10 @@ namespace TidyRoom.Editor
             Run();
         }
         static bool waitingForLoss, menuTested, waitingForWin;
-        static int coins, alternateDrops, scrubs;
+        static int coins, alternateDrops, scrubs, trayChecks;
+        static bool restartedRoom;
         static string dailyRoom;
+        static System.Collections.IEnumerator visitChecks;
         static double deadline, resultsReady;
         static LevelManager previous;
 
@@ -91,6 +94,7 @@ namespace TidyRoom.Editor
                 safe.ApplyLayout(width,height,inset);
                 Canvas.ForceUpdateCanvases();
                 camera.Render();
+                CheckText(canvas.transform,screen ?? $"Room{room:00}");
                 RenderTexture.active = target;
                 texture.ReadPixels(new Rect(0, 0, width, height), 0, 0);
                 texture.Apply();
@@ -101,12 +105,36 @@ namespace TidyRoom.Editor
                     var max = camera.ViewportToWorldPoint(new Vector3(1,1,10));
                     Require(bg.bounds.min.x<=min.x && bg.bounds.min.y<=min.y &&
                             bg.bounds.max.x>=max.x && bg.bounds.max.y>=max.y, "Uncovered room edge");
+                    bool checkTouch=screen==null || screen=="Small" || screen=="Tall" || screen=="Safe" ||
+                        screen=="Tablet" || screen=="Timed";
+                    if (checkTouch) Physics2D.SyncTransforms();
                     foreach (var item in Object.FindObjectsByType<DraggableItem2D>())
                     {
-                        if (item.IsPlaced) continue;
+                        if (item.IsPlaced)
+                        {
+                            if(screen!=null && screen.StartsWith("After") && item.Placement.support!=null)
+                            {
+                                var bounds=PlacementGeometry.Visible(item.GetComponent<SpriteRenderer>());
+                                Vector2 lo=camera.WorldToScreenPoint(bounds.min);
+                                Vector2 hi=camera.WorldToScreenPoint(bounds.max);
+                                Require(inset.Contains(lo) && inset.Contains(hi) &&
+                                    Mathf.Abs((hi.x-lo.x)/(hi.y-lo.y)-bounds.width/bounds.height)<.001f,
+                                    $"Clipped or distorted {item.itemId} on {width}x{height}");
+                            }
+                            continue;
+                        }
                         Vector2 point = camera.WorldToScreenPoint(item.transform.position);
                         Require(inset.Contains(point) && point.y > inset.yMin + 220*canvas.scaleFactor,
                             "Tray outside safe area or behind controls");
+                        if (checkTouch)
+                        {
+                            Vector2 side=camera.WorldToScreenPoint(item.transform.position+Vector3.right*.30f);
+                            Vector2 left=point*2-side;
+                            Require(inset.Contains(side) && inset.Contains(left) && item.CanGrabAt(point) &&
+                                item.CanGrabAt(side) && item.CanGrabAt(left),
+                                $"Missed {item.itemId} tray collider on {width}x{height}");
+                            trayChecks++;
+                        }
                     }
                 }
                 System.IO.Directory.CreateDirectory("Logs/PolishQA");
@@ -129,9 +157,72 @@ namespace TidyRoom.Editor
             }
         }
 
+        static System.Collections.IEnumerator socialTest;
+        public static void CheckSocial()
+        {
+            SessionState.SetBool(Key+".Social",true);
+            Run();
+        }
+
+        static System.Collections.IEnumerator CheckBoard()
+        {
+            var pm=ProgressionManager.Instance;
+            var start=pm.Data.coins;
+            CapturePortrait(1920,"SocialHome");
+            CapturePortrait(2400,"TallHome");
+            Click("ProfileTab");
+            Click("Avatar2");
+            pm.LoadProgress();
+            Require(pm.Data.avatarIndex==2,"Avatar did not persist");
+            CapturePortrait(1920,"Profile");
+            Click("HomeTab");
+            Click("ContinueRoom");
+            Require(GameObject.Find("StartRoom"),"Current room intro missing");
+            Click("BackToRooms");
+            Click("LevelBackBtn");
+            Click("PlayButton");
+            Require(GameObject.Find("LevelBtn_1"),"Play did not open My Rooms");
+            Click("LevelBackBtn");
+            Click("FriendsTab");
+            CapturePortrait(1920,"Join");
+            Click("SyncBoard");
+            while(!GameObject.Find("SyncBoard").GetComponent<Button>().interactable) yield return null;
+            Require(GameObject.Find("AddFriend").GetComponent<Button>().interactable,"Failed to join");
+            for(int i=0;i<2;i++)
+            {
+                GameObject.Find("FriendCode").GetComponent<TMPro.TMP_InputField>().text=Environment.GetEnvironmentVariable("TIDY_TEST_CODE");
+                Click("AddFriend");
+                while(!GameObject.Find("SyncBoard").GetComponent<Button>().interactable) yield return null;
+                Require(pm.Data.coins==start+25,"Invite payout");
+            }
+            Require(GameObject.Find("Leaderboard").GetComponentsInChildren<TMPro.TMP_Text>()
+                .Any(t=>t.text.Contains("1 day together")),"Missing shared streak");
+            CapturePortrait(1920,"FriendsBoard");
+            Click("RanksButton");
+            CapturePortrait(1920,"WorldBoard");
+            Require(GameObject.Find("Leaderboard").GetComponentsInChildren<TMPro.TMP_Text>()
+                .Any(t=>t.text.Contains("Rank 3")),"Expected world rank 3");
+            Click("FriendsTab");
+            Require(GameObject.Find("Leaderboard").GetComponentsInChildren<TMPro.TMP_Text>()
+                .Any(t=>t.text.Contains("Rank 2")),"Expected friends rank 2");
+            Click("HomeTab");
+            Require(!GameObject.Find("Leaderboard"),"Home did not close rankings");
+            Debug.Log("[FlowCheck] PASS five destinations, direct room intro, collection and saved avatar");
+            pm.LoadProgress();
+            Require(pm.Data.inviteCoinsReceived==25 && pm.Data.coins==start+25,"Invite persistence");
+            Debug.Log("[FlowCheck] PASS social join, friend code, duplicate, saved coins and separate world and friend ranks");
+        }
+
+        public static void SyncAndTest()
+        {
+            TidyRoomLevelGenerator.SyncFurniture();
+            Run();
+        }
+
         public static void Run()
         {
             if (!Application.isBatchMode) throw new Exception("Batch only");
+            Require(TidyRoomLevelValidator.ValidateAllLevels(),"Existing scene or room validation failed");
             EditorSceneManager.OpenScene("Assets/_Project/Scenes/00_MainMenu.unity");
             SessionState.SetBool(Key, true);
             Subscribe();
@@ -171,7 +262,49 @@ namespace TidyRoom.Editor
             }
         }
 
+        static int textChecks;
+        static readonly System.Collections.Generic.HashSet<string> overflow = new();
+
+        static void CheckText(Transform panel, string screen)
+        {
+            foreach(var label in panel.GetComponentsInChildren<TMPro.TMP_Text>())
+            {
+                if(!label.isActiveAndEnabled || string.IsNullOrWhiteSpace(label.text) || label.color.a<.05f) continue;
+                label.ForceMeshUpdate();
+                var box=label.rectTransform.rect;
+                var size=label.textBounds.size;
+                textChecks++;
+                if(label.isTextOverflowing || label.isTextTruncated || size.x>box.width+4 || size.y>box.height+4)
+                {
+                    string key=label.name+" "+label.text.Replace("\n"," ");
+                    if (overflow.Add(key))
+                        Debug.Log($"[LayoutCheck] {screen} {key} ink {size.x:F1}x{size.y:F1} box {box.width:F1}x{box.height:F1}");
+                }
+            }
+        }
+
         static int pointerClicks;
+        static void CheckFriends(bool complete)
+        {
+            Click("ProfileTab");
+            Click("FriendsButton");
+            var panel=GameObject.Find("FriendsPanel");
+            var names=new System.Collections.Generic.HashSet<string>();
+            for(int i=0;i<8;i++)
+            {
+                var labels=panel.GetComponentsInChildren<TMPro.TMP_Text>().Select(t=>t.text).ToArray();
+                Require(labels.Contains(complete?"Best friends    3/3 notes":"New faces    0/3 notes"),"Friend rank");
+                Require(labels.Count(s=>s.StartsWith("Finish room "))==(complete?0:3),"Note visibility");
+                names.Add(labels.Single(s=>new[]{"Maya","Chef Leo","Nora","Sam","Timmy","Alex","Elena","Grandpa Gus"}.Contains(s)));
+                if(i==0 || complete) CapturePortrait(1920,complete?"Friend"+i:"LockedFriends");
+                Click("NextFriend");
+            }
+            Require(names.Count==8,"Missing friend");
+            Click("PrevFriend");
+            Click("FriendsBack");
+            Debug.Log("[FlowCheck] PASS eight friends, 24 "+(complete?"earned":"locked")+" notes");
+        }
+
         static void Click(string name)
         {
             var target=GameObject.Find(name);
@@ -239,12 +372,51 @@ namespace TidyRoom.Editor
                 mobile.overridden && mobile.format==TextureImporterFormat.ETC2_RGBA8,"Sprite atlas binding or compression");
         }
 
+        static void OnRestart(PlayModeStateChange state)
+        {
+            if (state!=PlayModeStateChange.EnteredEditMode) return;
+            EditorApplication.playModeStateChanged-=OnRestart;
+            SessionState.SetBool(Key+".Restart",true);
+            EditorApplication.delayCall+=EditorApplication.EnterPlaymode;
+        }
+
         static void Tick()
         {
             try
             {
                 Require(EditorApplication.timeSinceStartup < deadline, "Play Mode timeout");
                 if (!Application.isPlaying || Time.frameCount < 3) return;
+                if (settling!=null)
+                {
+                    if (!settling.MoveNext()) settling=null;
+                    return;
+                }
+                if(SessionState.GetBool(Key+".Social",false))
+                {
+                    if(!GameObject.Find("PlayButton")) return;
+                    socialTest ??= CheckBoard();
+                    if(!socialTest.MoveNext()) Finish(0);
+                    return;
+                }
+                if (firstVisit!=null)
+                {
+                    if(!firstVisit.MoveNext()) Finish(0);
+                    return;
+                }
+                if (SessionState.GetBool(Key+".Restart",false))
+                {
+                    if(!GameObject.Find("PlayButton") || !ProgressionManager.Instance ||
+                        !ProgressionManager.Instance.didStart) return;
+                    Require(!GameObject.Find("LevelBtn_1") && !DraggableItem2D.InputLocked &&
+                        !Core.CameraTools.CameraController2D.IsDraggingItem &&
+                        ProgressionManager.Instance.Data.levelProgress.Count==0,
+                        "Stale state on re-entering Play Mode");
+                    Debug.Log("[FlowCheck] PASS clean Play Mode restart without stale session, input or test profile");
+                    room=36;
+                    firstVisit=CheckFirstVisit();
+                    return;
+                }
+                if(room==34) return;
                 if(room==30)
                 {
                     var current=GameObject.Find("LevelBtn_2");
@@ -266,6 +438,57 @@ namespace TidyRoom.Editor
                     room=31;
                     CapturePortrait(1920);
                     Debug.Log("[FlowCheck] PASS return, crown, check, unlock, pulse and finale scroll");
+                    Click("LevelBackBtn");
+                    var profile=ProgressionManager.Instance;
+                    profile.LoadProgress();
+                    Click("ProfileTab");
+                    Click("FriendsButton");
+                    Require(GameObject.Find("FriendsPanel").GetComponentsInChildren<TMPro.TMP_Text>()
+                        .Any(t=>t.text=="Friends    1/3 notes"),"First friendship after reload");
+                    CapturePortrait(1920,"FirstFriend");
+                    Click("FriendsBack");
+                    profile.RecordLevelComplete("level_01_bedroom",3,100,0);
+                    profile.RecordLevelComplete("level_13_bedroom",3,100,0);
+                    profile.LoadProgress();
+                    Click("ProfileTab");
+                    Click("FriendsButton");
+                    Require(GameObject.Find("FriendsPanel").GetComponentsInChildren<TMPro.TMP_Text>()
+                        .Any(t=>t.text=="Close friends    2/3 notes"),"Duplicate or missing friendship credit");
+                    Click("FriendsBack");
+                    Debug.Log("[FlowCheck] PASS first and second friendship ranks, replay and disk reload");
+                    // Leave deliberate state in memory, then enter Play Mode again.
+                    LevelSessionContext.SetLevel(AssetDatabase.LoadAssetAtPath<TidyRoom.Data.LevelData>(
+                        "Assets/_Project/ScriptableObjects/Levels/Level_03.asset"),true);
+                    DraggableItem2D.InputLocked=true;
+                    Core.CameraTools.CameraController2D.IsDraggingItem=true;
+                    room=34;
+                    EditorApplication.playModeStateChanged+=OnRestart;
+                    EditorApplication.ExitPlaymode();
+                    return;
+                }
+                if (room==35)
+                {
+                    if(!GameObject.Find("PlayButton") || GameObject.Find("ConfirmReset")) return;
+                    var pm=ProgressionManager.Instance;
+                    pm.LoadProgress();
+                    Require(pm.Data.coins==115 && pm.Data.levelProgress.Count==0 && pm.Data.decorPositions.Count==0 &&
+                        pm.Data.unlockedDecorIds.Count==0 && pm.Data.foundStoryIds.Count==0 && !pm.Data.musicEnabled &&
+                        !System.IO.File.Exists(Core.Save.SaveManager.GetPath("room-1-after.jpg")),"Reset lost settings or retained data");
+                    pm.Data.lastPlayDateKey=DateTime.Today.AddDays(-1).ToString("yyyyMMdd");
+                    pm.RefreshCalendar();
+                    pm.RefreshCalendar();
+                    Require(pm.Data.dailyStreak==2 && pm.Data.coins==135,"Consecutive daily rewards");
+                    pm.Data.lastPlayDateKey=DateTime.Today.AddDays(-3).ToString("yyyyMMdd");
+                    pm.RefreshCalendar();
+                    Require(pm.Data.dailyStreak==1 && pm.Data.coins==150,"Streak expiry");
+                    pm.Data.weekStart="expired";
+                    pm.Data.weeklyRoomsCompleted=5;
+                    pm.Data.weeklyItemsCleaned=20;
+                    Require(!pm.ClaimWeeklyItemsMission() && !pm.ClaimWeeklyRoomsMission(),"Expired mission paid");
+                    Require(pm.CompleteDaily("daily_expired",75)==0 && pm.Data.coins==150,"Expired daily paid");
+                    Require(ProgressionManager.LoginBonus(20)==75,"Streak cap");
+                    Debug.Log("[FlowCheck] PASS expired daily and weekly claims, streak cap");
+                    Debug.Log("[FlowCheck] PASS cancel and confirm profile reset, music preference, simulated consecutive and missed days");
                     Finish(0);
                     return;
                 }
@@ -284,12 +507,24 @@ namespace TidyRoom.Editor
                 {
                     var pm=ProgressionManager.Instance;
                     int balance=pm.Data.coins;
+                    Click("NavHomeBtn");
+                    CapturePortrait(1920,"Ready");
+                    Click("ClaimRooms");
+                    Click("ClaimItems");
+                    balance+=175;
+                    Require(!pm.ClaimWeeklyRoomsMission() && !pm.ClaimWeeklyItemsMission(),"Double reward");
+                    Require(!GameObject.Find("ClaimRooms").GetComponent<Button>().interactable &&
+                        !GameObject.Find("ClaimItems").GetComponent<Button>().interactable,"Claim button still enabled");
+                    CapturePortrait(1920,"Claimed");
+                    Click("MissionsBack");
                     pm.LoadProgress();
                     Require(pm.Data.levelProgress.Count(l=>l.completed)==24 && pm.Data.foundStoryIds.Distinct().Count()==24 &&
                         pm.Data.coins==balance && pm.Data.decorPositions.Count>=6 && pm.Data.equippedDecorIds.Count==6 &&
                         pm.Data.weeklyItemsMissionClaimed && pm.Data.weeklyRoomsMissionClaimed,
                         "Disk save round trip failed or lost data");
                     Debug.Log("[FlowCheck] PASS progress, purchases, positions, missions and keepsakes reloaded from disk");
+                    CheckFriends(true);
+                    Click("ProfileTab");
                     Click("NavScrapbookBtn");
                     Require(GameObject.Find("Photo"),"Album missing");
                     CapturePortrait(1920);
@@ -311,10 +546,21 @@ namespace TidyRoom.Editor
                     Debug.Log("[FlowCheck] PASS 24 photos and corresponding keepsakes");
                     Click("PrevPhoto");
                     Click("ScrapBackBtn");
-                    Click("NavHomeBtn");
-                    CapturePortrait(1920,"Claimed");
-                    Debug.Log("[FlowCheck] PASS album");
-                    Finish(0);
+                    Debug.Log("[FlowCheck] PASS album and weekly claim buttons");
+                    Click("ProfileTab");
+                    Click("NavSettingsBtn");
+                    Click("AskReset");
+                    CapturePortrait(1920,"Reset");
+                    Click("KeepProgress");
+                    Require(pm.Data.coins==balance && pm.Data.levelProgress.Count==24,"Cancel reset changed profile");
+                    Click("MusicToggle");
+                    Click("AskReset");
+                    string path=Core.Save.SaveManager.GetPath("tidy_room_save.json");
+                    string isolate=System.IO.Path.GetFullPath("Logs/PolishQA/Saves")+System.IO.Path.DirectorySeparatorChar;
+                    Require(Application.isBatchMode && path.StartsWith(isolate,StringComparison.OrdinalIgnoreCase),
+                        "Only reset a test fixture");
+                    room=35;
+                    Click("ConfirmStartOver");
                     return;
                 }
                 if (GameObject.Find("PlayButton") && !menuTested)
@@ -324,6 +570,19 @@ namespace TidyRoom.Editor
                     room=0;
                     CapturePortrait(1920);
                     var pm=ProgressionManager.Instance;
+                    if(CollectionOnly && !Resources.Load<TextAsset>("Tidy/LeaderboardUrl") &&
+                        Environment.GetEnvironmentVariable("TIDY_LOCAL_BOARD")!="1")
+                    {
+                        Click("FriendsTab");
+                        Require(!GameObject.Find("AddFriend"),"Offline invite control");
+                        Click("RanksButton");
+                        CapturePortrait(1920,"OfflineRanks");
+                        Click("BoardMissions");
+                        Click("MissionsBack");
+                        Require(!GameObject.Find("Leaderboard"),"Offline navigation left a blocking page");
+                        Debug.Log("[FlowCheck] PASS offline Friends, rankings and access to weekly missions");
+                    }
+                    Click("ProfileTab");
                     Click("NavSettingsBtn");
                     CapturePortrait(1920,"Settings");
                     var mix = Core.Audio.AudioManager.Instance;
@@ -332,13 +591,28 @@ namespace TidyRoom.Editor
                     Require(!pm.Data.musicEnabled && mix.MusicSource.mute && mix.SoundEnabled,"Music off also disabled sound");
                     Click("MusicToggle");
                     Click("SoundToggle");
-                    Require(!pm.Data.soundEnabled && !mix.SoundEnabled && !mix.MusicSource.mute,"Sound off also disabled music");
+                    var sfx=(AudioSource)typeof(Core.Audio.AudioManager).GetField("sfxSource",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(mix);
+                    Require(!pm.Data.soundEnabled && !mix.SoundEnabled && sfx.mute && !mix.MusicSource.mute,"Sound off also disabled music");
+                    foreach(string clip in new[]{"Tap","PipChirp","Bubbles","Star","Coin","Timeout"})
+                        Require(Resources.Load<AudioClip>("Tidy/"+clip).length>.1f,"Empty sound "+clip);
+                    mix.Clean(); mix.AwardCoins(); mix.AwardStar(); mix.TimeUp();
+                    Require(sfx.mute,"New effect bypassed mute");
                     Click("SoundToggle");
                     Click("HapticToggle");
                     Require(!Core.Services.HapticManager.Enabled,"Haptic setting ignored");
                     Click("HapticToggle");
-                    Debug.Log("[FlowCheck] PASS looping music, independent settings and haptic preference");
+                    Click("HintsToggle");
+                    Click("PetToggle");
+                    Click("NotificationsToggle");
+                    pm.LoadProgress();
+                    Require(!pm.Data.hintsEnabled && !pm.Data.petEnabled && pm.Data.notificationsEnabled &&
+                        !sfx.mute && Core.Services.HapticManager.Enabled,"Did not retain switches");
+                    Click("HintsToggle");
+                    Click("PetToggle");
+                    Click("NotificationsToggle");
+                    Debug.Log("[FlowCheck] PASS looping music, independent effects, all settings and disk persistence");
                     Click("SettingsBackBtn");
+                    Click("ProfileTab");
                     Click("NavShopBtn");
                     Click("BuyFairyLights");
                     Require(pm.Data.equippedDecorIds.Count==1,"Decor purchase");
@@ -369,10 +643,21 @@ namespace TidyRoom.Editor
                     Click("NavHomeBtn");
                     CapturePortrait(1920,"Missions");
                     Click("MissionsBack");
+                    Click("ProfileTab");
                     Click("NavScrapbookBtn");
                     CapturePortrait(1920,"LockedAlbum");
                     Click("ScrapBackBtn");
+                    CheckFriends(false);
+                    if (CollectionOnly) pm.RecordAttempt("level_01_bedroom",.42f);
                     Click("PlayButton");
+                    return;
+                }
+                if(room==98)
+                {
+                    if (GameObject.Find("Intro")) return;
+                    room=1;
+                    Click("LevelBtn_1");
+                    Click("StartRoom");
                     return;
                 }
                 if(room==0)
@@ -380,15 +665,28 @@ namespace TidyRoom.Editor
                     var map=Object.FindAnyObjectByType<TidyRoom.UI.LevelSelectUI>();
                     Require(map && map.IsLevelUnlocked(0) && !map.IsLevelUnlocked(1),"Initial locks");
                     room=99;
-                    CapturePortrait(1920);
+                    CapturePortrait(1920,CollectionOnly ? "Partial" : null);
                     var active = GameObject.Find("LevelBtn_1").transform;
                     var window = (RectTransform)active.Find("Picture");
                     var track = (RectTransform)active.Find("CardProgress");
                     Require(track.anchoredPosition.y+track.sizeDelta.y/2 < window.anchoredPosition.y-window.sizeDelta.y/2,"Card picture overlaps progress");
-                    room=1;
+                    if (CollectionOnly)
+                    {
+                        var fill=(RectTransform)active.Find("CardProgressFill");
+                        Require(fill && Mathf.Abs(fill.sizeDelta.x-320*.42f)<.1f &&
+                            fill.anchoredPosition.y==track.anchoredPosition.y &&
+                            Mathf.Abs(fill.anchoredPosition.x-fill.sizeDelta.x/2+160)<.1f,
+                            "Partial progress does not fit its track");
+                        Debug.Log("[FlowCheck] PASS partial room progress below the photo at 42%");
+                    }
+                    Click("RoomSettings");
+                    Click("SettingsBackBtn");
+                    Click("TimedModeToggle");
+                    if(!CollectionOnly) Click("TimedModeToggle");
                     Click("LevelBtn_1");
                     CapturePortrait(1920,"Story");
-                    Click("StartRoom");
+                    Click("BackToRooms");
+                    room=98;
                     return;
                 }
                 var manager = Object.FindAnyObjectByType<LevelManager>();
@@ -397,11 +695,21 @@ namespace TidyRoom.Editor
                 {
                     if (!GameObject.Find("ResultsPanel")) return;
                     Require(!GameObject.Find("NextLevelBtn") && GameObject.Find("ReplayBtn"), "Timeout buttons");
+                    Require(GameObject.Find("ResultsPanel").GetComponentsInChildren<TMPro.TMP_Text>().Any(
+                        t=>t.text.Contains("1 of 14 items")) && !Core.CameraTools.CameraController2D.IsDraggingItem,
+                        "Timeout lost the score or left an item on the pointer");
                     CapturePortrait(1920,"TimeUp");
                     Debug.Log("[FlowCheck] PASS timed loss");
                     waitingForLoss=false;
                     room=32;
                     Click("ReplayBtn");
+                    return;
+                }
+                if (visitChecks!=null)
+                {
+                    if (visitChecks.MoveNext()) return;
+                    visitChecks=null;
+                    CheckWin(manager);
                     return;
                 }
                 if(waitingForWin)
@@ -414,6 +722,11 @@ namespace TidyRoom.Editor
                     }
                     resultsReady=0;
                     waitingForWin=false;
+                    if (room==1 || room==8 || room==18)
+                    {
+                        visitChecks=CheckStorageTap(manager);
+                        return;
+                    }
                     CheckWin(manager);
                     return;
                 }
@@ -430,6 +743,21 @@ namespace TidyRoom.Editor
                 Debug.Log("[FlowCheck] Enter " + id);
                 Require(room>=25 || id.StartsWith($"level_{room:00}"), "Incorrect next level " + id);
                 Require(!DraggableItem2D.InputLocked, "Input still locked");
+                if (room==1)
+                {
+                    var hand=Object.FindAnyObjectByType<TutorialHandPointer>();
+                    Require(hand && hand.GetComponent<SpriteRenderer>().sprite.name=="TutorialHand",
+                        "Missing guidance on the first room");
+                }
+                if(room==1 && CollectionOnly && !restartedRoom)
+                {
+                    restartedRoom=true;
+                    Require(manager.timedModeEnabled,"Timed toggle did not reach gameplay");
+                    CapturePortrait(1920,"Timed");
+                    Click("PauseBtn");
+                    Click("PauseRestartBtn");
+                    return;
+                }
                 if (room==32)
                 {
                     Require(!GameObject.Find("ResultsPanel") && manager.currentLevel.number==24,"Replay after timeout failed");
@@ -442,6 +770,17 @@ namespace TidyRoom.Editor
                     Require(id==dailyRoom && LevelSessionContext.IsDailyChallenge,"Daily Tidy loaded the wrong room");
                 if (room == 25)
                 {
+                    // Time out with one item placed and a second drag in flight.
+                    var first=manager.NextRequired;
+                    Physics2D.SyncTransforms();
+                    Require(first.BeginDrag(Camera.main.WorldToScreenPoint(first.transform.position)), "Timed tray hit");
+                    first.MoveDrag(Camera.main.WorldToScreenPoint(new Vector3(-2.48f,1f)));
+                    first.EndDrag();
+                    var second=manager.NextRequired;
+                    Physics2D.SyncTransforms();
+                    Require(first.IsPlaced && second.BeginDrag(Camera.main.WorldToScreenPoint(second.transform.position)),
+                        "Timed second drag");
+                    second.MoveDrag(Camera.main.WorldToScreenPoint(Vector3.up));
                     manager.timedModeEnabled = true;
                     typeof(LevelManager).GetField("remainingTime", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(manager, .001f);
                     waitingForLoss = true;
@@ -465,12 +804,20 @@ namespace TidyRoom.Editor
                         data.zones.Exists(z=>z.zoneId==clue.preferredZoneId), "Invalid clue "+clue.clueId);
                 Click("ClueBtn");
                 Require(GameObject.Find("ClueText").GetComponent<TMPro.TMP_Text>().text==data.chapterStory, "Incorrect clue text");
+                var clueCard=GameObject.Find("ClueText").transform.parent;
+                CheckText(clueCard,"Clues"+room);
+                foreach (var entry in data.clues)
+                    Require(clueCard.GetComponentsInChildren<TMPro.TMP_Text>().Any(t=>t.text==entry.description),
+                        $"Missing clue {entry.clueId} in {data.levelTitle}");
                 if(room==3 || room==1) CapturePortrait(1920,"Clues"+room);
                 Click("CloseClueBtn");
                 Click("PauseBtn");
                 if(room==1)
                 {
                     CapturePortrait(1920,"Pause");
+                    Click("PauseMusic");
+                    Require(!ProgressionManager.Instance.Data.musicEnabled,"Pause music preference");
+                    Click("PauseMusic");
                     Click("PauseSound");
                     Require(!ProgressionManager.Instance.Data.soundEnabled,"Audio preference");
                     Click("PauseSound");
@@ -492,10 +839,31 @@ namespace TidyRoom.Editor
                     var memory=Object.FindAnyObjectByType<HiddenStoryItem>();
                     Require(memory && memory.GetComponent<SpriteRenderer>().sprite==keepsake.sprite &&
                         memory.storySnippet==keepsake.storySnippet && memory.storyId==keepsake.itemId,"Wrong memory attached to "+id);
-                    memory.SendMessage("OnMouseDown");
-                    Require(ProgressionManager.Instance.Data.foundStoryIds.Contains(memory.storyId),"Keepsake");
+                    Physics2D.SyncTransforms();
+                    Vector2 target=Camera.main.WorldToScreenPoint(memory.transform.position);
+                    Require(!memory.TryFindAt(Camera.main.WorldToScreenPoint(Vector3.down*3.8f)),"Distant keepsake tap");
+                    manager.SetPaused(true);
+                    Require(!memory.TryFindAt(target),"Paused keepsake tap");
+                    manager.SetPaused(false);
+                    Require(memory.TryFindAt(target) && !memory.TryFindAt(target) &&
+                        ProgressionManager.Instance.Data.foundStoryIds.Contains(memory.storyId),"Keepsake tap "+room);
                 }
-                if(room==1 && !CollectionOnly) Click("HintBtn");
+                if(room==1)
+                {
+                    Click("PauseBtn");
+                    Click("ResumeBtn");
+                    Require(!DraggableItem2D.InputLocked,"Resume button failed");
+                    if(!CollectionOnly)
+                    {
+                        int costBefore=ProgressionManager.Instance.Data.coins;
+                        Click("HintBtn");
+                        Require(Object.FindAnyObjectByType<TutorialHandPointer>(),"Paid guide did not appear");
+                        CapturePortrait(1920,"Hint");
+                        Require(ProgressionManager.Instance.Data.coins==costBefore-20 &&
+                            GameObject.Find("GameCoins").GetComponent<TMPro.TMP_Text>().text==(costBefore-20).ToString(),
+                            "Hint charge or displayed coins");
+                    }
+                }
                 Physics2D.SyncTransforms();
                 var probe=Object.FindAnyObjectByType<DraggableItem2D>();
                 var camera=Camera.main;
@@ -519,292 +887,14 @@ namespace TidyRoom.Editor
             catch(Exception ex) { Debug.LogException(ex); Finish(1); }
         }
 
-        static System.Collections.IEnumerator gesture;
-
-        static System.Collections.IEnumerator FollowDrag(LevelManager manager)
-        {
-            // Exercise actual LateUpdate, snap and landing across multiple frames.
-            var cam=Camera.main;
-            var pens=Object.FindObjectsByType<DraggableItem2D>().First(item=>item.itemId=="pens");
-            var desk=Object.FindObjectsByType<DropZone2D>().First(z=>z.zoneId=="desk_left");
-            var origin=pens.transform.position;
-            var destination=desk.transform.position;
-            var startScale=pens.transform.localScale;
-            var sparkles=GameObject.Find("Sparkles").GetComponent<ParticleSystem>();
-            Physics2D.SyncTransforms();
-            Require(pens.BeginDrag(cam.WorldToScreenPoint(origin)),"Couldn't pick up pens");
-            float clock=Time.captureDeltaTime;
-            Time.captureDeltaTime=1f/60;
-            int frame=Time.frameCount;
-            for(int i=1;i<=24;i++)
-            {
-                pens.MoveDrag(cam.WorldToScreenPoint(Vector3.Lerp(origin,destination,Mathf.Min(i/17f,1))));
-                do { yield return null; } while (Time.frameCount==frame);
-                frame=Time.frameCount;
-                if(i==9) Require(pens.transform.position.y>origin.y+.3f && pens.transform.position.y<destination.y &&
-                    pens.transform.localScale.x>startScale.x*1.06f,"Dragged item did not follow and lift");
-            }
-            Require(desk.IsHighlighted && !pens.IsPlaced,"Approaching the target did not light it");
-            CapturePortrait(1920,"Drag");
-            pens.EndDrag();
-            Require(pens.IsPlaced && !desk.IsHighlighted,"Release did not clear highlight and snap");
-            bool bounced=false, sparkled=false;
-            for(int i=0;i<35;i++)
-            {
-                do { yield return null; } while (Time.frameCount==frame);
-                frame=Time.frameCount;
-                var s=pens.transform.localScale;
-                bounced |= Mathf.Abs(s.x-s.y)>.03f*startScale.x;
-                sparkled |= sparkles.particleCount>0;
-            }
-            Time.captureDeltaTime=clock;
-            Require(Vector3.Distance(pens.transform.position,pens.PlacedPosition)<.01f && bounced && sparkled,
-                $"Landing failed. Bounce {bounced}, sparkles {sparkled}");
-            manager.UndoLastPlacement();
-            Require(!pens.IsPlaced && Vector2.Distance(origin,pens.transform.position)<.01f,"Undo did not restore tray");
-            Debug.Log("[FlowCheck] PASS multi-frame drag, lift, glow, snap, landing bounce, pooled sparkles and undo");
-        }
-
-        static void Solve(LevelManager manager)
-        {
-            var data=manager.currentLevel;
-            var zones=Object.FindObjectsByType<DropZone2D>();
-            int count=0;
-            var checkedIds=new System.Collections.Generic.HashSet<string>();
-            while (true)
-            {
-                var tray = Object.FindObjectsByType<DraggableItem2D>().Where(i => !i.IsPlaced).ToArray();
-                if (tray.Length == 0) break;
-                Require(tray.Length <= 6 && tray.Select(i => i.TraySlot).Distinct().Count() == tray.Length, "Tray overlap");
-                var item = data.Ordered ? manager.NextRequired : tray.OrderBy(i=>data.items.FindIndex(d=>d.itemId==i.itemId)).First();
-                if (room==11 && count==0)
-                    item=tray.First(i=>i!=item && i.OriginalArt==item.OriginalArt);
-                if (item.NeedsTurn)
-                {
-                    Physics2D.SyncTransforms();
-                    Require(item.BeginDrag(Camera.main.WorldToScreenPoint(item.transform.position)), "Tray hit test");
-                    item.EndDrag();
-                    Click("RotateBtn");
-                    Require(!item.NeedsTurn, "Rotation failed");
-                }
-                var clue=data.clues.Find(c=>c.targetItemId==item.itemId);
-                var zone=zones.First(z=>z.zoneId==(clue?.preferredZoneId ?? item.validZoneIds[0]));
-                if (room<=24 && checkedIds.Add(item.itemId))
-                {
-                    foreach(var alt in item.validZoneIds.Where(candidate=>candidate!=zone.zoneId))
-                    {
-                        Physics2D.SyncTransforms();
-                        Require(item.BeginDrag(Camera.main.WorldToScreenPoint(item.transform.position)),"Alternate drag");
-                        var other=zones.Single(z=>z.zoneId==alt);
-                        item.MoveDrag(Camera.main.WorldToScreenPoint(other.transform.position));
-                        item.EndDrag();
-                        Require(item.IsPlaced && item.PlacedZone==other,"Alternate target "+alt+" failed in "+room);
-                        manager.UndoLastPlacement();
-                        Require(!item.IsPlaced,"Undo alternate target "+alt);
-                        alternateDrops++;
-                    }
-                }
-                Physics2D.SyncTransforms();
-                Require(item.BeginDrag(Camera.main.WorldToScreenPoint(item.transform.position)), "Tray hit test");
-                var destination = item.FreePlacement ? new Vector3(-2.43f+count%6*.92f,1.51f-count/6*.95f) : zone.transform.position;
-                item.MoveDrag(Camera.main.WorldToScreenPoint(destination));
-                Require(item.FreePlacement || zone.IsHighlighted,"No glow on "+zone.zoneId);
-                item.EndDrag();
-                Require(item.IsPlaced && ++count < 100, "Placement failed");
-                if (count == 1) Require(GameObject.Find("MascotIcon").GetComponent<RawImage>().uvRect.x==.5f,"Mascot did not smile");
-                if (count == 1) manager.UndoLastPlacement();
-            }
-            Require(count > 1, "No items");
-            var stains = Object.FindObjectsByType<StainCleaner>();
-            if (stains.Length > 0) Require(!GameObject.Find("ResultsPanel"), "Early victory");
-            foreach (var stain in stains)
-            {
-                Physics2D.SyncTransforms();
-                var point=Camera.main.WorldToScreenPoint(stain.transform.position);
-                stain.ScrubAt(Camera.main.WorldToScreenPoint(Vector3.up*3.7f),1f);
-                manager.SetPaused(true);
-                stain.ScrubAt(point,1f);
-                manager.SetPaused(false);
-                Require(stain.CleanProgress==0,"Stationary off-stain or paused input cleaned a stain");
-                float alpha=stain.GetComponent<SpriteRenderer>().color.a;
-                stain.ScrubAt(point,.18f);
-                Require(stain.CleanProgress>0 && stain.CleanProgress<1 &&
-                    stain.GetComponent<SpriteRenderer>().color.a<alpha,"Stain did not fade");
-                for(int i=0;i<250 && !stain.IsCleaned;i++) stain.ScrubAt(point,1f/60);
-                if(room<=24) scrubs++;
-                Require(stain.IsCleaned, "Scrub failed");
-            }
-            Require(Object.FindObjectsByType<ParticleSystem>().Length==3,"Effect pool grew during play");
-            waitingForWin=true;
-        }
-
-        static void CheckComparison(Slider slider,string screen)
-        {
-            Click("ViewBefore");
-            Require(slider.value==1 && GameObject.Find("Reveal").GetComponent<RectTransform>().anchorMax.x==1,screen+" before");
-            Click("ViewAfter");
-            Require(slider.value==0 && GameObject.Find("Reveal").GetComponent<RectTransform>().anchorMax.x==0,screen+" after");
-            CapturePortrait(1920,screen+"After");
-            Click("ViewAfter");
-            Require(slider.value>.2f && slider.value<.8f,screen+" comparison reset");
-        }
-
-        static void CheckWin(LevelManager manager)
-        {
-            try
-            {
-                string id=manager.currentLevel.levelId;
-                Require(GameObject.Find("Comparison") && DraggableItem2D.InputLocked, "Missing win or photos");
-                if(room>=26)
-                {
-                    Require(ProgressionManager.Instance.Data.coins==coins+75,"Daily award");
-                    Require(!GameObject.Find("NextLevelBtn"),"Daily next");
-                    if(room==26)
-                    {
-                        room++;
-                        Click("ReplayBtn");
-                    }
-                    else
-                    {
-                        Debug.Log("[FlowCheck] PASS daily and replay");
-                        room=28;
-                        Click("MainMenuBtn");
-                    }
-                    return;
-                }
-                Require(!Object.FindObjectsByType<DustbinController>().Any(b => b.NeedsEmptying), "Bin full");
-                Require(ProgressionManager.Instance.IsLevelCompleted(id), "Progress did not save");
-                var saved = ProgressionManager.Instance.Data.levelProgress.Find(p=>p.levelId==id);
-                Require(saved.bestScore==100,"Placed objects did not satisfy clues in "+id+" score "+saved.bestScore);
-                CheckFinishedRoom(manager);
-                if(room==1)
-                {
-                    CapturePortrait(1920,"Win");
-                    var slider=GameObject.Find("BeforeAfterSlider").GetComponent<Slider>();
-                    CheckComparison(slider,"Win");
-                    slider.value=.33f;
-                    Require(Mathf.Abs(GameObject.Find("Reveal").GetComponent<RectTransform>().anchorMax.x-.33f)<.01f,"Album wipe");
-                    slider.value=1;
-                }
-                if(room==5)
-                {
-                    Require(ProgressionManager.Instance.ClaimWeeklyRoomsMission() && !ProgressionManager.Instance.ClaimWeeklyRoomsMission(),"Room reward");
-                    Require(ProgressionManager.Instance.ClaimWeeklyItemsMission() && !ProgressionManager.Instance.ClaimWeeklyItemsMission(),"Item reward");
-                }
-                if(room==5) ProgressionManager.Instance.SetPetEnabled(false);
-                if(room==6) ProgressionManager.Instance.SetPetEnabled(true);
-                Debug.Log("[FlowCheck] PASS " + id);
-                if(CollectionOnly)
-                {
-                    room=30;
-                    Click("MainMenuBtn");
-                    return;
-                }
-                room++;
-                if(room==25)
-                {
-                    Require(!GameObject.Find("NextLevelBtn"),"Final Next visible");
-                    Debug.Log($"[FlowCheck] PASS {alternateDrops} alternate destinations and {scrubs} stain hit tests");
-                    Click("ReplayBtn");
-                    return;
-                }
-                Click("NextLevelBtn");
-            }
-            catch (Exception ex)
-            {
-                Debug.LogException(ex);
-                Finish(1);
-            }
-        }
-
-        static void CheckFinishedRoom(LevelManager manager)
-        {
-            var pm=ProgressionManager.Instance;
-            var scene=manager.FinishedRoom;
-            var cam=Camera.main;
-            var chair=GameObject.Find("Decor_reading_chair");
-            var lights=GameObject.Find("Decor_fairy_lights");
-            Require(scene && !scene.Exploring && chair && lights,"Equipped furniture missing");
-            Require(Object.FindAnyObjectByType<BeforeAfterController>().RevealValue==1,"Lighting not warmed");
-            Require(scene.PetArrived==pm.Data.petEnabled,"Pet setting ignored");
-            foreach (var id in pm.Data.equippedDecorIds)
-                Require(GameObject.Find("Decor_"+id),"Missing "+id);
-            Require(!Object.FindAnyObjectByType<HiddenStoryItem>(),"Uncollected keepsake in clean photograph");
-            Require(lights.GetComponentsInChildren<SpriteRenderer>().Length>=18,"Missing string lights");
-            foreach (var bin in Object.FindObjectsByType<DustbinController>())
-                Require(Vector2.Distance(bin.transform.position,chair.transform.position)>1.15f,"Furniture overlaps bin");
-            foreach (var item in Object.FindObjectsByType<DraggableItem2D>())
-            {
-                var bounds=item.GetComponent<SpriteRenderer>().bounds;
-                Require(bounds.max.x<3.11f && bounds.min.x> -3.11f && bounds.max.y<3.1f && bounds.min.y> -3.1f,
-                    "Item off-screen in "+manager.currentLevel.levelTitle+" "+item.itemId+" at "+bounds);
-            }
-            int money=pm.Data.coins, weekly=pm.Data.weeklyItemsCleaned;
-            Vector2 Screen(Vector3 p) => cam.WorldToScreenPoint(p);
-            Require(!scene.Press(Screen(chair.transform.position)),"Furniture touched behind popup");
-            Click("ExploreRoom");
-            Require(scene.Exploring && !GameObject.Find("ResultsPanel") && DraggableItem2D.InputLocked,"Visit did not start");
-            CapturePortrait(1920,$"After{room:00}");
-            if(room==1)
-            {
-                CapturePortrait(2400,"Visit");
-                foreach(var id in pm.Data.equippedDecorIds)
-                {
-                    var piece=GameObject.Find("Decor_"+id).transform;
-                    var place=piece.position;
-                    var delta=new Vector3(.11f,place.y>0 ? -.21f : .21f,0);
-                    Require(scene.Press(Screen(place)),"Furniture cannot be pressed "+id);
-                    scene.Move(Screen(place+delta));
-                    scene.Release(Screen(place+delta));
-                    Require(Vector2.Distance(piece.position,place+delta)<.02f,"Failed to move "+id);
-                    scene.Press(Screen(piece.position));
-                    scene.Release(Screen(place));
-                    Require(Vector2.Distance(piece.position,place)<.02f,"Cannot move back "+id);
-                }
-                Debug.Log("[FlowCheck] PASS moving all equipped decor and returning each piece to its default");
-                Vector2 press=Screen(chair.transform.position);
-                Require(scene.Press(press),"No grab");
-                var beyond=Screen(new Vector3(5f,-4.5f,0));
-                scene.Move(beyond);
-                scene.Release(beyond);
-                Require(Mathf.Abs(chair.transform.position.x-2.31f)<.02f &&
-                    Mathf.Abs(chair.transform.position.y+2.30f)<.02f,"Chair escaped room edge");
-                Require(scene.Press(Screen(chair.transform.position)),"Clamped chair cannot be reached");
-                var destination=new Vector3(2.24f,-1.64f,0);
-                scene.Move(Screen(destination));
-                scene.Release(Screen(destination));
-                var saved=pm.DecorLocation(manager.currentLevel.levelId,"reading_chair",Vector2.zero);
-                Require(Vector2.Distance(saved,destination)<.015f && Vector2.Distance(chair.transform.position,destination)<.015f,
-                    "Moved chair did not save");
-                var restored=JsonUtility.FromJson<TidyRoom.Data.PlayerSaveData>(JsonUtility.ToJson(pm.Data));
-                Require(restored.decorPositions.Exists(p=>p.decorId=="reading_chair" && Mathf.Abs(p.x-saved.x)<.01f),
-                    "Furniture save did not round-trip");
-                CapturePortrait(1920,"Moved");
-                var cat=GameObject.Find("Pip").transform;
-                var spot=Screen(cat.position+Vector3.up*.4f);
-                scene.Press(spot);
-                scene.Release(spot);
-                Require(!scene.PetArrived,"Kitten didn't respond");
-            }
-            if (room==2)
-                Require(Mathf.Abs(chair.transform.position.x-2.12f)<.01f,"Decor location leaked into another room");
-            var placed=Object.FindObjectsByType<DraggableItem2D>().FirstOrDefault(i=>i.IsPlaced);
-            var tap=Screen(placed ? placed.transform.position : lights.transform.position);
-            int n=scene.Reactions;
-            Require(scene.Press(tap),"Room object out of reach");
-            scene.Release(tap);
-            Require(scene.Reactions==n+1,"Room tap ignored");
-            Click("RoomResults");
-            Require(scene.PetArrived==pm.Data.petEnabled,"Unsettled kitten in album photo");
-            Require(!scene.Exploring && GameObject.Find("ResultsPanel") && pm.Data.coins==money &&
-                pm.Data.weeklyItemsCleaned==weekly,"Room visit changed rewards or exit failed");
-        }
-
         static void Finish(int code)
         {
-            Debug.Log($"[FlowCheck] {pointerClicks} raycast-checked control presses");
+            Debug.Log($"[FlowCheck] {pointerClicks} raycast-checked control presses, {trayChecks} tray colliders checked at three points");
+            Debug.Log($"[FlowCheck] {textChecks} label checks, {overflow.Count} distinct text overflows");
+            if (overflow.Count!=0) code=1;
             SessionState.EraseBool(Key);
             SessionState.EraseBool(Key+".Collection");
+            SessionState.EraseBool(Key+".Restart");
             EditorApplication.update -= Tick;
             EditorApplication.Exit(code);
         }
