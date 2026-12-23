@@ -9,12 +9,14 @@ namespace TidyRoom.Gameplay
     public static partial class LevelSessionContext
     {
         public static LevelData SelectedLevel { get; set; }
+        public static bool HomeReward { get; set; }
         public static bool TimedMode { get; set; }
         public static bool IsDailyChallenge { get; set; }
         public static string DailyKey { get; private set; }
 
         public static void SetLevel(LevelData level, bool timedMode = false, bool isDaily = false)
         {
+            HomeReward = false;
             SelectedLevel = level;
             TimedMode = timedMode;
             IsDailyChallenge = isDaily;

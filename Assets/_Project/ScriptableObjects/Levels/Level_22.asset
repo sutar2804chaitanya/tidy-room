@@ -57,8 +57,8 @@ MonoBehaviour:
     behavior: 1
     gridSize: {x: 0, y: 0}
     customSlots:
-    - bottomCenter: {x: 2.243275, y: 1.55}
-      maxSize: {x: 1.0709099, y: 0.868}
+    - bottomCenter: {x: 2.06291, y: 2.06291}
+      maxSize: {x: 1.0821801, y: 0.80036}
       rotationZ: 1
       sortingOrder: 6
   - zoneId: vanity_shelf

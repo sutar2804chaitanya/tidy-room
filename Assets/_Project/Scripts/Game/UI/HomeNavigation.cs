@@ -24,9 +24,11 @@ namespace TidyRoom.UI
             Place(navigation,0,151,1044,236,0);
             BuildProfile();
             transform.Find("PlayButton").SetParent(navigation,false);
+            bool online=Endpoint()!=null;
             Image Tab(int i,string id,string title,Sprite icon,UnityEngine.Events.UnityAction show)
             {
-                float x=(i-2)*202;
+                int slot=i==4 && !online?3:i;
+                float x=online?(i-2)*202:(slot-1.5f)*252;
                 var button=id=="PlayButton"
                     ?Existing(navigation,id,title,x,0,198,200,Blush)
                     :ActionButton(navigation,id,title,x,0,198,200,Blush,show);
@@ -37,8 +39,8 @@ namespace TidyRoom.UI
             }
             Tab(0,"HomeTab","Home",RoomSprites.Get(Sticker.Home),GoHome);
             Tab(1,"PlayButton","Play",Icon("play"),GoHome).color=Green;
-            Tab(2,"FriendsTab","Friends",RoomSprites.Get(Sticker.Toys),()=>OpenBoard(false));
-            Tab(3,"RanksButton","Leaderboard",RoomSprites.Get(Sticker.Trophy),()=>OpenBoard(true));
+            Tab(2,"FriendsTab","Friends",RoomSprites.Get(Sticker.Toys),()=>{ if(online) OpenBoard(false); else OpenFriends(); });
+            if(online) Tab(3,"RanksButton","Leaderboard",RoomSprites.Get(Sticker.Trophy),()=>OpenBoard(true));
             profileIcon=Tab(4,"ProfileTab","Profile",RoomSprites.Get(Pose.Sit),OpenProfile);
             UpdateAvatar();
             GoHome();
@@ -50,7 +52,7 @@ namespace TidyRoom.UI
             if(boardPanel) boardPanel.SetActive(active==2 || active==3);
             navigation.SetAsLastSibling();
             for(int i=0;i<tabs.Length;i++)
-                tabs[i].color=i==active?Mint:i==1?Honey:Cream;
+                if(tabs[i]) tabs[i].color=i==active?Mint:i==1?Honey:Cream;
         }
 
         void GoHome()
@@ -92,6 +94,8 @@ namespace TidyRoom.UI
             int count=rooms.Rooms.Count(r=>pm.IsLevelCompleted(r.levelId));
             var stats=Pic(page,"round",0,-22,835,273,Blush).transform;
             Text(stats,$"{count}/{rooms.Rooms.Count} rooms     {d.levelProgress.Sum(r=>r.bestStars)} stars",0,73,780,82,46,Ink);
+            Badge(stats,Sticker.Star,-353,76,72);
+            Badge(stats,Sticker.Coin,-353,-9,72);
             profileBalance=Text(stats,"",0,-45,810,140,40,Ink);
             void Shortcut(string id,string title,Sticker icon,int x,int y)
             {
@@ -113,7 +117,7 @@ namespace TidyRoom.UI
         {
             SelectTab(4);
             var d=ProgressionManager.Instance.Data;
-            profileName.text=rankings?.name ?? "My Tidy Room";
+            profileName.text=rankings?.name ?? "My Keepsill";
             profileBalance.text=$"{d.coins} coins     {d.foundStoryIds.Count} keepsakes\nStreak   {Days(d.dailyStreak)}     Best   {Days(d.bestStreak)}";
         }
 

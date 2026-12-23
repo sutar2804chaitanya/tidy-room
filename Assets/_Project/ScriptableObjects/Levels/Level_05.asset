@@ -47,8 +47,8 @@ MonoBehaviour:
     behavior: 1
     gridSize: {x: 0, y: 0}
     customSlots:
-    - bottomCenter: {x: -2.254545, y: -0.29309}
-      maxSize: {x: 0.68763006, y: 0.64255}
+    - bottomCenter: {x: -2.1305451, y: 0.496}
+      maxSize: {x: 0.91309, y: 0.84545}
       rotationZ: 0
       sortingOrder: 6
   - zoneId: toy_box
@@ -72,7 +72,7 @@ MonoBehaviour:
     gridSize: {x: 0, y: 0}
     customSlots:
     - bottomCenter: {x: 1.837455, y: 1.58945}
-      maxSize: {x: 0.8792701, y: 0.69891}
+      maxSize: {x: 0.8792701, y: 0.85673}
       rotationZ: 0
       sortingOrder: 6
   - zoneId: clothes_basket

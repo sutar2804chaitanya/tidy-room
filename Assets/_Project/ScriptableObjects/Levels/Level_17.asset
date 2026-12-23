@@ -47,12 +47,12 @@ MonoBehaviour:
     behavior: 1
     gridSize: {x: 0, y: 0}
     customSlots:
-    - bottomCenter: {x: -1.67964, y: 0.25927}
-      maxSize: {x: 0.7778201, y: 0.55236}
+    - bottomCenter: {x: -1.679635, y: 0.25927}
+      maxSize: {x: 0.76655006, y: 0.64255}
       rotationZ: 0
       sortingOrder: 6
     - bottomCenter: {x: -0.597455, y: 0.248}
-      maxSize: {x: 0.72145003, y: 0.54109}
+      maxSize: {x: 0.76655, y: 0.64255}
       rotationZ: 0
       sortingOrder: 6
   - zoneId: pantry

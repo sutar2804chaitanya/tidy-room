@@ -1,0 +1,24 @@
+[Validator] SUCCESS: All 24 level definitions and both saved scene references passed.
+[FlowCheck] PASS live home taps, lamp toggle and idle play
+[FlowCheck] PASS offline Friends and access to weekly missions
+[FlowCheck] PASS looping music, independent effects, all settings and disk persistence
+[FlowCheck] PASS eight friends, 24 locked notes
+[FlowCheck] PASS partial room progress below the photo at 42%
+[FlowCheck] Enter level_01_bedroom
+[FlowCheck] Enter level_01_bedroom
+[FlowCheck] PASS packing bounds, adjacent cells, L hole, collision, rotated bar, offset pivot, invalid return, undo and reposition at three sizes
+[FlowCheck] 1000 steady drag updates allocated 0 managed bytes on the editor thread
+[FlowCheck] PASS multi-frame drag, lift, glow, snap, landing bounce, pooled sparkles and undo
+[FlowCheck] PASS a final drop after all stains were already clean
+[FlowCheck] PASS storage tap 1 without modifying save photo or rewards
+[FlowCheck] PASS moving all equipped decor and returning each piece to its default
+[FlowCheck] PASS wall and floor rejection with original decor positions preserved
+[FlowCheck] PASS star thresholds for mistakes and paid hints
+[FlowCheck] PASS level_01_bedroom
+[FlowCheck] PASS post-win flight and brightening
+[FlowCheck] PASS return, crown, check, unlock, pulse and finale scroll
+[FlowCheck] PASS first and second friendship ranks, replay and disk reload
+[FlowCheck] PASS clean Play Mode restart without stale session, input or test profile
+[FlowCheck] PASS new player, idle wiggle, fold, optional keepsake, three stars, warm light, pet jump and animated tap without purchases
+[FlowCheck] 90 raycast-checked control presses, 48 tray colliders checked at three points
+[FlowCheck] 823 label checks, 0 distinct text overflows

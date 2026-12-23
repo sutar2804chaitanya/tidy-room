@@ -1,0 +1,103 @@
+[Validator] SUCCESS: All 24 level definitions and both saved scene references passed.
+[FlowCheck] PASS truncated QA fixture recovered from backup
+[FlowCheck] PASS live home taps, lamp toggle and idle play
+[FlowCheck] PASS looping music, independent effects, all settings and disk persistence
+[FlowCheck] PASS eight friends, 24 locked notes
+[FlowCheck] Enter level_01_bedroom
+[FlowCheck] PASS packing bounds, adjacent cells, L hole, collision, rotated bar, offset pivot, invalid return, undo and reposition at three sizes
+[FlowCheck] 1000 steady drag updates allocated 0 managed bytes on the editor thread
+[FlowCheck] PASS multi-frame drag, lift, glow, snap, landing bounce, pooled sparkles and undo
+[FlowCheck] PASS storage tap 1 without modifying save photo or rewards
+[Capacity] 1 added 1 alternate previews
+[FlowCheck] PASS moving all equipped decor and returning each piece to its default
+[FlowCheck] PASS wall and floor rejection with original decor positions preserved
+[FlowCheck] PASS star thresholds for mistakes and paid hints
+[FlowCheck] PASS level_01_bedroom
+[FlowCheck] Enter level_02_kitchen
+[Capacity] 2 added 2 alternate previews
+[FlowCheck] PASS level_02_kitchen
+[FlowCheck] Enter level_03_bathroom
+[Capacity] 3 added 2 alternate previews
+[FlowCheck] PASS level_03_bathroom
+[FlowCheck] Enter level_04_livingroom
+[Capacity] 4 added 2 alternate previews
+[FlowCheck] PASS level_04_livingroom
+[FlowCheck] Enter level_05_kidsroom
+[Capacity] 5 added 0 alternate previews
+[FlowCheck] PASS level_05_kidsroom
+[FlowCheck] Enter level_06_bathroom
+[Capacity] 6 added 0 alternate previews
+[FlowCheck] PASS level_06_bathroom
+[FlowCheck] Enter level_07_kitchen
+[Capacity] 7 added 2 alternate previews
+[FlowCheck] PASS level_07_kitchen
+[FlowCheck] Enter level_08_kidsroom
+[FlowCheck] PASS storage tap 8 without modifying save photo or rewards
+[Capacity] 8 added 0 alternate previews
+[FlowCheck] PASS level_08_kidsroom
+[FlowCheck] Enter level_09_office
+[Capacity] 9 added 2 alternate previews
+[FlowCheck] PASS level_09_office
+[FlowCheck] Enter level_10_artstudio
+[Capacity] 10 added 0 alternate previews
+[FlowCheck] PASS level_10_artstudio
+[FlowCheck] Enter level_11_office
+[Capacity] 11 added 0 alternate previews
+[FlowCheck] PASS level_11_office
+[FlowCheck] Enter level_12_artstudio
+[Capacity] 12 added 0 alternate previews
+[FlowCheck] PASS level_12_artstudio
+[FlowCheck] Enter level_13_bedroom
+[Capacity] 13 added 0 alternate previews
+[FlowCheck] PASS level_13_bedroom
+[FlowCheck] Enter level_14_greenhouse
+[Capacity] 14 added 0 alternate previews
+[FlowCheck] PASS level_14_greenhouse
+[FlowCheck] Enter level_15_greenhouse
+[Capacity] 15 added 0 alternate previews
+[FlowCheck] PASS level_15_greenhouse
+[FlowCheck] Enter level_16_bedroom
+[Capacity] 16 added 0 alternate previews
+[FlowCheck] PASS level_16_bedroom
+[FlowCheck] Enter level_17_kitchen
+[Capacity] 17 added 0 alternate previews
+[FlowCheck] PASS level_17_kitchen
+[FlowCheck] Enter level_18_kidsroom
+[FlowCheck] PASS storage tap 18 without modifying save photo or rewards
+[Capacity] 18 added 0 alternate previews
+[FlowCheck] PASS level_18_kidsroom
+[FlowCheck] Enter level_19_livingroom
+[Capacity] 19 added 2 alternate previews
+[FlowCheck] PASS level_19_livingroom
+[FlowCheck] Enter level_20_office
+[Capacity] 20 added 0 alternate previews
+[FlowCheck] PASS level_20_office
+[FlowCheck] Enter level_21_artstudio
+[Capacity] 21 added 0 alternate previews
+[FlowCheck] PASS level_21_artstudio
+[FlowCheck] Enter level_22_bathroom
+[Capacity] 22 added 0 alternate previews
+[FlowCheck] PASS level_22_bathroom
+[FlowCheck] Enter level_23_livingroom
+[Capacity] 23 added 2 alternate previews
+[FlowCheck] PASS level_23_livingroom
+[FlowCheck] Enter level_24_greenhouse
+[Capacity] 24 added 0 alternate previews
+[FlowCheck] PASS level_24_greenhouse
+[FlowCheck] PASS 15 alternate destinations and 50 stain hit tests
+[FlowCheck] Enter level_24_greenhouse
+[FlowCheck] PASS timed loss
+[FlowCheck] Enter level_24_greenhouse
+[FlowCheck] PASS replay after timeout, pause to rooms, then Daily Tidy
+[FlowCheck] Enter level_16_bedroom
+[FlowCheck] Enter level_16_bedroom
+[FlowCheck] PASS a final drop after all stains were already clean
+[FlowCheck] PASS daily and replay
+[FlowCheck] PASS progress, purchases, positions, missions and keepsakes reloaded from disk
+[FlowCheck] PASS eight friends, 24 earned notes
+[FlowCheck] PASS 24 photos and corresponding keepsakes
+[FlowCheck] PASS album and weekly claim buttons
+[FlowCheck] PASS expired daily and weekly claims, streak cap
+[FlowCheck] PASS cancel and confirm profile reset, music preference, simulated consecutive and missed days
+[FlowCheck] 314 raycast-checked control presses, 167 tray colliders checked at three points
+[FlowCheck] 1668 label checks, 0 distinct text overflows

@@ -15,8 +15,8 @@ namespace TidyRoom.UI
         static readonly int[] columns = { 0, 312, 627, 937, 1254 };
         static readonly int[] rows = { 0, 326, 628, 935, 1254 };
         static readonly RectInt[] poses = {
-            new RectInt(110, 90, 410, 479), new RectInt(738, 32, 400, 550),
-            new RectInt(109, 765, 452, 376), new RectInt(684, 662, 432, 520)
+            new RectInt(89,30,450,564), new RectInt(677,2,481,595),
+            new RectInt(67,700,534,505), new RectInt(695,609,480,624)
         };
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -32,6 +32,8 @@ namespace TidyRoom.UI
             int n = (int)sticker, x = n % 4, y = n / 4;
             if (!cache[n])
             {
+                if(sticker==Sticker.Star || sticker==Sticker.Coin)
+                    return cache[n]=Resources.Load<Sprite>(sticker==Sticker.Star ? "Tidy/star_badge" : "Tidy/coin_house");
                 if (!icons) icons = Resources.Load<Texture2D>("Tidy/StickerBook");
                 cache[n] = Cut(icons, columns[x], rows[y], columns[x+1], rows[y+1], false);
             }
@@ -54,7 +56,7 @@ namespace TidyRoom.UI
             int n = (int)pose;
             if (!cache[25+n])
             {
-                if (!cat) cat = Resources.Load<Texture2D>("Tidy/Pip");
+                if (!cat) cat = Resources.Load<Texture2D>("Tidy/Sprig");
                 var r = poses[n];
                 cache[25+n] = Cut(cat, r.x, r.y, r.xMax, r.yMax, true);
             }
@@ -68,7 +70,7 @@ namespace TidyRoom.UI
             var rect = new Rect(Mathf.Round((x0+2)*sx), Mathf.Round((1254-y1+2)*sy),
                 Mathf.Round((x1-x0-4)*sx), Mathf.Round((y1-y0-4)*sy));
             var pivot = feet ? new Vector2(.5f,.03f) : Vector2.one*.5f;
-            return Sprite.Create(atlas, rect, pivot, feet ? 430*sx : rect.width, 0, SpriteMeshType.FullRect);
+            return Sprite.Create(atlas, rect, pivot, feet ? 485*sx : rect.width, 0, SpriteMeshType.FullRect);
         }
 
         public static SpriteRenderer Shadow(Transform parent,float width,float height,float y,int order)

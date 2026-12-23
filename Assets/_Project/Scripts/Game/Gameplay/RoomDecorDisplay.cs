@@ -85,6 +85,7 @@ namespace TidyRoom.Gameplay
             }
         }
 
+        bool revealFromLeft;
         private bool binOnRight;
         private bool bathTub;
         private Vector2 posterPosition;
@@ -94,6 +95,8 @@ namespace TidyRoom.Gameplay
             posterPosition=wallAnchor;
             bathTub=hasTub;
             binOnRight=hasRightBin;
+            // Reveal from the edge nearest the wall art. Keep the wider table opposite the chair.
+            revealFromLeft=wallAnchor.x>0;
             levelId=room;
             RefreshDecor();
             // Furniture arrives at the reveal, leaving every puzzle target and
@@ -107,7 +110,10 @@ namespace TidyRoom.Gameplay
             foreach (var piece in displayed)
             {
                 if (!piece.Root.gameObject.activeSelf) piece.Root.gameObject.SetActive(true);
-                float s=phase+.17f*Mathf.Sin(phase*Mathf.PI);
+                float along=(piece.Root.position.x/halfWidth+1)*.5f;
+                float delay=.31f*(revealFromLeft?along:1-along);
+                float local=Mathf.SmoothStep(0,1,Mathf.InverseLerp(delay,delay+.69f,phase));
+                float s=local+.17f*Mathf.Sin(local*Mathf.PI);
                 piece.Root.localScale=new Vector3(s,s,1);
             }
         }
@@ -137,8 +143,8 @@ namespace TidyRoom.Gameplay
             Show("cozy_rug",Prop.Rug,new Vector2(0,-2.48f),new Vector2(3.12f,1.02f),RoomOrder.Rug);
             Show("wall_poster",Prop.Poster,posterPosition,new Vector2(.96f,.96f),RoomOrder.Poster);
             Show("reading_chair",Prop.Chair,bathTub ? new Vector2(-1.36f,-2.30f) : new Vector2(binOnRight ? -2.12f : 2.12f,-2.20f),new Vector2(1.42f,1.42f),RoomOrder.Chair);
-            Show("flower_table",Prop.Table,bathTub ? new Vector2(.89f,-2.39f) : new Vector2(binOnRight ? 1.1f : -1.1f,-2.17f),new Vector2(1.12f,1.12f),RoomOrder.Table);
-            Show("reading_lamp",Prop.Lamp,bathTub ? new Vector2(1.51f,-1.80f) : new Vector2(binOnRight ? -1.05f : .99f,-1.85f),new Vector2(.96f,1.25f),RoomOrder.Lamp);
+            Show("flower_table",Prop.Table,bathTub ? new Vector2(.89f,-2.39f) : new Vector2(binOnRight ? 1.1f : -1.1f,revealFromLeft ? -2.17f : -2.38f),new Vector2(1.12f,1.12f),RoomOrder.Table);
+            Show("reading_lamp",Prop.Lamp,bathTub ? new Vector2(1.51f,-1.80f) : new Vector2(binOnRight ? -1.05f : .99f,revealFromLeft ? -1.85f : -1.72f),new Vector2(.96f,1.25f),RoomOrder.Lamp);
             Show("fairy_lights",Prop.Lamp,new Vector2(0,2.72f),new Vector2(4.88f,.56f),RoomOrder.Lights);
 
             void Show(string id, Prop prop, Vector2 origin, Vector2 size, int order)

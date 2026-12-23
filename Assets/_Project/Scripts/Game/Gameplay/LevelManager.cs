@@ -268,10 +268,8 @@ namespace TidyRoom.Gameplay
                 catch (Exception ex) { Debug.LogWarning("Room photo unavailable. "+ex.Message); }
             }
             lastInteractionTime = Time.time;
-            if (levelId == "level_01_bedroom" && GuidedHints)
-            {
-                ShowGuidedHandHint();
-            }
+            if(hud && currentLevel && ProgressionManager.Instance && !LevelSessionContext.IsDailyChallenge)
+                hud.gameObject.AddComponent<PipGuide>().Begin(this);
 
             NotifyProgress();
             PromptOrder();
@@ -404,13 +402,15 @@ namespace TidyRoom.Gameplay
                 next.WiggleHint();
                 return;
             }
-            if (ProgressionManager.Instance != null && !ProgressionManager.Instance.TrySpendCoins(20))
+            var pm=ProgressionManager.Instance;
+            bool free=pm && !pm.Data.freeHintUsed;
+            if (pm && !pm.UseHint())
             {
                 OnStatusMessage?.Invoke("A hint costs 20 coins.");
                 return;
             }
 
-            hintsUsedCount++;
+            if(!free) hintsUsedCount++;
             hintSystem.RequestHint(next, msg =>
             {
                 OnStatusMessage?.Invoke(msg);
@@ -418,7 +418,23 @@ namespace TidyRoom.Gameplay
             });
         }
 
-        private void ShowGuidedHandHint()
+        public bool WelcomeGift {get;private set;}
+        public bool GuidePaused => isPaused || levelFinished;
+        public int Scrubbed => cleanedStainsCount;
+        public StainCleaner FirstStain => stains.Find(s=>s && !s.IsCleaned);
+        public bool ShowingHand => handPointer && handPointer.gameObject.activeInHierarchy;
+        public void StopGuide() => handPointer?.Hide();
+        public void GuideScrub() => ShowStainScrubPrompt();
+        public Vector3 GuideTarget(DraggableItem2D item)
+        {
+            if(item.validZoneIds.Count>0)
+                foreach(var zone in zones)
+                    if(zone.zoneId==(item.SuggestedZoneId??item.validZoneIds[0])) return zone.Aim(item,out _);
+            return item.transform.position;
+        }
+        public void GuideDrag() => ShowGuidedHandHint(true);
+
+        private void ShowGuidedHandHint(bool teaching=false)
         {
             if (handPointer == null)
             {
@@ -433,7 +449,9 @@ namespace TidyRoom.Gameplay
                 {
                     if (zone.zoneId == targetId)
                     {
-                        handPointer.ShowGlide(item.transform.position, zone.Aim(item,out _), 2);
+                        var goal=zone.Aim(item,out _);
+                        if(teaching) zone.HintGlow(goal);
+                        handPointer.ShowGlide(item.transform.position, goal, 2);
                         return;
                     }
                 }
@@ -479,6 +497,7 @@ namespace TidyRoom.Gameplay
             SpriteRenderer cleanRenderer = CreateBackgroundRenderer("RoomBackground_Clean", data.backgroundClean, cleanTint, RoomOrder.Clean);
 
             beforeAfterController.SetRenderers(messyRenderer, cleanRenderer);
+            beforeAfterController.BindForeground(data.number);
             beforeAfterController.SetReveal(0f);
         }
 
@@ -880,6 +899,15 @@ namespace TidyRoom.Gameplay
                 var arrangement=new RoomArrangement();
                 foreach(var item in items) arrangement.pieces.Add(item.Snapshot);
                 arrangement.pieces.Sort((a,b)=>string.CompareOrdinal(a.itemId,b.itemId));
+                if(currentLevel && currentLevel.number==1)
+                {
+                    progress.Data.guideStep=6;
+                    if(!progress.Data.welcomeClaimed)
+                    {
+                        progress.Data.welcomeClaimed=WelcomeGift=true;
+                        progress.Data.coins+=50;
+                    }
+                }
                 progress.RecordLevelComplete(levelId, result.stars, result.totalScore, coinReward,arrangement);
             }
 

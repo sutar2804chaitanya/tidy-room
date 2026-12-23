@@ -46,6 +46,7 @@ namespace TidyRoom.UI
         void OpenBoard(bool world)
         {
             var pm=ProgressionManager.Instance;
+            if(Endpoint()==null) { GoHome(); return; }
             points=rooms.Rooms.Sum(room=>Mathf.Clamp(pm.Data.levelProgress
                 .Find(p=>p.completed && p.levelId==room.levelId)?.bestScore ?? 0,0,100));
             if(!boardPanel)
@@ -98,7 +99,7 @@ namespace TidyRoom.UI
             ShowBoard(world);
             if(!busy)
             {
-                status.text=Endpoint()==null?"Online rankings are unavailable in this version.":
+                status.text=
                     rankings==null?"Join to share your score under a generated name.":
                     world?"Tied scores share the same rank.":"Both open Friends daily (UTC) to grow a shared streak.";
                 if(entering && !string.IsNullOrEmpty(pm.Data.boardToken) && Endpoint()!=null)

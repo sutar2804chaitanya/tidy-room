@@ -78,8 +78,13 @@ namespace TidyRoom.UI
             panelRoot.SetActive(true);
         }
 
+        bool won;
+        TMP_Text note,bank,starTotal;
+        int total;
+        Image coin;
         private void ShowResults(LevelScoreResult result)
         {
+            won=true;
             OpenCard(1670);
             bool hasNext = !LevelSessionContext.IsDailyChallenge && GetNextLevel() != null;
             FitLabel(titleText,0,719,828,129,82);
@@ -90,7 +95,20 @@ namespace TidyRoom.UI
                 int notes=orderedLevels.FindAll(r=>r.characterName==person &&
                     ProgressionManager.Instance.IsLevelCompleted(r.levelId)).Count;
                 FitLabel(titleText,0,750,780,99,70);
-                Text(paper,$"{person}    {notes}/3 notes",0,670,700,64,39,Green);
+                note=Text(paper,$"{person}    {notes}/3 notes",0,670,700,64,39,Green);
+            }
+            if(levelManager.WelcomeGift) titleText.text="You did it!";
+            FitLabel(titleText,0,750,500,97,64);
+            var profile=ProgressionManager.Instance;
+            if(profile)
+            {
+                foreach(var entry in profile.Data.levelProgress) total+=entry.bestStars;
+                Badge(paper,Sticker.Star,-392,750,69);
+                starTotal=Text(paper,"",-308,750,96,71,38,Ink);
+                Badge(paper,Sticker.Coin,292,750,65);
+                bank=Text(paper,"",380,750,125,71,38,Ink);
+                bank.text=(profile.Data.coins-levelManager.AwardedCoins-(levelManager.WelcomeGift?50:0)).ToString();
+                starTotal.text=levelManager.WelcomeGift?"0":total.ToString();
             }
             starsText.gameObject.SetActive(false);
             for (int i=0;i<3;i++)
@@ -106,7 +124,7 @@ namespace TidyRoom.UI
             if (!photos.Root.activeSelf)
                 Art(paper,levelManager.currentLevel.backgroundClean,0,109,712,700);
             Pic(paper,"round",0,-338,796,96,Blush);
-            Badge(paper,Sticker.Coin,-302,-338,83);
+            coin=Badge(paper,Sticker.Coin,-302,-338,83);
             coinsEarnedText.transform.SetAsLastSibling();
             scoreBreakdownText.transform.SetAsLastSibling();
             FitLabel(coinsEarnedText,-173,-338,185,80,50);
@@ -149,6 +167,36 @@ namespace TidyRoom.UI
             }
             coinsEarnedText.text = $"+{coins}";
             if(coins>0) Core.Audio.AudioManager.Instance?.AwardCoins();
+            if(!bank) yield break;
+            var tokens=new Image[count+3];
+            for(int i=0;i<tokens.Length;i++)
+                tokens[i]=Badge(paper,i<count?Sticker.Star:Sticker.Coin,0,0,72);
+            for(float t=0;t<1;t+=Time.unscaledDeltaTime)
+            {
+                for(int i=0;i<tokens.Length;i++)
+                {
+                    float u=Mathf.Clamp01((t-i*.073f)/.6f);
+                    var from=i<count?stars[i].rectTransform:coin.rectTransform;
+                    Vector2 to=i<count?new Vector2(-392,750):new Vector2(292,750);
+                    tokens[i].rectTransform.anchoredPosition=Vector2.Lerp(from.anchoredPosition,to,Mathf.SmoothStep(0,1,u))
+                        +Vector2.right*(i<count?-1:1)*132*Mathf.Sin(u*Mathf.PI);
+                    tokens[i].transform.localScale=Vector3.one*Mathf.Sin(u*Mathf.PI);
+                }
+                yield return null;
+            }
+            foreach(var token in tokens) Destroy(token.gameObject);
+            bank.text=ProgressionManager.Instance.Data.coins.ToString();
+            starTotal.text=total.ToString();
+            if(levelManager.WelcomeGift && note)
+            {
+                note.name="WelcomeGift";
+                note.text="Welcome gift!  +50 coins";
+                Core.Audio.AudioManager.Instance?.AwardCoins();
+                yield return new WaitForSecondsRealtime(2.2f);
+                note.text="Use coins to buy room decorations.";
+                yield return new WaitForSecondsRealtime(2.6f);
+                note.text="Tap Next Level to follow the story.";
+            }
         }
 
         void EnterRoom()
@@ -163,10 +211,28 @@ namespace TidyRoom.UI
                 rt.offsetMax=rt.offsetMin=Vector2.zero;
                 var top=Pic(rt,"round",0,0,994,201,Cream);
                 Place(top.transform,0,-160,994,201,1);
-                Badge(top.transform,Sticker.Star,-390,12,153);
-                Text(top.transform,"Room Comes Alive",74,41,776,103,68,Ink);
+                var memory=levelManager.currentLevel.items.Find(item=>item.isHiddenStoryItem);
+                bool found=memory!=null && ProgressionManager.Instance &&
+                    ProgressionManager.Instance.Data.foundStoryIds.Contains(memory.itemId);
+                if(found)
+                {
+                    var button=ActionButton(top.transform,"RecallMemory","",-386,0,167,165,Honey,()=>{},36);
+                    Art(button.transform,memory.sprite,0,0,140,140);
+                    var caption=Text(top.transform,"Tap the keepsake",79,34,745,119,39,Ink);
+                    button.onClick.AddListener(()=>{
+                        caption.text=caption.text==memory.storySnippet?"Tap the keepsake":memory.storySnippet;
+                        Core.Audio.AudioManager.Instance?.Chirp();
+                    });
+                }
+                else
+                {
+                    Badge(top.transform,Sticker.Star,-390,12,153);
+                    Text(top.transform,"Room Comes Alive",74,41,776,103,68,Ink);
+                }
                 bool decorated=ProgressionManager.Instance && ProgressionManager.Instance.Data.equippedDecorIds.Count>0;
-                Text(top.transform,decorated ? "Tap objects or drag your decor" : "Tap things in the room to play",65,-47,776,80,43,Ink);
+                bool teach=ProgressionManager.Instance && ProgressionManager.Instance.FirstTip(8);
+                Text(top.transform,teach ? (decorated?"Drag your decor to rearrange it.":"Find decorations in the shop.") :
+                    decorated ? "Tap objects or drag your decor" : "Tap things in the room to play",65,-63,776,64,38,Ink);
                 var back=ActionButton(rt,"RoomResults","Back to results",0,0,722,154,Honey,LeaveRoom,54);
                 Place(back.transform,0,156,722,154,0);
             }
@@ -256,6 +322,7 @@ namespace TidyRoom.UI
 
         public void OnMainMenuClicked()
         {
+            LevelSessionContext.HomeReward=won;
             SceneManager.LoadScene(mainMenuSceneName);
         }
     }

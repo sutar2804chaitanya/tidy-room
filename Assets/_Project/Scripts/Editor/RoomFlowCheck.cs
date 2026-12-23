@@ -22,6 +22,7 @@ namespace TidyRoom.Editor
         static bool CollectionOnly => SessionState.GetBool(Key+".Collection",false);
         static float started, firstPulse;
         static bool sawBounce,sawPulse;
+        static int journalFrames;
         public static void CheckCollection()
         {
             SessionState.SetBool(Key+".Collection",true);
@@ -38,6 +39,14 @@ namespace TidyRoom.Editor
         static RoomFlowCheck()
         {
             if (SessionState.GetBool(Key, false)) Subscribe();
+            if(!Application.isBatchMode) EditorApplication.playModeStateChanged+=state=>{
+                if(state!=PlayModeStateChange.EnteredEditMode) return;
+                string scene=SessionState.GetString(Key+".Previous","");
+                SessionState.EraseString(Key+".Previous");
+                SessionState.EraseBool(Key);
+                EditorApplication.update-=Tick;
+                if(System.IO.File.Exists(scene)) EditorSceneManager.OpenScene(scene);
+            };
         }
 
         static void Subscribe()
@@ -57,7 +66,7 @@ namespace TidyRoom.Editor
         static void ExportIcon()
         {
             System.IO.Directory.CreateDirectory("Store");
-            var icon=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Project/Art/UI/TidyIcon.png");
+            var icon=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Project/Resources/Tidy/Keepsill.png");
             var previous=RenderTexture.active;
             var target=RenderTexture.GetTemporary(512,512);
             Graphics.Blit(icon,target);
@@ -219,9 +228,28 @@ namespace TidyRoom.Editor
             Run();
         }
 
+        [MenuItem("Tidy Room/Placement/Fill all 24 rooms and capture (Play Mode)")]
+        static void FillRooms()
+        {
+            if(EditorApplication.isPlayingOrWillChangePlaymode ||
+                !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            SessionState.SetString(Key+".Previous",UnityEngine.SceneManagement.SceneManager.GetActiveScene().path);
+            room=1;
+            menuTested=waitingForLoss=waitingForWin=restartedRoom=false;
+            liveCheck=null;
+            visitChecks=settling=null;
+            Run();
+        }
+
         public static void Run()
         {
-            if (!Application.isBatchMode) throw new Exception("Batch only");
+
+            if(Application.isBatchMode)
+            {
+                ExportIcon();
+                Require(Resources.Load<Sprite>("Tidy/star_badge").name=="star_badge" &&
+                    Resources.Load<Sprite>("Tidy/coin_house").name=="coin_house","Currency artwork");
+            }
             Require(TidyRoomLevelValidator.ValidateAllLevels(),"Existing scene or room validation failed");
             EditorSceneManager.OpenScene("Assets/_Project/Scenes/00_MainMenu.unity");
             SessionState.SetBool(Key, true);
@@ -380,6 +408,41 @@ namespace TidyRoom.Editor
             EditorApplication.delayCall+=EditorApplication.EnterPlaymode;
         }
 
+        static bool flightCaptured;
+        static System.Collections.IEnumerator liveCheck;
+        static System.Collections.IEnumerator CheckHome()
+        {
+            if(Application.isBatchMode)
+            {
+                const string file="repair-fixture.json";
+                string path=Core.Save.SaveManager.GetPath(file);
+                var fixture=new TidyRoom.Data.PlayerSaveData {coins=237,guideVersion=1,guideStep=3,freeHintUsed=true,welcomeClaimed=true};
+                Core.Save.SaveManager.Save(fixture,file);
+                Core.Save.SaveManager.Save(fixture,file);
+                System.IO.File.WriteAllText(path,"{");
+                var recovered=Core.Save.SaveManager.Load<TidyRoom.Data.PlayerSaveData>(file);
+                Require(recovered.coins==237 && recovered.guideStep==3 && recovered.freeHintUsed && recovered.welcomeClaimed,
+                    "Backup recovery failed");
+                Debug.Log("[FlowCheck] PASS truncated QA fixture recovered from backup");
+            }
+            var live=Object.FindAnyObjectByType<TidyRoom.UI.LiveHome>();
+            Require(live && !live.Returning,"Missing fresh home");
+            CapturePortrait(1920,"LiveHome");
+            CapturePortrait(2400,"LiveHome",1080,new Rect(24,86,1056,2180));
+            CapturePortrait(1600,"LiveHome",1200);
+            Click("HomeLamp");
+            Require(!live.LampOn,"Lamp off");
+            Click("HomePet");
+            Click("HomePlant");
+            Click("HomeBooks");
+            yield return null;
+            Require(live.TouchCount==4,"Home taps");
+            Click("HomeLamp");
+            Require(live.LampOn,"Lamp on");
+            while(live.PlayCount==0) yield return null;
+            Debug.Log("[FlowCheck] PASS live home taps, lamp toggle and idle play");
+        }
+
         static void Tick()
         {
             try
@@ -420,7 +483,23 @@ namespace TidyRoom.Editor
                 if(room==30)
                 {
                     var current=GameObject.Find("LevelBtn_2");
-                    if(!current) return;
+                    if(!current)
+                    {
+                        var live=Object.FindAnyObjectByType<TidyRoom.UI.LiveHome>();
+                        if(!live || !GameObject.Find("HomeBooks")) return;
+                        Require(live.Returning,"Missing home reward");
+                        if(!flightCaptured && live.FlightTime>.62f)
+                        {
+                            CapturePortrait(1920,"BookFlight");
+                            flightCaptured=true;
+                        }
+                        if(!live.Restored) return;
+                        Require(flightCaptured,"Did not observe the home flight");
+                        CapturePortrait(1920,"Restored");
+                        Debug.Log("[FlowCheck] PASS post-win flight and brightening");
+                        Click("PlayButton");
+                        return;
+                    }
                     var first=GameObject.Find("LevelBtn_1");
                     Require(first.transform.Find("crown") && GameObject.Find("check"),"Completion badges");
                     Require(current.GetComponent<Button>().interactable && !GameObject.Find("LevelBtn_3").GetComponent<Button>().interactable,"Unlock state");
@@ -428,7 +507,7 @@ namespace TidyRoom.Editor
                     if(started==0) { started=Time.unscaledTime; firstPulse=pulse; }
                     sawPulse |= Mathf.Abs(pulse-firstPulse)>.01f;
                     sawBounce |= Mathf.Abs(current.transform.localScale.x-1)>.025f;
-                    if(Time.unscaledTime-started<1.2f) return;
+                    if(++journalFrames<12 || Time.unscaledTime-started<1.2f) return;
                     Require(sawBounce && sawPulse,"Missing animation");
                     CapturePortrait(1920);
                     var scroll=GameObject.Find("LevelScroll").GetComponent<ScrollRect>();
@@ -557,7 +636,7 @@ namespace TidyRoom.Editor
                     Click("AskReset");
                     string path=Core.Save.SaveManager.GetPath("tidy_room_save.json");
                     string isolate=System.IO.Path.GetFullPath("Logs/PolishQA/Saves")+System.IO.Path.DirectorySeparatorChar;
-                    Require(Application.isBatchMode && path.StartsWith(isolate,StringComparison.OrdinalIgnoreCase),
+                    Require(path.StartsWith(isolate,StringComparison.OrdinalIgnoreCase),
                         "Only reset a test fixture");
                     room=35;
                     Click("ConfirmStartOver");
@@ -565,8 +644,11 @@ namespace TidyRoom.Editor
                 }
                 if (GameObject.Find("PlayButton") && !menuTested)
                 {
+                    liveCheck ??= CheckHome();
+                    if(liveCheck.MoveNext()) return;
                     menuTested=true;
                     VerifyAtlas();
+                    CapturePortrait(1920,"StoreHome");
                     room=0;
                     CapturePortrait(1920);
                     var pm=ProgressionManager.Instance;
@@ -575,14 +657,15 @@ namespace TidyRoom.Editor
                     {
                         Click("FriendsTab");
                         Require(!GameObject.Find("AddFriend"),"Offline invite control");
-                        Click("RanksButton");
-                        CapturePortrait(1920,"OfflineRanks");
-                        Click("BoardMissions");
+                        Require(GameObject.Find("FriendsPanel") && !GameObject.Find("RanksButton"),"Offline friends");
+                        Click("FriendsBack");
+                        Click("NavHomeBtn");
                         Click("MissionsBack");
                         Require(!GameObject.Find("Leaderboard"),"Offline navigation left a blocking page");
-                        Debug.Log("[FlowCheck] PASS offline Friends, rankings and access to weekly missions");
+                        Debug.Log("[FlowCheck] PASS offline Friends and access to weekly missions");
                     }
                     Click("ProfileTab");
+                    CapturePortrait(1920,"Profile");
                     Click("NavSettingsBtn");
                     CapturePortrait(1920,"Settings");
                     var mix = Core.Audio.AudioManager.Instance;
@@ -675,7 +758,7 @@ namespace TidyRoom.Editor
                         var fill=(RectTransform)active.Find("CardProgressFill");
                         Require(fill && Mathf.Abs(fill.sizeDelta.x-320*.42f)<.1f &&
                             fill.anchoredPosition.y==track.anchoredPosition.y &&
-                            Mathf.Abs(fill.anchoredPosition.x-fill.sizeDelta.x/2+160)<.1f,
+                            Mathf.Abs(fill.anchoredPosition.x-fill.sizeDelta.x/2-track.anchoredPosition.x+160)<.1f,
                             "Partial progress does not fit its track");
                         Debug.Log("[FlowCheck] PASS partial room progress below the photo at 42%");
                     }
@@ -745,9 +828,8 @@ namespace TidyRoom.Editor
                 Require(!DraggableItem2D.InputLocked, "Input still locked");
                 if (room==1)
                 {
-                    var hand=Object.FindAnyObjectByType<TutorialHandPointer>();
-                    Require(hand && hand.GetComponent<SpriteRenderer>().sprite.name=="TutorialHand",
-                        "Missing guidance on the first room");
+                    Require(GameObject.Find("PipGuide"),"Missing Pip on first visit");
+                    CapturePortrait(1920,"PipStart");
                 }
                 if(room==1 && CollectionOnly && !restartedRoom)
                 {
@@ -857,6 +939,10 @@ namespace TidyRoom.Editor
                     {
                         int costBefore=ProgressionManager.Instance.Data.coins;
                         Click("HintBtn");
+                        Require(ProgressionManager.Instance.Data.freeHintUsed && ProgressionManager.Instance.Data.coins==costBefore,"First hint wasn't free");
+                        ProgressionManager.Instance.LoadProgress();
+                        Require(ProgressionManager.Instance.Data.freeHintUsed,"Free hint repeated after reload");
+                        Click("HintBtn");
                         Require(Object.FindAnyObjectByType<TutorialHandPointer>(),"Paid guide did not appear");
                         CapturePortrait(1920,"Hint");
                         Require(ProgressionManager.Instance.Data.coins==costBefore-20 &&
@@ -896,7 +982,12 @@ namespace TidyRoom.Editor
             SessionState.EraseBool(Key+".Collection");
             SessionState.EraseBool(Key+".Restart");
             EditorApplication.update -= Tick;
-            EditorApplication.Exit(code);
+            if(Application.isBatchMode) EditorApplication.Exit(code);
+            else
+            {
+                Debug.Log($"[FlowCheck] Completed with code {code}. See Logs/PolishQA/AfterNN-1920.png");
+                EditorApplication.ExitPlaymode();
+            }
         }
     }
 }

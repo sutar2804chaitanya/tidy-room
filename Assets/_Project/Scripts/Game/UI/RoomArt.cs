@@ -81,6 +81,8 @@ namespace TidyRoom.UI
 
         public static Sprite Icon(string id)
         {
+            if(id=="star") return RoomSprites.Get(Sticker.Star);
+            if(id=="coin") return RoomSprites.Get(Sticker.Coin);
             if (!icons.TryGetValue("dot",out var dot) || !dot) CreateIconSheet();
             return icons.TryGetValue(id,out var icon) ? icon : icons["dot"];
         }

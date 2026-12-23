@@ -62,7 +62,7 @@ MonoBehaviour:
     gridSize: {x: 0, y: 0}
     customSlots:
     - bottomCenter: {x: -1.871275, y: -0.29309}
-      maxSize: {x: 0.78909004, y: 0.73273}
+      maxSize: {x: 0.89055, y: 0.81164}
       rotationZ: 0
       sortingOrder: 6
   - zoneId: coffee_table
@@ -75,8 +75,8 @@ MonoBehaviour:
     behavior: 0
     gridSize: {x: 0, y: 0}
     customSlots:
-    - bottomCenter: {x: -0.59745497, y: -1.45418}
-      maxSize: {x: 0.82290995, y: 0.72145}
+    - bottomCenter: {x: -0.597455, y: -1.45418}
+      maxSize: {x: 0.89054996, y: 0.81164}
       rotationZ: -5
       sortingOrder: 6
     - bottomCenter: {x: 0.50727, y: -1.736}

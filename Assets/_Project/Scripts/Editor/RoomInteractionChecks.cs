@@ -48,6 +48,8 @@ namespace TidyRoom.Editor
                     yield return null;
                 }
                 Require(prompted && Quaternion.Angle(rotation,shirt.transform.rotation)<.1f,"No idle wiggle or it failed to settle");
+                Require(progress.Data.guideStep==1 && Object.FindAnyObjectByType<TutorialHandPointer>(),"Drag demonstration missing");
+                CapturePortrait(1920,"PipDrag");
                 var cam=Camera.main;
                 var art=shirt.GetComponent<SpriteRenderer>();
                 var unfolded=art.sprite;
@@ -71,6 +73,20 @@ namespace TidyRoom.Editor
                     $"Fold animation {folded}, hidden in wardrobe {!shirt.gameObject.activeSelf}, placed {shirt.IsPlaced}");
             }
             finally { Time.captureDeltaTime=clock; }
+            while(progress.Data.guideStep<3) yield return null;
+            yield return null;
+            CapturePortrait(1920,"PipScrub");
+            var mark=manager.FirstStain;
+            Require(mark,"No scrub target");
+            var center=Camera.main.WorldToScreenPoint(mark.transform.position);
+            for(int i=0;i<200 && !mark.IsCleaned;i++) mark.ScrubAt(center,.016f);
+            Require(mark.IsCleaned,"Guided scrub");
+            while(progress.Data.guideStep<4) yield return null;
+            CapturePortrait(1920,"PipHint");
+            while(progress.Data.guideStep<5) yield return null;
+            yield return null;
+            CapturePortrait(1920,"PipUndo");
+            while(progress.Data.guideStep<6) yield return null;
             Solve(manager);
             bool warmed=false, jumped=false;
             var reveal=Object.FindAnyObjectByType<BeforeAfterController>();
@@ -82,12 +98,13 @@ namespace TidyRoom.Editor
                 yield return null;
             }
             var saved=progress.Data.levelProgress.Single(p=>p.levelId==manager.currentLevel.levelId);
-            Require(saved.bestStars==3 && progress.Data.coins==165 && progress.Data.foundStoryIds.Count==0,
+            Require(saved.bestStars==3 && progress.Data.coins==215 && progress.Data.foundStoryIds.Count==0,
                 "Perfect win must be possible without spending or collecting a keepsake");
             Require(warmed && jumped && manager.FinishedRoom.PetArrived && !GameObject.Find("Decor_fairy_lights"),
                 "Missing warm-up or jump in an undecorated room");
-            float end=Time.unscaledTime+.94f;
+            float end=Time.unscaledTime+2.25f;
             while(Time.unscaledTime<end) yield return null;
+            Require(GameObject.Find("WelcomeGift") && progress.Data.welcomeClaimed,"Welcome gift");
             CapturePortrait(1920,"FirstWin");
             Click("ExploreRoom");
             CapturePortrait(1920,"FirstVisit");
@@ -106,7 +123,28 @@ namespace TidyRoom.Editor
             }
             Require(animated && Quaternion.Angle(turn,pens.transform.rotation)<.1f,"Tap did not animate and settle");
             Click("RoomResults");
-            Require(progress.Data.coins==165,"A room visit paid twice");
+            Require(progress.Data.coins==215,"A room visit paid twice");
+            progress.LoadProgress();
+            Require(progress.Data.welcomeClaimed && progress.Data.guideStep==6,"Lost tutorial completion");
+            Click("MainMenuBtn");
+            while(!GameObject.Find("PlayButton")) yield return null;
+            yield return null;
+            Click("ProfileTab");
+            Click("NavSettingsBtn");
+            Click("ReplayTutorial");
+            while(!GameObject.Find("SkipGuide")) yield return null;
+            Click("SkipGuide");
+            progress.LoadProgress();
+            Require(!GameObject.Find("PipGuide") && progress.Data.guideStep==6 && progress.Data.welcomeClaimed,"Skip was lost");
+            manager=Object.FindAnyObjectByType<LevelManager>();
+            Solve(manager);
+            while(!GameObject.Find("ResultsPanel")) yield return null;
+            Require(!manager.WelcomeGift && progress.Data.coins==265,"Repeat gift on replay");
+            Click("ReplayBtn");
+            while(manager) yield return null;
+            do {yield return null;manager=Object.FindAnyObjectByType<LevelManager>();} while(!manager || !manager.didStart);
+            Require(!GameObject.Find("PipGuide"),"Guide repeated after skip");
+            Debug.Log("[FlowCheck] PASS replay tutorial, skip, disk reload and no repeated welcome gift");
             Debug.Log("[FlowCheck] PASS new player, idle wiggle, fold, optional keepsake, three stars, warm light, pet jump and animated tap without purchases");
         }
 
@@ -240,7 +278,7 @@ namespace TidyRoom.Editor
             Require(count > 1, "No items");
             foreach(var bin in Object.FindObjectsByType<DustbinController>())
                 Require(!bin.HasVisibleTrash,"Bin duplicated an item during flight");
-            settling=FinishDrops(manager,scrubFirst);
+            settling=FinishDrops(manager,scrubFirst || !manager.FirstStain);
         }
 
         static System.Collections.IEnumerator settling;
@@ -345,7 +383,8 @@ namespace TidyRoom.Editor
                     var sr=piece.GetComponent<SpriteRenderer>();
                     var actual=PlacementGeometry.Visible(sr);
                     var area=piece.PlacedZone.Grid?.Bounds ?? piece.PlacedZone.RoomBounds;
-                    Require(piece.IsPlaced && Vector2.Distance(piece.PlacedCenter,sr.bounds.center)<.001f &&
+                    Require(piece.IsPlaced && (piece.FreePlacement ? Vector2.Distance(actual.center,piece.Placement.ink.center)<.001f :
+                        Vector2.Distance(piece.PlacedCenter,sr.bounds.center)<.001f) &&
                         PlacementGeometry.Contains(area,actual) && piece.PlacedZone.Accepts(piece),
                         $"Misaligned {piece.itemId} {actual} in {area}");
                     var slot=piece.Placement;
@@ -353,6 +392,12 @@ namespace TidyRoom.Editor
                         Require(Mathf.Abs((slot.mounted ? actual.center.y : actual.yMin)-slot.support.Height(actual.center.x))<.001f,
                             "Floating or clipped "+piece.itemId);
                     Require(!piece.HasVisiblePreview && sr.sortingOrder==slot.sortingOrder,"Preview or sorting "+piece.itemId);
+                    if(piece.FreePlacement && slot.grid!=null)
+                    {
+                        float fill=Mathf.Max(actual.width/slot.size.x,actual.height/slot.size.y);
+                        Require(fill>=.85f && fill<=.951f && Mathf.Abs(actual.yMin-slot.worldPosition.y+slot.size.y*.5f)<.002f &&
+                            Mathf.Abs(actual.center.x-slot.worldPosition.x)<.002f,"Grid contact "+piece.itemId);
+                    }
                     slot.ink=actual;
                     if(slot.support!=null)
                     {
@@ -436,6 +481,7 @@ namespace TidyRoom.Editor
                 room++;
                 if(room==25)
                 {
+                    if(!Application.isBatchMode) {Finish(0);return;}
                     Require(!GameObject.Find("NextLevelBtn"),"Final Next visible");
                     Debug.Log($"[FlowCheck] PASS {alternateDrops} alternate destinations and {scrubs} stain hit tests");
                     Click("ReplayBtn");
@@ -448,6 +494,39 @@ namespace TidyRoom.Editor
                 Debug.LogException(ex);
                 Finish(1);
             }
+        }
+
+        // Stress view only. Alternate slots are mutually exclusive in a real
+        // playthrough. These renderers have no drag, save or scoring components.
+        static void CaptureCapacity()
+        {
+            var root=new GameObject("Temporary slot capacity check");
+            try
+            {
+                var pieces=Object.FindObjectsByType<DraggableItem2D>(FindObjectsInactive.Include);
+                foreach(var zone in Object.FindObjectsByType<DropZone2D>())
+                foreach(var seat in zone.VacantSeats())
+                {
+                    var slot=seat;
+                    var source=pieces.FirstOrDefault(p=>seat.support.Allows(p.ArtKey));
+                    if(!source || !source.AlignToSupport(ref slot,zone.RoomBounds))
+                    {
+                        Debug.LogWarning($"[Capacity] Check alternate room {room} {zone.zoneId} slot {seat.index}");
+                        continue;
+                    }
+                    var t=new GameObject("Preview "+source.ArtKey).transform;
+                    t.SetParent(root.transform,false);
+                    var sr=t.gameObject.AddComponent<SpriteRenderer>();
+                    sr.sprite=source.OriginalArt;
+                    sr.sortingOrder=slot.sortingOrder;
+                    t.localScale=slot.finalScale;
+                    t.rotation=Quaternion.Euler(0,0,slot.rotationZ);
+                    t.position=slot.worldPosition-t.rotation*Vector3.Scale(sr.sprite.bounds.center,t.localScale);
+                }
+                CapturePortrait(1920,$"Filled{room:00}");
+                Debug.Log($"[Capacity] {room} added {root.transform.childCount} alternate previews");
+            }
+            finally {root.SetActive(false); Object.Destroy(root);}
         }
 
         static void CheckFinishedRoom(LevelManager manager)
@@ -468,8 +547,8 @@ namespace TidyRoom.Editor
                 Require(Vector2.Distance(bin.transform.position,chair.transform.position)>1.15f,"Furniture overlaps bin");
             foreach (var item in Object.FindObjectsByType<DraggableItem2D>())
             {
-                var bounds=item.GetComponent<SpriteRenderer>().bounds;
-                Require(bounds.max.x<3.11f && bounds.min.x> -3.11f && bounds.max.y<3.1f && bounds.min.y> -3.1f,
+                var bounds=PlacementGeometry.Visible(item.GetComponent<SpriteRenderer>());
+                Require(bounds.xMax<3.11f && bounds.xMin> -3.11f && bounds.yMax<3.1f && bounds.yMin> -3.1f,
                     "Item off-screen in "+manager.currentLevel.levelTitle+" "+item.itemId+" at "+bounds);
             }
             int money=pm.Data.coins, weekly=pm.Data.weeklyItemsCleaned;
@@ -477,7 +556,16 @@ namespace TidyRoom.Editor
             Require(!scene.Press(Screen(chair.transform.position)),"Furniture touched behind popup");
             Click("ExploreRoom");
             Require(scene.Exploring && !GameObject.Find("ResultsPanel") && DraggableItem2D.InputLocked,"Visit did not start");
+            if(room==10 || room==12 || room==17)
+                Require(GameObject.Find("Painted support lip"),"Missing foreground in "+room);
+            if(manager.HasKeepsake)
+            {
+                Click("RecallMemory");
+                string memory=manager.currentLevel.items.Find(i=>i.isHiddenStoryItem).storySnippet;
+                Require(GameObject.Find("Visit").GetComponentsInChildren<TMPro.TMP_Text>().Any(t=>t.text==memory),"Incorrect restored memory");
+            }
             CapturePortrait(1920,$"After{room:00}");
+            if(!CollectionOnly && room<=24) CaptureCapacity();
             if(room==10 || room==12 || room==13 || room==16)
             {
                 CapturePortrait(1280,$"After{room:00}",720);

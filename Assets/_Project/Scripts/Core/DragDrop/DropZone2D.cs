@@ -44,6 +44,13 @@ namespace Core.DragDrop
 
         readonly List<SlotPlacement> slots = new List<SlotPlacement>();
         readonly Dictionary<int,DraggableItem2D> occupied = new Dictionary<int,DraggableItem2D>();
+#if UNITY_EDITOR
+        public IEnumerable<SlotPlacement> VacantSeats()
+        {
+            foreach(var seat in slots)
+                if(seat.support!=null && !occupied.ContainsKey(seat.index)) yield return seat;
+        }
+#endif
         public PackingGrid Grid { get; set; }
         public SupportSurface Surface { get; private set; }
         public Rect RoomBounds { get; private set; }

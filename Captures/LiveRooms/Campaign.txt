@@ -1,0 +1,202 @@
+[Validator] SUCCESS: All 24 level definitions and both saved scene references passed.
+[Validator] SUCCESS: All 24 level definitions and both saved scene references passed.
+[FlowCheck] PASS live home taps, lamp toggle and idle play
+[FlowCheck] PASS looping music, independent effects, all settings and disk persistence
+[FlowCheck] PASS eight friends, 24 locked notes
+[FlowCheck] Enter level_01_bedroom
+[FlowCheck] PASS packing bounds, adjacent cells, L hole, collision, rotated bar, offset pivot, invalid return, undo and reposition at three sizes
+[FlowCheck] 1000 steady drag updates allocated 0 managed bytes on the editor thread
+[FlowCheck] PASS multi-frame drag, lift, glow, snap, landing bounce, pooled sparkles and undo
+[FlowCheck] PASS storage tap 1 without modifying save photo or rewards
+[Slot] 1 plushie fill=0.920 tray=0.749 final=0.882
+[Slot] 1 pens fill=0.920 tray=0.749 final=0.913
+[Slot] 1 sketchbook fill=0.950 tray=0.747 final=0.514
+[Slot] 1 pillow fill=0.920 tray=0.749 final=0.944
+[Slot] 1 novel fill=0.950 tray=0.749 final=0.514
+[Capacity] 1 added 1 alternate previews
+[FlowCheck] PASS moving all equipped decor and returning each piece to its default
+[FlowCheck] PASS wall and floor rejection with original decor positions preserved
+[FlowCheck] PASS star thresholds for mistakes and paid hints
+[FlowCheck] PASS level_01_bedroom
+[FlowCheck] Enter level_02_kitchen
+[Slot] 2 spice_jar fill=0.920 tray=0.750 final=0.778
+[Slot] 2 pasta_box fill=0.950 tray=0.751 final=0.546
+[Slot] 2 plate_stack fill=0.920 tray=0.751 final=0.810
+[Slot] 2 spatula fill=0.920 tray=0.750 final=0.888
+[Capacity] 2 added 2 alternate previews
+[FlowCheck] PASS level_02_kitchen
+[FlowCheck] Enter level_03_bathroom
+[Slot] 3 rubber_duck fill=0.920 tray=0.718 final=0.788
+[Slot] 3 toothbrush fill=0.920 tray=0.750 final=0.778
+[Slot] 3 bath_towel fill=0.920 tray=0.751 final=0.972
+[Slot] 3 lotion fill=0.950 tray=0.751 final=0.568
+[Slot] 3 shampoo fill=0.950 tray=0.751 final=0.568
+[Capacity] 3 added 2 alternate previews
+[FlowCheck] PASS level_03_bathroom
+[FlowCheck] Enter level_04_livingroom
+[Slot] 4 cushion_1 fill=0.920 tray=0.748 final=0.897
+[Slot] 4 throw_blanket fill=0.920 tray=0.749 final=0.815
+[Slot] 4 remote fill=0.920 tray=0.745 final=0.773
+[Slot] 4 potted_plant fill=0.946 tray=0.746 final=0.746
+[Capacity] 4 added 2 alternate previews
+[FlowCheck] PASS level_04_livingroom
+[FlowCheck] Enter level_05_kidsroom
+[Slot] 5 novel fill=0.920 tray=0.749 final=0.788
+[Slot] 5 blocks fill=0.920 tray=0.748 final=0.840
+[Capacity] 5 added 0 alternate previews
+[FlowCheck] PASS level_05_kidsroom
+[FlowCheck] Enter level_06_bathroom
+[Slot] 6 bath_towel_6 fill=0.920 tray=0.751 final=0.794
+[Slot] 6 bath_towel_2 fill=0.920 tray=0.751 final=0.794
+[Capacity] 6 added 0 alternate previews
+[FlowCheck] PASS level_06_bathroom
+[FlowCheck] Enter level_07_kitchen
+[Slot] 7 plate_stack fill=0.920 tray=0.751 final=0.894
+[Slot] 7 spatula fill=0.920 tray=0.750 final=0.757
+[Slot] 7 spice_jar fill=0.937 tray=0.750 final=0.750
+[Slot] 7 pasta_box fill=0.925 tray=0.751 final=0.751
+[Capacity] 7 added 2 alternate previews
+[FlowCheck] PASS level_07_kitchen
+[FlowCheck] Enter level_08_kidsroom
+[FlowCheck] PASS storage tap 8 without modifying save photo or rewards
+[Slot] 8 rubber_duck_3 fill=0.950 tray=0.747 final=0.514
+[Slot] 8 blocks_0 fill=0.934 tray=0.748 final=0.748
+[Capacity] 8 added 0 alternate previews
+[FlowCheck] PASS level_08_kidsroom
+[FlowCheck] Enter level_09_office
+[Slot] 9 laptop fill=0.920 tray=0.752 final=1.016
+[Slot] 9 stapler fill=0.950 tray=0.747 final=0.728
+[Slot] 9 notebook fill=0.950 tray=0.747 final=0.503
+[Capacity] 9 added 2 alternate previews
+[FlowCheck] PASS level_09_office
+[FlowCheck] Enter level_10_artstudio
+[Slot] 10 palette fill=0.920 tray=0.750 final=1.031
+[Slot] 10 brushes fill=0.920 tray=0.619 final=1.141
+[Slot] 10 canvas fill=0.920 tray=0.750 final=1.141
+[Slot] 10 paint_jars fill=0.920 tray=0.563 final=1.151
+[Capacity] 10 added 0 alternate previews
+[FlowCheck] PASS level_10_artstudio
+[FlowCheck] Enter level_11_office
+[Slot] 11 notebook_1 fill=0.950 tray=0.594 final=0.546
+[Slot] 11 sketchbook_2 fill=0.950 tray=0.737 final=0.546
+[Slot] 11 novel_0 fill=0.920 tray=0.451 final=0.550
+[Slot] 11 novel_3 fill=0.920 tray=0.451 final=0.560
+[Capacity] 11 added 0 alternate previews
+[FlowCheck] PASS level_11_office
+[FlowCheck] Enter level_12_artstudio
+[Slot] 12 palette fill=0.920 tray=0.750 final=0.827
+[Slot] 12 paint_jars fill=0.920 tray=0.563 final=1.047
+[Slot] 12 brushes fill=0.920 tray=0.619 final=1.037
+[Slot] 12 canvas fill=0.920 tray=0.750 final=0.902
+[Capacity] 12 added 0 alternate previews
+[FlowCheck] PASS level_12_artstudio
+[FlowCheck] Enter level_13_bedroom
+[Slot] 13 pillow_5 fill=0.920 tray=0.749 final=0.840
+[Slot] 13 pillow_0 fill=0.920 tray=0.749 final=0.902
+[Slot] 13 throw_blanket_1 fill=0.920 tray=0.749 final=0.776
+[Slot] 13 plushie_3 fill=0.950 tray=0.749 final=0.696
+[Capacity] 13 added 0 alternate previews
+[FlowCheck] PASS level_13_bedroom
+[FlowCheck] Enter level_14_greenhouse
+[Slot] 14 terracotta_pot_3 fill=0.920 tray=0.751 final=0.882
+[Slot] 14 terracotta_pot_0 fill=0.920 tray=0.751 final=0.871
+[Slot] 14 seed_packets_1 fill=0.920 tray=0.748 final=0.788
+[Slot] 14 watering_can_2 fill=0.920 tray=0.753 final=0.902
+[Capacity] 14 added 0 alternate previews
+[FlowCheck] PASS level_14_greenhouse
+[FlowCheck] Enter level_15_greenhouse
+[Slot] 15 sun_hat_2 fill=0.920 tray=0.752 final=1.037
+[Slot] 15 potted_plant_3 fill=0.920 tray=0.746 final=0.913
+[Slot] 15 watering_can_1 fill=0.920 tray=0.753 final=0.914
+[Slot] 15 potted_plant_0 fill=0.920 tray=0.746 final=0.809
+[Capacity] 15 added 0 alternate previews
+[FlowCheck] PASS level_15_greenhouse
+[FlowCheck] Enter level_16_bedroom
+[Slot] 16 plushie_3 fill=0.950 tray=0.749 final=0.718
+[Slot] 16 pillow_0 fill=0.920 tray=0.749 final=0.902
+[Slot] 16 throw_blanket_1 fill=0.920 tray=0.749 final=0.827
+[Slot] 16 plushie_8 fill=0.950 tray=0.749 final=0.675
+[Slot] 16 pillow_5 fill=0.920 tray=0.749 final=0.933
+[Capacity] 16 added 0 alternate previews
+[FlowCheck] PASS level_16_bedroom
+[FlowCheck] Enter level_17_kitchen
+[Slot] 17 coffee_1 fill=0.920 tray=0.660 final=0.726
+[Slot] 17 cupcake_0 fill=0.950 tray=0.690 final=0.610
+[Slot] 17 cupcake_4 fill=0.950 tray=0.690 final=0.610
+[Slot] 17 teapot_3 fill=0.950 tray=0.725 final=0.646
+[Slot] 17 tongs_2 fill=0.950 tray=0.763 final=0.688
+[Capacity] 17 added 0 alternate previews
+[FlowCheck] PASS level_17_kitchen
+[FlowCheck] Enter level_18_kidsroom
+[FlowCheck] PASS storage tap 18 without modifying save photo or rewards
+[Slot] 18 biscuit_0 fill=0.950 tray=0.640 final=0.522
+[Slot] 18 bowl_3 fill=0.920 tray=0.705 final=0.882
+[Capacity] 18 added 0 alternate previews
+[FlowCheck] PASS level_18_kidsroom
+[FlowCheck] Enter level_19_livingroom
+[Slot] 19 cushion_1 fill=0.920 tray=0.748 final=0.833
+[Slot] 19 throw_blanket fill=0.920 tray=0.749 final=0.816
+[Slot] 19 remote fill=0.950 tray=0.745 final=0.465
+[Slot] 19 potted_plant fill=0.950 tray=0.746 final=0.450
+[Slot] 19 cushion_1_v1 fill=0.920 tray=0.748 final=0.796
+[Capacity] 19 added 2 alternate previews
+[FlowCheck] PASS level_19_livingroom
+[FlowCheck] Enter level_20_office
+[Slot] 20 notebook_1 fill=0.950 tray=0.747 final=0.525
+[Slot] 20 pens_0 fill=0.920 tray=0.749 final=0.778
+[Slot] 20 notebook_5 fill=0.950 tray=0.747 final=0.535
+[Slot] 20 novel_3 fill=0.950 tray=0.749 final=0.535
+[Slot] 20 laptop_2 fill=0.920 tray=0.752 final=0.965
+[Capacity] 20 added 0 alternate previews
+[FlowCheck] PASS level_20_office
+[FlowCheck] Enter level_21_artstudio
+[Slot] 21 brass_key_2 fill=0.950 tray=0.675 final=0.643
+[Slot] 21 pearls_3 fill=0.920 tray=0.668 final=0.747
+[Slot] 21 magnifier_1 fill=0.920 tray=0.673 final=0.749
+[Slot] 21 envelope_0 fill=0.920 tray=0.680 final=0.799
+[Capacity] 21 added 0 alternate previews
+[FlowCheck] PASS level_21_artstudio
+[FlowCheck] Enter level_22_bathroom
+[Slot] 22 toothbrush_1 fill=0.920 tray=0.750 final=0.778
+[Slot] 22 bath_towel_0 fill=0.920 tray=0.751 final=0.974
+[Slot] 22 lotion_2 fill=0.950 tray=0.751 final=0.728
+[Capacity] 22 added 0 alternate previews
+[FlowCheck] PASS level_22_bathroom
+[FlowCheck] Enter level_23_livingroom
+[Slot] 23 cushion_1_v1 fill=0.920 tray=0.748 final=0.762
+[Slot] 23 cushion_1 fill=0.920 tray=0.748 final=0.799
+[Slot] 23 remote fill=0.950 tray=0.745 final=0.482
+[Slot] 23 potted_plant fill=0.950 tray=0.746 final=0.439
+[Slot] 23 throw_blanket fill=0.920 tray=0.749 final=0.808
+[Capacity] 23 added 2 alternate previews
+[FlowCheck] PASS level_23_livingroom
+[FlowCheck] Enter level_24_greenhouse
+[Capacity] 24 added 0 alternate previews
+[FlowCheck] PASS level_24_greenhouse
+[FlowCheck] PASS 15 alternate destinations and 50 stain hit tests
+[FlowCheck] Enter level_24_greenhouse
+[FlowCheck] PASS timed loss
+[FlowCheck] Enter level_24_greenhouse
+[FlowCheck] PASS replay after timeout, pause to rooms, then Daily Tidy
+[FlowCheck] Enter level_16_bedroom
+[Slot] 26 pillow_0 fill=0.920 tray=0.749 final=0.902
+[Slot] 26 plushie_8 fill=0.950 tray=0.749 final=0.675
+[Slot] 26 pillow_5 fill=0.920 tray=0.749 final=0.933
+[Slot] 26 plushie_3 fill=0.950 tray=0.749 final=0.718
+[Slot] 26 throw_blanket_1 fill=0.920 tray=0.749 final=0.827
+[FlowCheck] Enter level_16_bedroom
+[FlowCheck] PASS a final drop after all stains were already clean
+[Slot] 27 throw_blanket_1 fill=0.920 tray=0.749 final=0.827
+[Slot] 27 pillow_5 fill=0.920 tray=0.749 final=0.933
+[Slot] 27 pillow_0 fill=0.920 tray=0.749 final=0.902
+[Slot] 27 plushie_3 fill=0.950 tray=0.749 final=0.718
+[Slot] 27 plushie_8 fill=0.950 tray=0.749 final=0.675
+[FlowCheck] PASS daily and replay
+[FlowCheck] PASS progress, purchases, positions, missions and keepsakes reloaded from disk
+[FlowCheck] PASS eight friends, 24 earned notes
+[FlowCheck] PASS 24 photos and corresponding keepsakes
+[FlowCheck] PASS album and weekly claim buttons
+[FlowCheck] PASS expired daily and weekly claims, streak cap
+[FlowCheck] PASS cancel and confirm profile reset, music preference, simulated consecutive and missed days
+[FlowCheck] 289 raycast-checked control presses, 167 tray colliders checked at three points
+[FlowCheck] 1589 label checks, 0 distinct text overflows

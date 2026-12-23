@@ -35,7 +35,6 @@ namespace Core.DragDrop
         float[] dragFoot;
         Vector2 trayInk;
         public Vector2 TrayInk => trayInk;
-        float foldedRatio;
         bool moved;
         Vector3 pressWorld;
         public bool allowRotation = true;
@@ -271,8 +270,6 @@ namespace Core.DragDrop
             dragInk=PlacementGeometry.InkBounds(art);
             dragFoot=PlacementGeometry.Foot(art.name);
             dragBounds=art.bounds;
-            var unfolded=OriginalArt.bounds.size;
-            foldedRatio=Mathf.Max(unfolded.x,unfolded.y)/Mathf.Max(dragBounds.size.x,dragBounds.size.y);
             dragOffset = spriteRenderer.bounds.center - pointerWorld;
 
             StopAllCoroutines();
@@ -373,12 +370,20 @@ namespace Core.DragDrop
                 {
                     var bounds=spriteRenderer.sprite.bounds;
                     var rotation=Quaternion.Euler(0,0,slot.rotationZ);
-                    var finalScale=slot.grid==null ? slot.finalScale : ScaleFor(slot,rotation,1);
+                    var finalScale=slot.grid==null ? slot.finalScale : ScaleFor(slot,rotation);
                     placement.finalScale=finalScale;
                     var center=spriteRenderer.bounds.center;
                     transform.rotation=rotation;
                     transform.position+=center-spriteRenderer.bounds.center;
-                    PlacedPosition-=rotation*Vector3.Scale(bounds.center,finalScale);
+                    if(FreePlacement && slot.grid!=null && shape.Size==Vector2Int.one)
+                    {
+                        // Keep the logical grid centre for reservations. Align the
+                        // visible footprint to the bottom edge of this cell.
+                        var local=PlacementGeometry.ProjectInk(dragInk,dragFoot,Vector3.zero,rotation,finalScale);
+                        PlacedPosition-=new Vector3(local.center.x,local.yMin+slot.size.y*.5f,0);
+                        placement.ink=new Rect(local.position+(Vector2)PlacedPosition,local.size);
+                    }
+                    else PlacedPosition-=rotation*Vector3.Scale(bounds.center,finalScale);
                     StartCoroutine(AnimateSnap(PlacedPosition,finalScale));
                 }
 
@@ -466,7 +471,7 @@ namespace Core.DragDrop
                     new Vector3(1-Mathf.Abs(squish)*.35f,1-Mathf.Abs(squish)*.35f,1);
                 transform.localScale=Vector3.Scale(endScale,bounce);
                 var anchor=placement.worldPosition-transform.rotation*Vector3.Scale(spriteRenderer.sprite.bounds.center,transform.localScale);
-                if(placement.support!=null)
+                if(placement.support!=null || (FreePlacement && placement.grid!=null && placement.ink.width>0))
                 {
                     var rect=PlacementGeometry.ProjectInk(dragInk,dragFoot,anchor,transform.rotation,transform.localScale);
                     anchor.x+=placement.ink.center.x-rect.center.x;
@@ -485,9 +490,9 @@ namespace Core.DragDrop
         void RestShadow()
         {
             var line=placement.support;
-            if(line==null || placement.mounted || ContactShadow.a<=0) return;
+            if((line==null && placement.ink.width<=0) || placement.mounted || ContactShadow.a<=0) return;
             var ink=placement.ink;
-            float slope=Mathf.Atan2(line.endY-line.y,line.endX-line.x)*Mathf.Rad2Deg;
+            float slope=line==null?0:Mathf.Atan2(line.endY-line.y,line.endX-line.x)*Mathf.Rad2Deg;
             var t=shadow.transform;
             t.rotation=Quaternion.Euler(0,0,slope);
             t.position=new Vector3(ink.center.x,ink.yMin,transform.position.z+.02f);
@@ -521,15 +526,13 @@ namespace Core.DragDrop
             return PlacementGeometry.Pointer(mainCamera,screenPos,homePosition.z);
         }
 
-        Vector3 ScaleFor(SlotPlacement slot,Quaternion rotation,float ratio)
+        Vector3 ScaleFor(SlotPlacement slot,Quaternion rotation)
         {
-            var size=PlacementGeometry.Project(dragBounds,Vector3.zero,rotation,baseScale).size;
             if(slot.grid!=null && shape.Size!=Vector2Int.one)
             {
                 var extent=Mathf.Abs((rotation*Vector3.right).x)>.5f ? slot.size : new Vector2(slot.size.y,slot.size.x);
                 return new Vector3(extent.x/dragBounds.size.x,extent.y/dragBounds.size.y,baseScale.z);
             }
-            float fit=Mathf.Min(slot.size.x/size.x,slot.size.y/size.y);
             var visible=PlacementGeometry.ProjectInk(dragInk,dragFoot,Vector3.zero,rotation,Vector3.one);
             float uniform=.93f*Mathf.Min(slot.size.x/visible.width,slot.size.y/visible.height);
             return new Vector3(uniform,uniform,1);
@@ -543,7 +546,7 @@ namespace Core.DragDrop
             var line=slot.support;
             if(line==null)
             {
-                slot.finalScale=ScaleFor(slot,rotation,foldedRatio);
+                slot.finalScale=ScaleFor(slot,rotation);
                 var pivot=slot.worldPosition-rotation*Vector3.Scale(dragBounds.center,slot.finalScale);
                 slot.ink=PlacementGeometry.Project(dragInk,pivot,rotation,slot.finalScale);
                 return true;

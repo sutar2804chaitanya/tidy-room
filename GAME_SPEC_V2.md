@@ -1,4 +1,6 @@
-# GAME_SPEC V2 (Active)
+# Keepsill · Room Stories (active V2)
+
+The player discovers why a room became messy, restores it and revisits the memory it holds. Preserve the level IDs, the two scene references and existing player saves. TidyRoom remains the code namespace.
 Extends `GAME_SPEC.md`. Where they differ, V2 wins.
 
 ## 6 Chapters × 4 Levels = 24 Levels
@@ -10,6 +12,9 @@ Extends `GAME_SPEC.md`. Where they differ, V2 wins.
 - **21–24 Finale:** Mystery Room (Clues), Old House (Restore), Family Home (Full Tidy), Dream Room (Decorate)
 
 ## Key V2 Upgrades
-- **Room Collection (`MY ROOMS`)**: Warm peach background, cream polaroid cards with rounded brown outline, number badge, room picture, name, difficulty/mechanic, 1–3 stars, green check (completed), crown (3 stars), yellow highlight (current), greyscale + lock (locked).
+- **Room journal** — numbered entries, mint current room, faded unearned badges, locked photos and completion crowns.
+- **First visit** — Pip guides a drag, scrub, Hint and Undo in room 1. A fresh profile gets one free hint and 50 welcome coins on its first campaign bedroom win. Settings can replay the guide. Replay cannot grant the gift again.
+- **Restored rooms** — earned keepsakes can be tapped in Room Comes Alive. The star badge and house coin are separate resources.
+- **Social** — offline Friends shows character notes. No public rankings or remote invites are advertised in this build.
 - **Item Tray Queue**: Bottom tray displays up to 6 unplaced items at a time from a queue so nothing sits scattered under buttons.
 - **Retention**: Daily Tidy, Daily Streak rewards, Weekly Missions (5 rooms / 20 cleaned items), Hidden Objects, Decorations, Before/After Album.

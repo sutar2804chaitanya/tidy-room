@@ -69,7 +69,12 @@ namespace Core.DragDrop
                     float gap=(slot.mounted?r.center.y:r.yMin)-slot.support.Height(r.center.x);
                     if(Mathf.Abs(gap)>.001f) Warn(p,zone.zoneId,$"{(gap>0?"floating":"embedded")} gap={gap:F4}");
                 }
-                if(Vector2.Distance(sr.bounds.center,slot.worldPosition)>.001f) Warn(p,zone.zoneId,"moved from snap centre");
+                if(p.FreePlacement && slot.grid!=null && slot.ink.width>0)
+                {
+                    if(Mathf.Abs(r.yMin-slot.worldPosition.y+slot.size.y*.5f)>.001f || Mathf.Abs(r.center.x-slot.worldPosition.x)>.001f)
+                        Warn(p,zone.zoneId,"moved from cell support");
+                }
+                else if(Vector2.Distance(sr.bounds.center,slot.worldPosition)>.001f) Warn(p,zone.zoneId,"moved from snap centre");
                 foreach(var other in visible)
                 {
                     // Irregular masks can legally share bounding rectangles.

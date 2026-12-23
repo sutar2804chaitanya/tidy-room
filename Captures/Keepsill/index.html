@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keepsill · Room Stories</title>
+<style>
+body{background:#fff6e8;color:#3a2a26;font:1rem/1.5 system-ui;margin:0 auto;padding:3vw;max-width:1280px}
+h1,h2{line-height:1.1;color:#20534e} section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:1rem}
+figure{margin:0}img{display:block;width:100%;border-radius:15px;background:#f4dfbd}figcaption{margin:8px 0;font-weight:600}
+button{cursor:pointer;font:inherit;border:0;border-radius:2em;padding:.55em 1.1em;background:#ecd8b8;color:inherit;margin:0 4px 8px 0}
+button[aria-pressed=true]{background:#20534e;color:white} nav{position:sticky;top:0;background:#fff6e8;padding:10px 0;z-index:1}
+</style>
+<h1>Keepsill · Room Stories</h1>
+<p>Unity 6000.7.1f1 · Select a screenshot to inspect the original capture.</p>
+<h2>Final Android QA build</h2><section id="finalPhone"></section>
+<h2>Earlier Android touch test</h2><p>1080 × 2400 · Android 17 emulator · ARM64 translation. Captures from the QA APK before the final polish pass.</p>
+<section id="android"></section>
+<h2>Pip's guide in Play Mode</h2><section id="tutorial"></section>
+<h2>Home and journal</h2><section id="home"></section>
+<h2>The 24 rooms</h2>
+<p>Completed shows a normal solution. Slot check adds temporary copies for alternate furniture destinations. Storage stays closed. Room 24 shows all 14 movable props on its free decorating grid.</p>
+<nav><button aria-pressed="true" data-mode="After">Completed</button><button aria-pressed="false" data-mode="Filled">Slot check</button><button aria-pressed="false" data-mode="Room">Before tidying</button></nav>
+<section id="rooms"></section>
+<script>
+function photo(id,title){
+ const file=id+'-1920.png'
+ return '<figure><a href="'+file+'"><img loading="lazy" width="1080" style="height:auto" alt="'+title+'" src="'+file+'"></a><figcaption>'+title+'</figcaption></figure>'
+}
+document.querySelector('#finalPhone').innerHTML=['Home','Guide','Hint','Undo','Bedroom','Prize','Visit','Next'].map((id,i)=>photo('Android/Final'+id,['Home','Welcome','Free hint','Clue tip','Bedroom in progress','Welcome gift','Recalled ticket','Kitchen unlocked'][i]).replaceAll('-1920.png','.png')).join('')
+document.querySelector('#android').innerHTML=['Menu','Story','Guide','Fold','Scrub','Bedroom','Prize','Visit','Next','Reload'].map(id=>photo('Android/Android'+id,id).replaceAll('-1920.png','.png')).join('')
+document.querySelector('#tutorial').innerHTML=['PipStart','PipDrag','PipScrub','PipHint','PipUndo','FirstWin','Settings','Profile','Shop','Room30'].map((id,i)=>photo(id,['Welcome','Drag','Scrub','Hint','Undo','First win','Replay in Settings','Profile','Decorations','Next room'][i])).join('')
+document.querySelector('#home').innerHTML=photo('LiveHome','Home')+photo('BookFlight','After a win')+photo('Restored','Books returned')+photo('Partial','Room journal')
+function display(mode){
+ document.querySelector('#rooms').innerHTML=Array.from({length:24},(_,i)=>{const n=String(i+1).padStart(2,'0');return photo(mode+n,'Room '+n)}).join('')
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
+}
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>display(b.dataset.mode)))
+display('After')
+</script></html>

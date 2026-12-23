@@ -178,8 +178,9 @@ namespace TidyRoom.UI
             Dress(rotateButtonObj.GetComponent<Button>(),"Rotate",-126,119,240,142,Mint,43,0);
             Dress(hint,"Hint",0,119,306,142,Honey,42,0);
             FitLabel(hint.GetComponentInChildren<TMP_Text>(),-58,4,101,101,42);
-            Badge(hint.transform,Sticker.Coin,20,4,61);
-            Text(hint.transform,"20",83,4,60,98,39,Ink);
+            hintCoin=Badge(hint.transform,Sticker.Coin,20,4,61);
+            price=Text(hint.transform,"",83,4,60,98,39,Ink);
+            RefreshHint();
             Dress(clues,"Clues",346,119,306,142,Green,45,0);
             clueSticker=Badge(clues.transform,Sticker.Clue,-90,4,95).transform;
             clueLabel=clues.GetComponentInChildren<TMP_Text>().transform;
@@ -211,6 +212,15 @@ namespace TidyRoom.UI
         }
 
         Button undo,hint,clues;
+        Image hintCoin;
+        TMP_Text price;
+        void RefreshHint()
+        {
+            bool free=ProgressionManager.Instance && !ProgressionManager.Instance.Data.freeHintUsed;
+            hintCoin.enabled=!free;
+            price.text=free?"Free":"20";
+            FitLabel(price,free?55:83,4,free?111:60,98,free?36:39);
+        }
         private void HandleItemSelected(Core.DragDrop.DraggableItem2D item)
         {
             if (rotateButtonObj != null)
@@ -218,6 +228,7 @@ namespace TidyRoom.UI
                 bool turn=item != null && !item.IsPlaced && item.allowRotation;
                 if (turn==rotateButtonObj.activeSelf) return;
                 rotateButtonObj.SetActive(turn);
+                if(turn) GetComponent<PipGuide>()?.ExplainTurn(rotateButtonObj.transform);
                 if (!undo) return;
                 Place(undo.transform,turn?-382:-346,119,turn?243:306,142,0);
                 Place(hint.transform,turn?126:0,119,turn?240:306,142,0);
@@ -233,6 +244,7 @@ namespace TidyRoom.UI
         public void OnHintClicked()
         {
             levelManager?.RequestHint();
+            RefreshHint();
             ShowBalance();
         }
 

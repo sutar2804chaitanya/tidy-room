@@ -47,20 +47,20 @@ MonoBehaviour:
     behavior: 0
     gridSize: {x: 0, y: 0}
     customSlots:
-    - bottomCenter: {x: -2.0741801, y: -0.32691}
-      maxSize: {x: 1.2174599, y: 0.94691}
+    - bottomCenter: {x: -2.164365, y: -0.32691}
+      maxSize: {x: 1.1047301, y: 0.94691}
       rotationZ: -2
       sortingOrder: 6
-    - bottomCenter: {x: -0.969455, y: -0.07891}
-      maxSize: {x: 0.84545, y: 0.59745}
+    - bottomCenter: {x: -1.228725, y: -0.07891}
+      maxSize: {x: 0.76655, y: 0.59745}
       rotationZ: 0
       sortingOrder: 6
-    - bottomCenter: {x: -0.04509002, y: 0.07891}
-      maxSize: {x: 0.87928, y: 0.744}
+    - bottomCenter: {x: -0.40582, y: -0.04509}
+      maxSize: {x: 0.81164, y: 0.744}
       rotationZ: 0
       sortingOrder: 6
-    - bottomCenter: {x: 0.834185, y: 0.22545}
-      maxSize: {x: 0.73273, y: 0.69891}
+    - bottomCenter: {x: 0.45090997, y: 0.23673}
+      maxSize: {x: 0.73271996, y: 0.69891}
       rotationZ: 0
       sortingOrder: 6
   - zoneId: file_cabinet
@@ -182,22 +182,6 @@ MonoBehaviour:
     storySnippet: 
     validZoneIds:
     - dustbin
-  - itemId: client_folder_v1
-    displayName: Spare Client Folder
-    category: 4
-    sprite: {fileID: 21300000, guid: 4250068b3e6e8b8469089c4ed9fef3c1, type: 3}
-    foldedSprite: {fileID: 0}
-    placeholderColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-    startPosition: {x: -0.98, y: -2.47}
-    itemSize: {x: 0.78200006, y: 0.874}
-    startRotationZ: 4
-    allowRotation: 0
-    footprint: []
-    isHiddenStoryItem: 0
-    storySnippet: 
-    validZoneIds:
-    - file_cabinet
-    - desk_center
   - itemId: alex_letter_9
     displayName: Pearls
     category: 5

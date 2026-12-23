@@ -5,7 +5,7 @@ using UnityEngine;
 namespace TidyRoom.UI
 {
     /// <summary>
-    /// Animated teddy badge that reacts to player placements,
+    /// Animated kitten badge that reacts to player placements,
     /// rejects, dustbin emptying, and level wins.
     /// </summary>
     [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
@@ -27,6 +27,7 @@ namespace TidyRoom.UI
         private void Awake()
         {
             Instance = this;
+            if(portrait) portrait.texture=Resources.Load<Texture2D>("Tidy/Sprig");
         }
 
         public void React(string message, int expression = 1)

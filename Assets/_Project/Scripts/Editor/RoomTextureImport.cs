@@ -31,7 +31,8 @@ namespace TidyRoom.Editor
                 importer.SetPlatformTextureSettings(platform);
                 return;
             }
-            bool hand=assetPath.EndsWith("/TutorialHand.png");
+            bool reward=assetPath.EndsWith("/star_badge.png") || assetPath.EndsWith("/coin_house.png");
+            bool hand=reward || assetPath.EndsWith("/TutorialHand.png");
             importer.textureType = hand ? TextureImporterType.Sprite : TextureImporterType.Default;
             if (hand)
             {
@@ -43,11 +44,11 @@ namespace TidyRoom.Editor
             importer.mipmapEnabled = importer.isReadable = false;
             importer.wrapMode = TextureWrapMode.Clamp;
             importer.filterMode = FilterMode.Bilinear;
-            importer.maxTextureSize = 1024;
+            importer.maxTextureSize = reward ? 256 : 1024;
             importer.textureCompression = TextureImporterCompression.CompressedHQ;
             var mobile = importer.GetPlatformTextureSettings("Android");
             mobile.overridden = true;
-            mobile.maxTextureSize = 1024;
+            mobile.maxTextureSize = reward ? 256 : 1024;
             mobile.format = TextureImporterFormat.ETC2_RGBA8;
             importer.SetPlatformTextureSettings(mobile);
         }

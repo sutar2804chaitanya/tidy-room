@@ -100,7 +100,18 @@ namespace TidyRoom.Gameplay
 
         public void LoadProgress()
         {
+            bool existing=SaveManager.Exists(SaveFileName);
             Data = SaveManager.Load<PlayerSaveData>(SaveFileName);
+            if(Data.guideVersion==0)
+            {
+                Data.guideVersion=1;
+                if(existing)
+                {
+                    Data.guideStep=6;
+                    Data.guideTips=15;
+                    Data.freeHintUsed=Data.welcomeClaimed=true;
+                }
+            }
             SyncAudioSettings();
         }
 
@@ -286,6 +297,22 @@ namespace TidyRoom.Gameplay
             SaveProgress();
         }
 
+        public bool UseHint()
+        {
+            if(Data.freeHintUsed) return TrySpendCoins(20);
+            Data.freeHintUsed=true;
+            SaveProgress();
+            return true;
+        }
+
+        public bool FirstTip(int flag)
+        {
+            if((Data.guideTips & flag)!=0) return false;
+            Data.guideTips|=flag;
+            SaveProgress();
+            return true;
+        }
+
         public bool TrySpendCoins(int amount)
         {
             if (Data.coins < amount) return false;
@@ -312,6 +339,7 @@ namespace TidyRoom.Gameplay
         {
             // Resetting progress preserves accessibility and sound preferences.
             Data=new PlayerSaveData {
+                guideVersion=1,
                 petEnabled=Data.petEnabled, soundEnabled=Data.soundEnabled, musicEnabled=Data.musicEnabled,
                 hapticEnabled=Data.hapticEnabled, hintsEnabled=Data.hintsEnabled,
                 notificationsEnabled=Data.notificationsEnabled

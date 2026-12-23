@@ -38,7 +38,7 @@ namespace TidyRoom.UI
         {
             StyleHome();
             RefreshUI();
-            if(LevelSessionContext.SelectedLevel!=null && !LevelSessionContext.IsDailyChallenge)
+            if(!LevelSessionContext.HomeReward && LevelSessionContext.SelectedLevel!=null && !LevelSessionContext.IsDailyChallenge)
                 rooms.gameObject.SetActive(true);
             LevelSessionContext.SetLevel(null);
 
@@ -109,40 +109,30 @@ namespace TidyRoom.UI
             Place(logo,0,583,787,246);
             Surface(logo,Cream);
             var heading=logo.Find("Title").GetComponent<TMP_Text>();
-            heading.text="TIDY ROOM";
+            heading.text="KEEPSILL";
+            heading.color=new Color32(24,84,78,255);
             FitLabel(heading,0,34,711,155,111);
-            Text(logo,$"{level.chapterName}    /    Room {level.number}",0,-66,695,86,44,Ink);
+            Text(logo,$"Room Stories    /    {level.number:00}",0,-66,695,86,44,Ink);
             Tape(logo,-298,107,16);
             Tape(logo,298,107,-16);
 
-            var frame=Card(transform,0,94,818,631,Cream,10);
-            var inset=Pic(frame,"round",0,65,734,414,Color.white);
-            inset.gameObject.AddComponent<RectMask2D>();
-            var preview=Pic(inset.transform,"photo",0,0,734,1101,Color.white);
-            preview.sprite=level.backgroundClean;
-            int done=Mathf.RoundToInt(pm.BestFraction(level.levelId)*100);
-            Text(frame,level.levelTitle,-13,-195,502,91,56,Ink);
-            var bar=Pic(frame,"round",-55,-258,395,23,Blush);
-            if(done>0) Pic(bar.transform,"round",-196+1.96f*done,0,3.92f*done,22,Green);
-            Text(frame,$"Best {done}%",245,-255,190,66,35,Ink);
-            var bear=new GameObject("Teddy",typeof(RectTransform),typeof(RawImage)).GetComponent<RawImage>();
-            bear.transform.SetParent(frame,false);
-            Place(bear.transform,-354,-115,266,266);
-            bear.texture=teddy;
-            bear.uvRect=new Rect(.5f,.5f,.5f,.5f);
-            bear.raycastTarget=false;
-            var play=ActionButton(transform,"ContinueRoom",pm.IsLevelCompleted(level.levelId)?"Replay room":"Play room",0,-335,715,165,Green,()=>{
+            var live=new GameObject("LiveHome",typeof(RectTransform)).GetComponent<RectTransform>();
+            live.SetParent(transform,false);
+            Place(live,0,0,1080,1920);
+            live.SetAsFirstSibling();
+            var play=ActionButton(transform,"ContinueRoom",pm.IsLevelCompleted(level.levelId)?"Replay room":"Play room",0,-377,715,165,Green,()=>{
                 rooms.gameObject.SetActive(true);
                 rooms.SelectLevelByIndex(rooms.Rooms.IndexOf(level));
             },66);
             Pic(play.transform,"play",-235,5,116,112,Cream).name="HomePlayIcon";
             transform.Find("DailyReward").gameObject.SetActive(false);
-            var daily=Existing(transform,"DailyButton","Daily Tidy",0,-530,715,145,Honey,53);
+            var daily=Existing(transform,"DailyButton","Daily Tidy",0,-557,715,145,Honey,53);
             Badge(daily.transform,Sticker.Gift,-274,6,131);
             Place(daily.GetComponentInChildren<TMP_Text>().transform,-66,5,300,105);
             dailyStatusText.transform.SetParent(daily.transform,false);
             FitLabel(dailyStatusText,210,6,243,100,39);
 
+            live.gameObject.AddComponent<LiveHome>().Build((RectTransform)play.transform,LevelSessionContext.HomeReward);
             BuildNavigation();
             transform.parent.Find("DecorShopPanel/ShopBackBtn").GetComponent<Button>().onClick.AddListener(RefreshUI);
         }
@@ -254,6 +244,14 @@ namespace TidyRoom.UI
             Switch(hintsToggle,"Guided hints",RoomSprites.Get(Sticker.Clue),-69);
             Switch(petToggle,"Pet visits",RoomSprites.Get(Pose.Sit),-256);
             Switch(notificationsToggle,"Notifications",RoomSprites.Get(Sticker.Gift),-443);
+            ActionButton(panel,"ReplayTutorial","Replay tutorial",0,-593,590,102,Honey,()=>{
+                var pm=ProgressionManager.Instance;
+                pm.Data.guideStep=0;
+                pm.Data.guideTips=0;
+                pm.SaveProgress();
+                LevelSessionContext.SetLevel(rooms.Rooms[0]);
+                SceneManager.LoadScene(gameplaySceneName);
+            },42);
             ActionButton(panel,"AskReset","Reset progress",-220,-777,475,135,Blush,ShowResetPrompt,45);
             Existing(panel,"SettingsBackBtn","Back",260,-777,406,135,Green,55);
         }
@@ -369,7 +367,7 @@ namespace TidyRoom.UI
         void RefreshMissions()
         {
             var d=ProgressionManager.Instance.Data;
-            visitBonus.text=$"Day {d.dailyStreak}   Best {d.bestStreak}    +{ProgressionManager.LoginBonus(d.dailyStreak)} today    +{ProgressionManager.LoginBonus(d.dailyStreak+1)} tomorrow";
+            visitBonus.text=ProgressionManager.Instance.FirstTip(4)?"Visit each day to earn more coins.":$"Day {d.dailyStreak}   Best {d.bestStreak}    +{ProgressionManager.LoginBonus(d.dailyStreak)} today    +{ProgressionManager.LoginBonus(d.dailyStreak+1)} tomorrow";
             for(int i=0;i<2;i++)
             {
                 int goal=i==0?5:20;

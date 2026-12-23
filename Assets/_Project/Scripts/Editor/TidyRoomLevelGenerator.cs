@@ -181,6 +181,8 @@ namespace TidyRoom.Editor
                 foreach(var p in level.items)
                 {
                     if(p.isHiddenStoryItem || p.category!=ItemCategory.ArtSupplies) continue;
+                    if(p.itemId.StartsWith("paint_jars"))
+                        p.sprite=LoadSpriteAt("Assets/_Project/Art/Items/paint_row.png");
                     if(p.itemId.StartsWith("brushes"))
                     {
                         p.sprite=LoadSpriteAt("Assets/_Project/Art/Items/brush_jar.png");
@@ -220,7 +222,7 @@ namespace TidyRoom.Editor
             {
                 if(!piece.isHiddenStoryItem)
                 {
-                    string zone=piece.validZoneIds[0];
+                    string zone=piece.validZoneIds.Find(id=>(Core.DragDrop.PlacementGeometry.Lookup(level.number,id)?.lines?.Length??0)>0) ?? piece.validZoneIds[0];
                     var surface=Core.DragDrop.PlacementGeometry.Lookup(level.number,zone);
                     if(surface!=null && surface.lines.Length>0)
                     {
@@ -477,19 +479,18 @@ namespace TidyRoom.Editor
         private static List<DropZoneData> StudioZones() => new List<DropZoneData>
         {
             Zone("easel", "Easel", -1.3f, 0.6f, 1.8f, 1.8f, Color.yellow, false, ZoneBehavior.Surface),
-            Zone("pegboard", "Pegboard", 1.1f, 1.4f, 1.9f, 1.4f, Color.green, false, ZoneBehavior.Shelf),
             Zone("studio_shelf", "Supply Shelf", 1.6f, -0.3f, 1.7f, 1.4f, Color.cyan, false, ZoneBehavior.Shelf),
             Zone("dustbin", "Studio Bin", -2.0f, -1.8f, 1.1f, 1.1f, Color.gray, true, ZoneBehavior.Container)
         };
         private static List<ClueEntry> StudioClues() => new List<ClueEntry>
         {
-            new ClueEntry { clueId = "elena_brushes", description = "Elena hangs clean paintbrushes on the wall pegboard.", targetItemId = "brushes", preferredZoneId = "pegboard" }
+            new ClueEntry { clueId = "elena_brushes", description = "Stand the brush jar with the art supplies.", targetItemId = "brushes", preferredZoneId = "studio_shelf" }
         };
         private static List<RoomItemData> StudioTierItems() => new List<RoomItemData>
         {
             Item("canvas", "Canvas", ItemCategory.ArtSupplies, 1.05f, 1.0f, Color.cyan, "easel"),
-            Item("brushes", "Paintbrushes", ItemCategory.ArtSupplies, 0.80f, 1.0f, Color.yellow, "pegboard", "studio_shelf"),
-            Item("palette", "Palette", ItemCategory.ArtSupplies, 0.95f, 0.85f, Color.white, "studio_shelf", "easel"),
+            Item("brushes", "Paintbrushes", ItemCategory.ArtSupplies, 0.80f, 1.0f, Color.yellow, "studio_shelf"),
+            Item("palette", "Palette", ItemCategory.ArtSupplies, 0.95f, 0.85f, Color.white, "studio_shelf"),
             Item("paint_jars", "Paint Jars", ItemCategory.ArtSupplies, 0.85f, 0.85f, Color.magenta, "studio_shelf"),
             Item("rag_trash", "Paint Rag", ItemCategory.Trash, 0.75f, 0.70f, Color.gray, "dustbin")
         };

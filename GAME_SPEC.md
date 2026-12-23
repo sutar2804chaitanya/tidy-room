@@ -1,4 +1,6 @@
-# TIDY ROOM: BUILD SPEC
+# Historical Tidy Room build notes
+
+Use [the active V2 spec](GAME_SPEC_V2.md) and [setup guide](UNITY_SETUP_GUIDE.md) for current behavior. The following issues describe an earlier build.
 Unity 6000.7.1f1, Android, portrait. Improve the existing project. Follow this spec exactly. Don't ask for design approval. Game flow comes first, then UI, then polish.
 
 ## 0. CONFIRMED BUGS (fix first)

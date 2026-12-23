@@ -66,7 +66,7 @@ MonoBehaviour:
     gridSize: {x: 0, y: 0}
     customSlots:
     - bottomCenter: {x: -1.014545, y: 1.612}
-      maxSize: {x: 0.81162995, y: 0.69891}
+      maxSize: {x: 0.83419, y: 0.81164}
       rotationZ: 0
       sortingOrder: 6
     - bottomCenter: {x: -0.33818, y: 1.612}

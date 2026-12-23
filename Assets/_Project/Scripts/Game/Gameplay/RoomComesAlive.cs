@@ -24,6 +24,8 @@ namespace TidyRoom.Gameplay
         SpriteRenderer preview;
         int previewIndex;
         SpriteRenderer pet, petShadow, sun;
+        Vector3 glowOrigin;
+        Color warmth;
         Vector3 landing = new Vector3(.03f,-2.75f,-.8f);
         bool jumping, tracking, moved;
         int finger;
@@ -36,8 +38,11 @@ namespace TidyRoom.Gameplay
 
         public void Initialize(RoomDecorDisplay furniture, List<DraggableItem2D> placed, List<DropZone2D> targets, int roomNumber)
         {
-            // Leave room for the easel stool in the art studio.
-            if (roomNumber==10) landing.x=.64f;
+            // Rest between the side pieces so Pip never covers the lamp.
+            var data=GetComponent<LevelManager>().currentLevel;
+            glowOrigin=new Vector3(data ? -data.posterAnchor.x : 0,1.92f,-.5f);
+            warmth=data && data.chapterName=="Creative" ? new Color(1,.64f,.42f) :
+                data && data.levelTitle.Contains("Garden") ? new Color(.82f,1,.53f) : new Color(1,.76f,.28f);
             view=Camera.main;
             decor=furniture;
             items=placed;
@@ -48,7 +53,7 @@ namespace TidyRoom.Gameplay
         public IEnumerator WarmUp(BeforeAfterController room)
         {
             sun=new GameObject("Afternoon sunlight").AddComponent<SpriteRenderer>();
-            sun.transform.position=new Vector3(-1.26f,1.92f,-.5f);
+            sun.transform.position=glowOrigin;
             sun.transform.localScale=new Vector3(10,11,1);
             sun.sprite=RoomSprites.Halo;
             sun.sortingOrder=RoomOrder.Light;
@@ -77,7 +82,9 @@ namespace TidyRoom.Gameplay
                 decor.Reveal(Mathf.InverseLerp(.15f,.68f,t));
                 decor.SetWarmth(t);
             }
-            sun.color=new Color(1,.76f,.28f,.17f*t);
+            sun.transform.position=Vector3.Lerp(glowOrigin, new Vector3(glowOrigin.x*.48f,1.44f,-.5f),t);
+            warmth.a=.17f*t;
+            sun.color=warmth;
         }
 
         IEnumerator Jump(bool entrance)

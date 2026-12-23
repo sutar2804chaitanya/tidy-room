@@ -37,12 +37,57 @@ namespace TidyRoom.Gameplay
             SetReveal(0);
         }
 
+        [System.Serializable] class Band
+        {
+            public int room;
+            public float left,right,topLeft,topRight,height,opacity;
+        }
+        [System.Serializable] class Bands {public Band[] strips;}
+        SpriteRenderer foreground;
+        Sprite frontArt;
+        float frontOpacity;
+
+        // Copy just the painted lip in front of the props. Author in the same
+        // central 550 px reference square as the support audit. No texture copies.
+        public void BindForeground(int room)
+        {
+            if(!singlePainting || !cleanRenderer.sprite) return;
+            var asset=Resources.Load<TextAsset>("Tidy/ForegroundBands");
+            if(!asset) return;
+            foreach(var strip in JsonUtility.FromJson<Bands>(asset.text).strips)
+            {
+                if(strip.room!=room) continue;
+                var source=cleanRenderer.sprite;
+                if(source.packed) return;
+                float ppu=source.rect.width/PaintWidth;
+                float scale=6.2f/550f*ppu;
+                Vector2 Corner(float x,float y)=>source.rect.center+new Vector2(x-275,275-y)*scale;
+                var left=Corner(strip.left,strip.topLeft);
+                var right=Corner(strip.right,strip.topRight);
+                float depth=strip.height*scale;
+                var crop=Rect.MinMaxRect(left.x,Mathf.Min(left.y,right.y)-depth,right.x,Mathf.Max(left.y,right.y));
+                if(!source.rect.Contains(crop.min) || !source.rect.Contains(crop.max)) return;
+                frontArt=Sprite.Create(source.texture,crop,Vector2.one*.5f,ppu,0,SpriteMeshType.FullRect);
+                var a=left-crop.min;
+                var b=right-crop.min;
+                frontArt.OverrideGeometry(new[]{a,b,b-Vector2.up*depth,a-Vector2.up*depth},new ushort[]{0,1,2,0,2,3});
+                foreground=new GameObject("Painted support lip").AddComponent<SpriteRenderer>();
+                foreground.transform.position=(crop.center-source.rect.center)/ppu;
+                foreground.sprite=frontArt;
+                foreground.sortingOrder=Core.DragDrop.RoomOrder.Tray-1;
+                frontOpacity=strip.opacity;
+                return;
+            }
+        }
+
+        const float PaintWidth=6.5f;
+
         void FitPainting()
         {
             var size = messyRenderer.sprite.bounds.size;
             // The room is authored to the usable width. Extend spare ceiling and
             // floor into the HUD bands instead of cutting furniture off the sides.
-            float baseScale = 6.5f / size.x;
+            float baseScale = PaintWidth / size.x;
             float x = Mathf.Max(baseScale, (layout.Coverage.x + .04f) / size.x);
             float y = Mathf.Max(baseScale, (layout.Coverage.y + .04f) / size.y);
             messyRenderer.transform.localScale = new Vector3(x,y,1);
@@ -62,12 +107,15 @@ namespace TidyRoom.Gameplay
                 messyRenderer.color = Color.Lerp(startTint, endTint, revealValue);
             else
                 cleanRenderer.color = new Color(endTint.r, endTint.g, endTint.b, revealValue);
+            if(foreground) foreground.color=messyRenderer.color*new Color(1,1,1,frontOpacity);
         }
 
         void OnDestroy()
         {
             if (layout) layout.LayoutChanged -= FitPainting;
             if (edgeMaterial) Destroy(edgeMaterial);
+            if(foreground) Destroy(foreground.gameObject);
+            if(frontArt) Destroy(frontArt);
         }
     }
 }

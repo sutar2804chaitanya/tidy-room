@@ -47,6 +47,9 @@ namespace TidyRoom.Data
     [Serializable]
     public class PlayerSaveData
     {
+        // Zero version identifies saves written before Pip's guide.
+        public int guideVersion, guideStep, guideTips;
+        public bool freeHintUsed, welcomeClaimed;
         public int coins = 100;
         public int lives = 5;
         public bool petEnabled = true;

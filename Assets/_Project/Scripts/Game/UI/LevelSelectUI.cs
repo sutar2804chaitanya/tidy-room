@@ -52,6 +52,7 @@ namespace TidyRoom.UI
             Wallpaper(transform);
             lockedPhoto = new Material(Resources.Load<Shader>("Tidy/LockedPhoto"));
             var title=transform.Find("LevelSelectTitle").GetComponent<TMP_Text>();
+            title.text="Room journal";
             FitLabel(title,-30,809,762,155,86);
             var gear=Existing(transform,"RoomSettings","",406,812,151,145,Cream);
             Badge(gear.transform,Sticker.Settings,0,4,123);
@@ -69,7 +70,7 @@ namespace TidyRoom.UI
             var scroll=content.GetComponentInParent<ScrollRect>();
             content.GetComponent<GridLayoutGroup>().enabled=false;
             content.GetComponent<ContentSizeFitter>().enabled=false;
-            content.sizeDelta=new Vector2(980,6*1050);
+            content.sizeDelta=new Vector2(980,6*1210);
             foreach(Transform child in content)
                 if(!child.GetComponent<Button>()) Destroy(child.gameObject);
             pulse=null;
@@ -78,7 +79,7 @@ namespace TidyRoom.UI
                 var data=levels[i];
                 int stars=GetBestStarsForLevel(i);
                 bool open=IsLevelUnlocked(i), now=i==current && stars==0;
-                float top=3150-i/4*1050;
+                float top=3630-i/4*1210;
                 if(i%4==0)
                     Text(content,$"{i/4+1}    {data.chapterName.ToUpperInvariant()}",0,top-55,920,87,50,Ink);
                 var btn=levelButtons[i];
@@ -91,45 +92,43 @@ namespace TidyRoom.UI
                     Destroy(child);
                 }
                 rect.anchorMin=rect.anchorMax=Vector2.one*.5f;
-                rect.anchoredPosition=new Vector2(i%2==0?-238:238,top-333-i%4/2*463);
-                rect.sizeDelta=new Vector2(448,432);
+                rect.anchoredPosition=new Vector2(0,top-235-i%4*276);
+                rect.sizeDelta=new Vector2(936,252);
                 var bg=btn.GetComponent<Image>();
                 bg.sprite=Icon("round");
                 if (!btn.TryGetComponent<Core.UI.UIButtonBounce>(out _)) btn.gameObject.AddComponent<Core.UI.UIButtonBounce>();
                 bg.type=Image.Type.Sliced;
-                bg.color=Ink;
+                bg.color=new Color32(32,83,78,255);
                 btn.transition=Selectable.Transition.None;
-                Pic(rect,"round",0,3,436,414,now?new Color32(255,225,105,255):Cream);
-                var window=Pic(rect,"round",0,now?78:60,394,now?212:248,Color.white);
+                Pic(rect,"round",0,3,920,232,now?new Color32(181,236,206,255):Cream);
+                var window=Pic(rect,"round",-190,now?22:3,332,now?162:200,Color.white);
                 window.name="Picture";
                 window.gameObject.AddComponent<RectMask2D>();
                 if(data.backgroundClean)
                 {
-                    var photo=Pic(window.transform,"photo",0,0,394,590,Color.white);
+                    var photo=Pic(window.transform,"photo",0,0,332,498,Color.white);
                     photo.sprite=data.backgroundClean;
                     if (!open) photo.material=lockedPhoto;
                     photo.preserveAspect=false;
                 }
-                if(i%3==0)
-                    Pic(rect,"round",90,193,117,38,new Color(.92f,.55f,.43f,.83f)).transform.localRotation=Quaternion.Euler(0,0,-12);
-                Pic(rect,"dot",-162,155,79,79,Ink);
-                Text(rect,(i+1).ToString(),-162,156,70,64,36,Color.white);
-                Text(rect,data.levelTitle,0,-92,406,64,41,Ink);
-                Text(rect,data.difficultyLabel,-107,-155,166,58,32,Ink);
-                for(int j=0;j<3;j++) Pic(rect,"star",24+55*j,-155,54,54,j<stars?Gold:new Color(.79f,.7f,.59f));
-                var badge=Pic(rect,"dot",now||!open?0:158,now?78:!open?60:146,98,98,open?Green:Ink);
+                Pic(rect,"round",-407,3,79,191,now?Honey:new Color32(32,83,78,255));
+                Text(rect,(i+1).ToString("00"),-407,4,76,70,39,now?Ink:Color.white);
+                Text(rect,data.levelTitle,146,57,341,79,43,Ink);
+                Text(rect,data.difficultyLabel,146,-8,318,56,32,Ink);
+                for(int j=0;j<3;j++) Pic(rect,"star",86+60*j,-67,54,54,j<stars?Color.white:new Color(.65f,.65f,.65f,.32f));
+                var badge=Pic(rect,"dot",382,3,111,111,open?Green:Ink);
                 Pic(badge.transform,now?"play":open?"check":"lock",0,0,78,78,Color.white);
-                if(stars==3) Pic(rect,"crown",158,198,86,78,Gold);
+                if(stars==3) Pic(rect,"crown",382,76,86,78,Gold);
                 if(now)
                 {
                     pulse=badge.rectTransform;
-                    var track=Pic(rect,"round",0,-48,330,20,Ink);
+                    var track=Pic(rect,"round",-190,-83,330,20,Ink);
                     track.name="CardProgress";
                     track.pixelsPerUnitMultiplier=3.5f;
                     float w=320*Mathf.Clamp01(ProgressionManager.Instance.BestFraction(data.levelId));
                     if(w>0)
                     {
-                        var fill=Pic(rect,"round",-160+w*.5f,-48,w,12,Green);
+                        var fill=Pic(rect,"round",-350+w*.5f,-83,w,12,Green);
                         fill.name="CardProgressFill";
                         fill.pixelsPerUnitMultiplier=6;
                     }
@@ -138,12 +137,12 @@ namespace TidyRoom.UI
             }
             lastWin=null;
             scroll.StopMovement();
-            content.anchoredPosition=new Vector2(0,Mathf.Min(5100,current/4*1050));
+            content.anchoredPosition=new Vector2(0,Mathf.Min(7260-(scroll.viewport ? scroll.viewport : (RectTransform)scroll.transform).rect.height,current/4*1210));
         }
 
         System.Collections.IEnumerator Reveal(RectTransform card)
         {
-            for(float t=0;t<1;t+=Time.unscaledDeltaTime*1.8f)
+            for(float t=0;t<1;t+=Mathf.Min(Time.unscaledDeltaTime,.05f)*1.8f)
             {
                 card.localScale=Vector3.one*(1-.38f*Mathf.Pow(1-t,2)*Mathf.Cos(t*8));
                 yield return null;

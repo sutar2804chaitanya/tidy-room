@@ -75,8 +75,8 @@ MonoBehaviour:
       maxSize: {x: 0.92436004, y: 1.24}
       rotationZ: 0
       sortingOrder: 6
-    - bottomCenter: {x: 2.25455, y: 0.91309}
-      maxSize: {x: 0.992, y: 0.82291}
+    - bottomCenter: {x: 2.1418152, y: 0.91309}
+      maxSize: {x: 1.25127, y: 0.76655}
       rotationZ: 0
       sortingOrder: 6
     - bottomCenter: {x: 1.25127, y: -1.01455}
@@ -149,7 +149,7 @@ MonoBehaviour:
   - itemId: paint_jars
     displayName: Paint Jars
     category: 10
-    sprite: {fileID: 21300000, guid: 94881cbbc2057b84c98018641269c0b8, type: 3}
+    sprite: {fileID: 21300000, guid: a18a60f43a384f4f852b812ca0170821, type: 3}
     foldedSprite: {fileID: 0}
     placeholderColor: {r: 1, g: 0, b: 1, a: 1}
     startPosition: {x: 0.98, y: -1.85}

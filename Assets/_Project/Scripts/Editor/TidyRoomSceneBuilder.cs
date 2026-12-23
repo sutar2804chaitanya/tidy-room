@@ -63,7 +63,7 @@ namespace TidyRoom.Editor
             var result=BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
                 scenes=new[]{MainMenuPath, GameplayPath},
-                locationPathName="Builds/TidyRoom.aab",
+                locationPathName="Builds/Keepsill.aab",
                 target=BuildTarget.Android,
                 options=BuildOptions.None
             });
@@ -71,11 +71,52 @@ namespace TidyRoom.Editor
                 throw new System.Exception($"Android bundle failed: {result.summary.totalErrors} errors.");
         }
 
+        public static void BuildEmulator()
+        {
+            ConfigureAndroidBuildSettings();
+            var android=UnityEditor.Build.NamedBuildTarget.Android;
+            string previous=PlayerSettings.GetApplicationIdentifier(android);
+            try
+            {
+                // Local install only. Never touch an installed player profile.
+                PlayerSettings.SetApplicationIdentifier(android,"local.keepsill.playcheck");
+                PlayerSettings.Android.targetArchitectures=AndroidArchitecture.ARM64;
+                EditorUserBuildSettings.buildAppBundle=false;
+                System.IO.Directory.CreateDirectory("Builds");
+                var result=BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+                    scenes=new[]{MainMenuPath,GameplayPath},locationPathName="Builds/Keepsill-QA.apk",
+                    target=BuildTarget.Android,options=BuildOptions.None
+                });
+                if(result.summary.result!=UnityEditor.Build.Reporting.BuildResult.Succeeded)
+                    throw new System.Exception("Emulator build failed");
+            }
+            finally
+            {
+                PlayerSettings.SetApplicationIdentifier(android,previous);
+                PlayerSettings.Android.targetArchitectures=AndroidArchitecture.ARM64;
+                EditorUserBuildSettings.buildAppBundle=true;
+            }
+        }
+
         private static void ConfigureAndroidBuildSettings()
         {
-            Texture2D appIcon=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Project/Art/UI/TidyIcon.png");
+            Texture2D appIcon=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Project/Resources/Tidy/Keepsill.png");
             PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Unknown,new[]{appIcon}, IconKind.Any);
-            PlayerSettings.productName = "Tidy Room";
+#if UNITY_ANDROID
+            var platform=UnityEditor.Build.NamedBuildTarget.Android;
+            var adaptive=UnityEditor.Android.AndroidPlatformIconKind.Adaptive;
+            var sizes=PlayerSettings.GetPlatformIcons(platform,adaptive);
+            var teal=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Project/Art/UI/KeepsillTeal.png");
+            var symbol=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Project/Art/UI/KeepsillForeground.png");
+            if(!teal || !symbol || sizes.Length==0) throw new System.Exception("Missing Android launcher layers");
+            foreach(var size in sizes)
+            {
+                size.SetTexture(teal,0);
+                size.SetTexture(symbol,1);
+            }
+            PlayerSettings.SetPlatformIcons(platform,adaptive,sizes);
+#endif
+            PlayerSettings.productName = "Keepsill";
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
@@ -146,7 +187,7 @@ namespace TidyRoom.Editor
 
             // Title Card
             GameObject titleCard = CreateBox("TitleCard", mainPanel.transform, new Vector2(0, 560), new Vector2(840, 210), new Color(0.92f, 0.24f, 0.22f, 0.94f));
-            CreateLabel("Title", titleCard.transform, "TIDY ROOM\nEvery Mess Has a Story", 44, Vector2.zero, new Vector2(800, 180), Color.white);
+            CreateLabel("Title", titleCard.transform, "KEEPSILL\nRoom Stories", 44, Vector2.zero, new Vector2(800, 180), Color.white);
 
             // Play & Daily
             Button playBtn = CreateButton("PlayButton", mainPanel.transform, "PLAY", new Vector2(0, -340), new Vector2(600, 125), new Color(0.24f, 0.76f, 0.34f));
